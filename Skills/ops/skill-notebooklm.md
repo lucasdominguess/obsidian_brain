@@ -16,7 +16,7 @@ tags: [skill/ops, ferramenta-externa, notebooklm, automacao]
 
 | Usar para | NÃO usar para |
 | --- | --- |
-| Gerar áudio-overview dos guias Shopee do Brain | Integrar no código do SellerFlow (stack é PHP, isso é Python) |
+| Gerar áudio-overview de guias longos do Brain (`Docks/`) | Integrar no código do SellerFlow (stack é PHP, isso é Python) |
 | Resumo em áudio/vídeo de planos longos (`Plans/sellerflow/`) | Qualquer fluxo automatizado em produção |
 | Gerar quiz/flashcards de estudo a partir de um doc | Subir dados sensíveis de clientes/financeiro do app |
 | Mapa mental de um módulo para revisão | Depender disso como serviço estável |
@@ -45,17 +45,12 @@ notebooklm login --browser-cookies   # importa sessão existente do Chrome/Edge
 ## 4. Fluxo típico (CLI)
 
 ```bash
-notebooklm create "Estudo Shopee 2026"
+notebooklm create "Estudo 2026"
 notebooklm source add "https://en.wikipedia.org/wiki/..."   # ou PDF/YouTube/Drive
 notebooklm ask "Quais os principais temas?"
 notebooklm generate audio "deixe envolvente, em PT-BR" --wait
 notebooklm download audio ./podcast.mp3
 ```
-
-### Caso de uso meu: áudio-resumo dos guias Shopee
-1. `notebooklm create "Shopee Master 2026"`
-2. Adicionar como fonte os `.md` de `Docks/Shopee/` (Guia Mestre, SEO, Ads).
-3. `generate audio` → `download audio` → ouço como podcast de revisão.
 
 ## 5. API Python (async) — quando quiser script
 

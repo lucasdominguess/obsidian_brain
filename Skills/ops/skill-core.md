@@ -29,7 +29,7 @@ tags:
 > Skills estão organizadas em três namespaces:
 > - `Skills/dev/` — engenharia (backend, frontend, qa, infra, security, swagger, supabase)
 > - `Skills/ops/` — meta/processo (core, planner, memory, mentor, mcp-setup)
-> - `Skills/business/` — vertical comercial (shopee, criação de imagem de produto)
+> - `Skills/business/` — vertical comercial (vazio no momento)
 
 | Tarefa do usuário                                          | Skill primária                                  | Skills secundárias                       |
 |------------------------------------------------------------|--------------------------------------------------|------------------------------------------|
@@ -45,8 +45,6 @@ tags:
 | Decisão arquitetural durável (criar ADR)                   | `Skills/ops/skill-memory.md`                     | —                                        |
 | Modo de ensino / "me explique"                             | `Skills/ops/skill-mentor.md`                     | —                                        |
 | Setup ou reconfiguração de MCP em IDE/agente               | `Skills/ops/mcp-setup.md`                        | `brain-bootstrap.md`                     |
-| Consultoria Shopee Ads / margem / SEO marketplace          | `Skills/business/skill-shopee.md`                | `Docks/Shopee/*`                         |
-| Geração de imagem/criativo de produto                      | `Skills/business/skill-criacao-img-produto.md`   | —                                        |
 
 ---
 
@@ -115,7 +113,7 @@ Quando MCPs externos estiverem configurados, use-os conforme a necessidade:
 
 - **StitchMCP** — geração de UI/UX (ver `Skills/dev/skill-front.md` para regras de pós-processamento).
 - **Supabase MCP** — consultas controladas ao banco (ver `Skills/dev/skill-supabase.md`).
-- **Notion MCP** — escrita de páginas autorizadas (ex: salvamento duplo do `Skills/business/skill-shopee.md`).
+- **Notion MCP** — escrita de páginas autorizadas.
 - **Postman MCP** — geração/manutenção de coleções.
 
 Antes de usar qualquer MCP externo que dependa de credencial, confirme que a ferramenta está realmente disponível no ambiente atual antes de assumir.
