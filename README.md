@@ -152,7 +152,7 @@ Ao finalizar configuracao, o agente deve responder com:
 - `Skills/` — padroes, regras de stack, prompts sistemicos. Subdividido em:
   - `Skills/dev/` — engenharia (backend, frontend, qa, infra, security, swagger, supabase, layers).
   - `Skills/ops/` — meta/processo (core, planner, memory, mentor, mcp-setup).
-  - `Skills/business/` — vertical comercial (shopee, criacao de imagem de produto).
+  - `Skills/business/` — vertical comercial (vazio no momento).
 - `Docks/` — documentacoes de apoio, guias longos, snippets, templates.
 - `ADRs/` — decisoes arquiteturais duraveis (criadas conforme `Skills/ops/skill-memory.md`).
 - `Workflows/` — checklists operacionais.
