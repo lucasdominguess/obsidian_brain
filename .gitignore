@@ -30,3 +30,4 @@ tools/*.local.json
 
 # Permissoes locais do Claude Code (por computador)
 .claude/settings.local.json
+.obsidian/plugins/obsidian-local-rest-api/data.json
