@@ -3,9 +3,14 @@ tags:
   - skill/supabase
   - skill/database
   - skill/backend
+description: "Banco PostgreSQL hospedado no Supabase via MCP: o que pode ser feito pelo MCP (leitura, diagnóstico) e o que é sempre via migration Laravel. Use só quando o Perfil do projeto indicar banco no Supabase."
 ---
 
 # Skill: Supabase (Integração MCP e Gestão de Banco de Dados)
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
+
+> **Limite:** pelo MCP, só leitura e diagnóstico. Data fix, branch de banco e deploy de Edge Function só com pedido explícito do usuário.
 
 > **Objetivo:** Estabelecer as regras e capacidades do Agente para interagir diretamente com o banco de dados PostgreSQL hospedado no Supabase via Model Context Protocol (MCP), de forma integrada ao projeto Laravel (`SellerFlow` / `Base_api_for_render`).
 

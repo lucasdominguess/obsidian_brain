@@ -5,16 +5,19 @@ tags:
   - skill/laravel
   - skill/pest
   - skill/unit
+description: "Como escrever testes Unit e Feature por camada no Laravel (DTO, Service com mock, Repository, Controller/FormRequest), com exemplos e tradução Pest → PHPUnit. Use sempre que escrever ou corrigir testes."
 ---
 
 # Skill: Testes Unitarios e de Feature Laravel
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
 
 > **Gatilho:** Use esta skill quando o usuario pedir para escrever, criar ou adicionar testes para uma camada especifica do projeto Laravel. Frases de ativacao: "escreve os testes de X", "cria os testes unitarios para Y", "adiciona testes na Service Z", "testa o Repository de W", "cobre essa camada com testes", "quero testes para esse fluxo".
 
 ## Quando NAO usar
 
-- O usuario quer apenas **rodar** os testes existentes — execute `./vendor/bin/pest` diretamente.
-- O usuario quer **refatorar** codigo sem escrever testes — use `skill-layers.md`.
+- O usuario quer apenas **rodar** os testes existentes — execute o test runner do perfil diretamente.
+- O usuario quer **refatorar** codigo sem escrever testes — use a skill-layers.
 - O usuario quer entender **o que** cada camada faz — explique sem criar arquivos.
 - Rename, typo ou formatacao de testes ja existentes — faca a edicao pontual sem este algoritmo.
 
@@ -22,7 +25,7 @@ tags:
 
 ## 1. Filosofia
 
-Esta skill e operacional — define **como** testar. Para entender **por que** e **quando** aplicar TDD, consulte `Skills/dev/skill-qa.md`. Para entender as responsabilidades de cada camada, consulte `Skills/dev/skill-layers.md`.
+Esta skill e operacional — define **como** testar. Para entender **por que** e **quando** aplicar TDD, consulte a skill-qa. Para entender as responsabilidades de cada camada, consulte a skill-layers.
 
 **Regra central:** teste o **contrato publico** de cada camada, nunca sua implementacao interna.
 
@@ -544,7 +547,7 @@ describe('ProductRequest validation', function () {
 
 ### Passo 1 — Identificar a camada a testar
 
-Pergunte (ou infira pelo contexto): qual camada — DTO, Service, Repository, Controller?
+Infira pelo contexto (relatorio do implementador e diff): qual camada — DTO, Service, Repository, Controller?
 
 ### Passo 2 — Ler os arquivos da camada
 
@@ -584,16 +587,15 @@ Verificar se o diretorio ja existe; criar se necessario. Definir namespace corre
 ### Passo 8 — Rodar apenas os novos testes
 
 ```bash
-./vendor/bin/pest --filter="NomeDaClasseTest"
+./vendor/bin/phpunit --filter=NomeDaClasseTest   # PHPUnit
+./vendor/bin/pest --filter="NomeDaClasseTest"    # Pest
 ```
 
 ### Passo 9 — Corrigir falhas e rodar a suite completa
 
-```bash
-./vendor/bin/pest
-```
+Use o test runner do perfil (`./vendor/bin/phpunit` ou `./vendor/bin/pest`), uma vez, no fim.
 
-Corrija autonomamente falhas de tipagem ou assertiva errada. Reporte ao usuario falhas que exigem decisao de negocio.
+Corrija autonomamente falhas de tipagem ou assertiva errada no codigo do teste. Falha do codigo de producao e achado para o implementador; falha que exige decisao de negocio vai no relatorio.
 
 ---
 
@@ -638,7 +640,7 @@ $this->assertDatabaseMissing('products', ['id' => $id]);
 Antes de finalizar os testes:
 
 - [ ] Arquivo no diretorio correto com namespace correto.
-- [ ] `uses(RefreshDatabase::class)` presente em arquivos que tocam o banco.
+- [ ] `uses(RefreshDatabase::class)` presente em arquivos que tocam o banco (PHPUnit: `use RefreshDatabase;` na classe).
 - [ ] Comentario `//` de uma linha acima de cada `it()` descrevendo o comportamento verificado.
 - [ ] Um `describe()` por classe testada.
 - [ ] `beforeEach()` usado para evitar repeticao de setup.
@@ -647,7 +649,7 @@ Antes de finalizar os testes:
 - [ ] Repository testado via `app(Repository::class)` — usa o container com a binding real.
 - [ ] Cada caminho de erro (nao encontrado, invalido, sem auth) tem seu proprio `it()`.
 - [ ] Factories usadas para criar dados — sem arrays hardcoded de 10+ campos.
-- [ ] `./vendor/bin/pest` passa sem falhas antes de reportar conclusao.
+- [ ] O test runner do perfil passa sem falhas novas antes de reportar conclusao.
 
 ---
 
@@ -662,3 +664,31 @@ Antes de finalizar os testes:
 - Nao testar getters e setters triviais de DTO — apenas logica de mapeamento e filtro.
 - Service sempre testado com Repository mockado — nunca com banco real.
 - Repository sempre testado com banco real — nunca com mock.
+
+---
+
+## Apendice: Pest → PHPUnit
+
+Projeto com PHPUnit (sem `tests/Pest.php` e sem `pestphp/pest` no `composer.json`): traduza os exemplos. Nunca instale Pest.
+
+| Pest | PHPUnit 10+ |
+|---|---|
+| `uses(RefreshDatabase::class)` | `use RefreshDatabase;` dentro da classe |
+| `describe('X', fn)` | uma classe `XTest extends TestCase` |
+| `it('faz algo', fn)` ou `test(...)` | `public function test_faz_algo(): void` (ou atributo `#[Test]`) |
+| `beforeEach(fn)` | `protected function setUp(): void { parent::setUp(); ... }` |
+| `expect($a)->toBe($b)` | `$this->assertSame($b, $a)` |
+| `expect($a)->toEqual($b)` | `$this->assertEquals($b, $a)` |
+| `expect($a)->toBeTrue()` / `toBeNull()` | `$this->assertTrue($a)` / `$this->assertNull($a)` |
+| `expect($a)->toBeInstanceOf(X::class)` | `$this->assertInstanceOf(X::class, $a)` |
+| `expect($arr)->toHaveKey('k')` / `not->toHaveKey` | `$this->assertArrayHasKey('k', $arr)` / `assertArrayNotHasKey` |
+| `expect($arr)->toMatchArray($esperado)` | `$this->assertEquals($esperado, array_intersect_key($arr, $esperado))` |
+| `expect(fn)->toThrow(E::class)` | `$this->expectException(E::class);` antes da chamada |
+| `->with([...])` (dataset) | `#[DataProvider('casos')]` + metodo estatico `casos()` que devolve os casos |
+
+O comentario `//` de uma linha vai acima de cada metodo de teste, como iria acima de cada `it()`.
+
+## Banco de teste
+
+- O banco de teste vem do `phpunit.xml` (`DB_CONNECTION`, `DB_DATABASE`). Se ele nao isola o banco (aponta para dev ou producao), pare e reporte; nunca rode testes assim.
+- SQLite em memoria nao executa SQL especifico do Postgres (`date_trunc`, `NULLS LAST`, `ILIKE`). Teste que dependa disso entra no relatorio como limitacao do ambiente, nao como falha do codigo.

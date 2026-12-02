@@ -1,0 +1,31 @@
+{
+  "_doc": "Fonte da publicação no OpenBot. 'skills': nome -> arquivo no vault. 'anexos': pasta do vault copiada para dentro da skill publicada (as referências no texto são reescritas). 'agentes': slug -> nome exibido e skills instaladas. A pasta do workspace de cada agente fica em tools/openbot-agentes.local.json (fora do git). Depois de editar, rode: python tools/publicar-openbot.py",
+  "skills": {
+    "skill-planner": "Skills/ops/skill-planner.md",
+    "skill-memory": "Skills/ops/skill-memory.md",
+    "skill-layers": "Skills/dev/skill-layers.md",
+    "skill-back": "Skills/dev/skill-back.md",
+    "skill-dto-filler": "Skills/dev/skill-dto-filler.md",
+    "skill-secur": "Skills/dev/skill-secur.md",
+    "skill-infra": "Skills/dev/skill-infra.md",
+    "skill-front": "Skills/dev/skill-front.md",
+    "skill-qa": "Skills/dev/skill-qa.md",
+    "skill-unit-tests": "Skills/dev/skill-unit-tests.md",
+    "skill-swagger-docs": "Skills/dev/skill-swagger-docs.md",
+    "skill-supabase": "Skills/dev/skill-supabase.md"
+  },
+  "anexos": {
+    "skill-layers": {
+      "Docks/code-snippets": "referencias"
+    }
+  },
+  "agentes": {
+    "phoenix-a": {"nome": "Phoenix A", "skills": []},
+    "sirius": {"nome": "Sirius", "skills": ["skill-planner", "skill-layers", "skill-back", "skill-infra", "skill-secur", "skill-memory", "skill-supabase"]},
+    "sagitario-a": {"nome": "Sagitário A", "skills": ["skill-layers", "skill-back", "skill-dto-filler", "skill-secur", "skill-infra", "skill-supabase"]},
+    "bellatrix": {"nome": "Bellatrix", "skills": ["skill-front"]},
+    "alfa-centauri": {"nome": "Alfa Centauri", "skills": ["skill-qa", "skill-unit-tests", "skill-supabase"]},
+    "vega": {"nome": "Vega", "skills": ["skill-swagger-docs"]},
+    "rigel": {"nome": "Rigel", "skills": ["skill-layers", "skill-secur", "skill-qa", "skill-back", "skill-front", "skill-infra", "skill-swagger-docs"]}
+  }
+}

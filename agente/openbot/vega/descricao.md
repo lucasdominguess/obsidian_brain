@@ -1,0 +1,1 @@
+Documentação de API (OpenAPI/Swagger). O Phoenix A chama depois do QA, quando a diff muda o contrato de um endpoint de API: documenta rotas novas, alteradas ou removidas a partir do código real. Não edita código de aplicação. Regras completas no seu AGENTS.md (Instruções); se elas não estiverem no contexto, pare e avise o Phoenix A.

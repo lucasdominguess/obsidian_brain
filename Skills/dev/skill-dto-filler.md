@@ -4,9 +4,14 @@ tags:
   - skill/laravel
   - skill/dto
   - skill/scaffolding
+description: "Algoritmo para preencher CommandDTO, ResponseDTO e FormRequest a partir da model, da migration e do código real (tipos, casts, regras de validação). Use ao preencher ou completar DTO ou FormRequest gerado por scaffold."
 ---
 
 # Skill: Preenchedor de DTOs + FormRequests a partir do schema
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
+
+> **Modo autônomo:** onde esta skill falar em perguntar, um agente sem humano por perto decide pelo Perfil do projeto e registra a escolha no relatório; só para quando a decisão muda o resultado para o usuário.
 
 > **Propósito:** preencher os placeholders vazios gerados pelo `make:crud` (CommandDTO, ResponseDTO,
 > CreateRequest, UpdateRequest) inferindo campos, tipos e regras de validação a partir da Model + migrates,
@@ -36,7 +41,7 @@ O usuário menciona uma **model** (ex.: "vendas", "Venda", "Product"). A skill r
 ## 3. Selecionar colunas
 `$fillable` ∩ colunas da migrate. Excluir sempre `id`, `created_at`, `updated_at`, `deleted_at`.
 Colunas com `default()` gerenciadas pelo sistema (ex.: valor calculado, `status_id` default) → deixar
-comentadas e **perguntar** se entram.
+comentadas e listar no relatório como decisão pendente.
 
 ## 4. Mapa tipo → regra + cast
 
@@ -108,12 +113,12 @@ protected function prepareForValidation(): void
   (nullable aparece como `null`); `decimal`→`(float)`, `date`→`?->toDateString()`.
 - **Relações:** `belongsTo` com `XResponseDTO` existente → candidata a aninhar
   (`fornecedor: $model->fornecedor ? FornecedorResponseDTO::fromModel($model->fornecedor) : null`).
-  **Não aninhar tudo** (models como `Venda` têm 8 relações). **Propor** conjunto enxuto e **perguntar**.
+  **Não aninhar tudo** (models como `Venda` têm 8 relações). Aninhe só as relações que o consumidor já usa; liste as outras no relatório como sugestão.
   Ao aninhar, **fechar o ciclo no Repository** (`with()` no index, `->load()` no show via `withRelations()`)
-  pra evitar N+1 — avisar antes de alterar o Repository.
+  pra evitar N+1 — e registre no relatório a alteração no Repository.
 
 ## 8. Idempotência
-Preencher **só** placeholders vazios; conteúdo real → mostrar diff e perguntar. Não tocar em `authorize()`.
+Preencher **só** placeholders vazios; conteúdo real → não sobrescreva; liste no relatório o que mudaria. Não tocar em `authorize()`.
 Código em **inglês**, comentários em **PT-BR**, sem PHPDoc descritivo.
 
 ---

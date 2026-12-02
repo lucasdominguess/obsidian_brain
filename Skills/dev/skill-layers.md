@@ -3,9 +3,12 @@ tags:
   - skill/backend
   - skill/arquitetura
   - skill/laravel
+description: "Fluxo canônico de backend Laravel (FormRequest → DTO → Service → Repository → ResponseDTO), contrato de cada camada, antipadrões e checklist. Use antes de criar, alterar ou revisar qualquer fluxo backend."
 ---
 
 # Skill: Arquitetura de Camadas Laravel (Fluxo Canônico)
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
 
 > **Propósito:** Este documento define o contrato arquitetural obrigatório para criação, correção e revisão de qualquer fluxo de código backend. Toda sugestão de código **deve** respeitar este fluxo. Desvios devem ser sinalizados ativamente.
 

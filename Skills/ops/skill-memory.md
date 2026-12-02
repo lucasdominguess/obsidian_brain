@@ -3,6 +3,7 @@ tags:
   - skill/memory
   - skill/architecture
   - skill/documentation
+description: "Quando e como registrar um ADR (Architecture Decision Record) e consultar ADRs antes de desfazer um padrão. Use quando uma decisão arquitetural durável for tomada ou proposta."
 ---
 
 # Skill: Gestao de Memoria Arquitetural (ADRs)
@@ -21,11 +22,11 @@ Sempre que uma das situacoes abaixo ocorrer, o agente deve propor ou criar um AD
 - Descoberta de bug critico de versao depois de troubleshooting.
 - Introducao de nova biblioteca base.
 - Decisao que afeta multiplos projetos, agentes ou workflows.
-- Mudanca no protocolo de start inicial do Brain ou MCP.
+- Mudanca no fluxo do time de agentes, no Brain ou em MCP.
 
 ## 3. Onde salvar
 
-A IA deve criar um arquivo numerado na pasta `ADRs/` do Obsidian Brain, usando o MCP ou o `BRAIN_ROOT` configurado.
+ADRs ficam numerados na pasta `ADRs/` do vault. Agente sem permissao de gravar no vault propoe o texto do ADR no plano ou no relatorio; quem grava e o usuario.
 
 Exemplo:
 
@@ -52,4 +53,4 @@ Impacto positivo e negativo da decisao.
 
 ## 5. Retencao ativa
 
-Antes de sugerir desfazer um padrao estabelecido ou reverter codigo que parece fora do lugar, o agente deve buscar nos ADRs para verificar se aquilo foi uma decisao arquitetural documentada.
+Antes de sugerir desfazer um padrao estabelecido ou reverter codigo que parece fora do lugar, o agente deve buscar nos ADRs (MCP `obsidian`, so leitura) para verificar se aquilo foi uma decisao arquitetural documentada.

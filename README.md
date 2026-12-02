@@ -1,49 +1,92 @@
-# Obsidian Brain — base global de conhecimento para agentes de IA
+# Obsidian Brain — base de conhecimento dos agentes de IA
 
-Repositorio central usado pelo Obsidian e pelos agentes de IA. Guarda skills versionadas, documentos de apoio, decisoes tecnicas e a configuracao do MCP local que da acesso ao Brain a partir de qualquer projeto.
+Vault do Obsidian versionado no git. Guarda as skills, os exemplos de código, as decisões técnicas (ADRs) e a fonte
+das instruções dos agentes. Tem dois consumidores:
 
-**Objetivo:** abrir qualquer IDE/agente em qualquer projeto e o agente conseguir consultar o Brain pelo caminho absoluto do clone + servidor MCP global.
+| Quem | Como usa o vault | Precisa de |
+| --- | --- | --- |
+| **Claude Code** (CLI, app desktop, IDE) | MCP `obsidian-brain-mcp` (`mcp-server/`) lê `Skills/`, `Docks/`, `ADRs/` e `Plans/`. Os agentes globais `audit-code` e `refactor-code` vêm de `agente/*.md`. | Variável `OBSIDIAN_BRAIN_ROOT` apontando para o clone |
+| **Time de agentes do OpenBot** | Recebe instruções e skills publicadas por `tools/publicar-openbot.py`. Consulta `ADRs/` pelo MCP `obsidian` nativo, só leitura. | `tools/openbot-agentes.local.json` (por computador) |
 
----
-
-## Arquitetura
-
-1. Repositorio clonado em qualquer pasta da maquina.
-2. Usuario informa uma vez o caminho absoluto da pasta — o `BRAIN_ROOT`.
-3. Variavel de ambiente `OBSIDIAN_BRAIN_ROOT` aponta para esse caminho.
-4. IDE/agente registra o MCP global `obsidian-brain-mcp` no `settings.json` local.
-5. Agente consulta `Skills/`, `Docks/`, `ADRs/`, `Workflows/` e `Plans/` usando 4 tools: `brain_status`, `read_file`, `read_section`, `search_brain`.
+A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 
 ---
 
-## Caminho mais simples — Claude Code CLI
+## Estrutura
 
-A maioria dos agentes le um JSON `mcpServers`. Para o Claude Code CLI:
+- `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase, postman-crud.
+- `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm e o guia `mcp-setup`.
+- `Docks/code-snippets/` — exemplos de código citados pela skill-layers (vão junto dela na publicação para o OpenBot).
+- `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
+- `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
+- `Plans/` — planos sobre o próprio vault. Planos de projeto ficam no `plans/` de cada repositório.
+- `agente/audit-code.md`, `agente/refactor-code.md` — fonte dos agentes globais do Claude Code (cópia em `~/.claude/agents/`).
+- `agente/openbot/` — fonte do time do OpenBot: `_comum.md`, `<agente>/instrucoes.md`, `<agente>/descricao.md` e `matriz-skills.json`.
+- `agente/memoria/` — notas de aprendizado que o Phoenix A cria ao fim das tarefas (a pasta nasce na primeira nota).
+- `mcp-server/` — servidor MCP em Node.js.
+- `mcp-config/` — templates de configuração do MCP por agente ou IDE.
+- `plugin/obsidian-brain/` — source do plugin que registra o MCP no app do Claude.
+- `tools/` — `brain-init.mjs` (injeta o MCP nas configs), `publicar-openbot.py` e `medir-tokens-openbot.py`.
+- `brain-bootstrap.md`, `setup-environment.md` — roteiro para configurar o MCP numa máquina nova.
 
-### Passo 1 — clonar e setar `OBSIDIAN_BRAIN_ROOT`
+---
 
-```bash
-git clone <URL_DO_REPO_BRAIN> C:\caminho\Obsidian-LD
+## Time do OpenBot
+
+**Phoenix A** orquestra e não lê código. **Sirius** planeja (só nos gatilhos G1 banco, G2 criação complexa e G3
+refatoração), **Sagitário A** faz backend, **Bellatrix** front-end, **Alfa Centauri** testes e checagem de dados
+sensíveis em `.md`, **Vega** documentação OpenAPI e **Rigel** revisão. Os fluxos N0, N1 e N2 estão em
+`agente/openbot/phoenix-a/instrucoes.md`. Lunna e Betelgeuse existem, mas ainda não fazem parte do time.
+
+### Editar e publicar
+
+1. Edite no vault: `agente/openbot/...` ou `Skills/...`. Nunca edite o `AGENTS.md` do workspace do agente à mão.
+2. Entre tarefas, publique:
+   ```powershell
+   python tools/publicar-openbot.py            # todos os agentes
+   python tools/publicar-openbot.py --check    # só confere se algo foi editado fora do vault
+   python tools/publicar-openbot.py --agente vega --dry-run
+   ```
+3. Se mudou um `descricao.md`, cole o texto na Descrição do agente no OpenBot (até 400 caracteres).
+4. Commit no vault.
+
+Primeira vez num computador: copie `tools/openbot-agentes.local.example.json` para `tools/openbot-agentes.local.json`
+e preencha o caminho do workspace de cada agente.
+
+### Medir custo
+
+```powershell
+python tools/medir-tokens-openbot.py --desde AAAA-MM-DDTHH:MM --ferramentas
 ```
 
-**Windows (PowerShell, persistente):**
+O script lê as transcrições dos agentes e conta cada resposta uma vez só.
+
+---
+
+## MCP do Claude Code numa máquina nova
+
+### 1. Clonar e definir `OBSIDIAN_BRAIN_ROOT`
+
 ```powershell
+git clone <URL_DO_REPO> C:\caminho\Obsidian-LD
 [System.Environment]::SetEnvironmentVariable("OBSIDIAN_BRAIN_ROOT", "C:\caminho\Obsidian-LD", "User")
 ```
-Feche e reabra o terminal/IDE para a variavel ser herdada.
 
-**Linux/macOS:** adicione `export OBSIDIAN_BRAIN_ROOT="/home/usuario/obsidian-brain"` ao `~/.bashrc` ou `~/.zshrc` e recarregue.
+Feche e reabra o terminal e a IDE. No Linux ou macOS, `export OBSIDIAN_BRAIN_ROOT="<caminho>"` no `~/.bashrc` ou `~/.zshrc`.
 
-### Passo 2 — instalar dependencias do MCP local
+### 2. Instalar as dependências do MCP
 
-```bash
+```powershell
 cd <BRAIN_ROOT>/mcp-server
-npm install --strict-ssl=false
+npm install
 ```
 
-### Passo 3 — registrar o MCP no `settings.json` global
+Atrás de proxy corporativo com certificado próprio, aponte o certificado (`npm config set cafile <arquivo.pem>`) em vez
+de desligar a verificação TLS.
 
-Edite `%USERPROFILE%\.claude\settings.json` (Windows) ou `~/.claude/settings.json` (Linux/Mac) e mescle o bloco abaixo dentro de `mcpServers`:
+### 3. Registrar o MCP
+
+Mescle em `mcpServers` do arquivo de configuração do agente:
 
 ```json
 {
@@ -57,120 +100,58 @@ Edite `%USERPROFILE%\.claude\settings.json` (Windows) ou `~/.claude/settings.jso
 }
 ```
 
-Substitua `<BRAIN_ROOT>` pelo caminho absoluto real. Preserve outros servidores ja registrados.
-
-### Passo 4 — validar
-
-Abra uma conversa nova e peca: *"rode `brain_status` e me mostre o inventario completo do Brain."*
-
-Esperado: 4 ferramentas listadas (`brain_status`, `read_file`, `read_section`, `search_brain`) + arvore de arquivos por pasta (`Skills/dev/`, `Skills/ops/`, `Skills/business/`, `Docks/`, `Plans/`, etc.).
-
----
-
-## Outros agentes
-
-| Agente | Arquivo de config | Chave |
-|---|---|---|
+| Agente | Arquivo | Chave |
+| --- | --- | --- |
 | Claude Code CLI | `%USERPROFILE%\.claude\settings.json` | `mcpServers` |
 | Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` | `mcpServers` |
 | Cursor | `%USERPROFILE%\.cursor\mcp.json` | `mcpServers` |
-| VS Code (Copilot) | `%APPDATA%\Code\User\mcp.json` | `servers` (precisa de campo `"type": "stdio"`) |
-| Cline/Roo | `%APPDATA%\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\cline_mcp_settings.json` | `mcpServers` |
+| VS Code (Copilot) | `%APPDATA%\Code\User\mcp.json` | `servers` (com `"type": "stdio"`) |
+| Cline/Roo | `...\globalStorage\rooveterinaryinc.roo-cline\settings\cline_mcp_settings.json` | `mcpServers` |
 | Antigravity | `%USERPROFILE%\.gemini\antigravity\mcp_config.json` | `mcpServers` + `$typeName` |
 
-Detalhes por agente em `Skills/ops/mcp-setup.md`. Templates prontos em `mcp-config/agents/`.
+Detalhes em `Skills/ops/mcp-setup.md`; blocos prontos em `mcp-config/agents/`. Ou deixe o script fazer, com backup:
 
-### Inicializador opcional
-
-Se voce puder rodar Node, o script abaixo injeta o bloco MCP automaticamente com backup:
-
-```bash
-node tools/brain-init.mjs --brain-root "<BRAIN_ROOT>" --agent claude-code
-node tools/brain-init.mjs --brain-root "<BRAIN_ROOT>" --agent cursor
-node tools/brain-init.mjs --brain-root "<BRAIN_ROOT>" --agent antigravity
-# (use --print para inspecionar sem gravar)
+```powershell
+node tools/brain-init.mjs --brain-root "<BRAIN_ROOT>" --agent claude-code   # --print para só mostrar
 ```
 
----
+### 4. Validar
 
-## Alternativa: instalar como plugin Claude Cowork
+Numa conversa nova: *"rode `brain_status` e me mostre o inventário do Brain"*. Devem aparecer as 4 ferramentas
+(`brain_status`, `read_file`, `read_section`, `search_brain`) e a árvore de `Skills/`, `Docks/`, `ADRs/` e `Plans/`.
+O roteiro completo para um agente configurar sozinho está em `brain-bootstrap.md`.
 
-O **Claude Cowork** nao le `claude_desktop_config.json`. Ele tem um sistema proprio de plugins. O Brain ja inclui um plugin ponteiro pronto em `plugin/obsidian-brain/`.
+### Plugin do app do Claude
 
-O plugin nao empacota Skills/Docks/MCP — apenas registra o servidor MCP apontando para `${OBSIDIAN_BRAIN_ROOT}/mcp-server/index.js`. Todo o conteudo continua no clone do repositorio.
+O app do Claude também pode registrar o MCP por plugin. O source está em `plugin/obsidian-brain/`: ele não empacota
+conteúdo, só aponta para `${OBSIDIAN_BRAIN_ROOT}/mcp-server/index.js`. Para gerar o pacote no Windows:
 
-### Empacotar o `.plugin`
-
-**Linux/macOS (com `zip`):**
-```bash
-cd <BRAIN_ROOT>/plugin/obsidian-brain
-zip -r obsidian-brain.plugin . -x "*.DS_Store"
-```
-
-**Windows PowerShell (sem `zip` nativo):**
 ```powershell
 cd <BRAIN_ROOT>\plugin\obsidian-brain
 Compress-Archive -Path .\.claude-plugin, .\.mcp.json, .\README.md -DestinationPath ..\obsidian-brain.zip -Force
-Rename-Item ..\obsidian-brain.zip ..\obsidian-brain.plugin -Force
+Rename-Item ..\obsidian-brain.zip obsidian-brain.plugin -Force
 ```
 
-Arraste o `.plugin` para o Cowork ou: Settings → Plugins → Install plugin. Reinicie.
-
-### Quando reempacotar
-
-| Mudanca | Reempacotar? |
-| --- | --- |
-| Editar/criar `.md` em `Skills/`, `Docks/`, `Plans/`, `ADRs/`, `Workflows/` | Nao. `git pull` no `BRAIN_ROOT`. |
-| Adicionar pasta nova de conteudo | Nao. O MCP le dinamicamente. |
-| Editar `mcp-server/index.js` (adicionar/remover tool, mudar schema) | Sim. Reempacote e reinstale. |
-| Mudar dependencia em `mcp-server/package.json` | Nao reempacotar, mas rodar `npm install` no `BRAIN_ROOT/mcp-server`. |
-| Trocar de maquina | Nao reempacotar. So setar `OBSIDIAN_BRAIN_ROOT` na nova maquina. |
-
-### Sincronia entre maquinas
-
-1. Maquina A: edita skill no Obsidian, `git add` + `git push`.
-2. Maquina B: `cd <BRAIN_ROOT> && git pull`.
-3. Maquina B: proxima query MCP ja ve o conteudo atualizado. Sem reinstalar plugin, sem reiniciar.
+Só é preciso reempacotar quando muda `mcp-server/index.js` (ferramentas ou schema). Skill, doc ou ADR novos chegam com
+`git pull`; dependência nova pede `npm install` em `mcp-server/`.
 
 ---
 
-## Confirmacao obrigatoria do agente apos setup
+## Antes de commitar
 
-Ao finalizar configuracao, o agente deve responder com:
+Este repositório vai para o GitHub. Em qualquer arquivo versionado (README, skill, doc, ADR, plano, template):
 
-- `BRAIN_ROOT` usado.
-- Arquivo MCP alterado (ou instrucao manual entregue).
-- Pastas acessiveis: `Skills/dev/`, `Skills/ops/`, `Skills/business/`, `Docks`, `ADRs`, `Workflows`, `Plans` quando existirem.
-- Skills detectadas pelo `brain_status` (ao menos os nomes principais por pasta).
-- Ferramentas MCP disponiveis: `brain_status`, `read_file`, `read_section`, `search_brain`.
-- Status final: sucesso / sucesso aguardando reinicio / erro com proximo passo exato.
+- Nada de chave, token, senha, certificado, conteúdo de `.env`, IP ou host real, e-mail ou caminho com nome de usuário
+  (`C:\Users\<nome>`, `/home/<nome>`). Use placeholder: `<BRAIN_ROOT>`, `<SUA_CHAVE>`, `C:\caminho\...`.
+- `mcp-config/mcp.external.template.json` fica só com placeholders. Copie para fora do repositório antes de preencher.
+- Ficam fora do git: `tools/*.local.json`, `.claude/settings.local.json`, `mcp-server/node_modules/`.
+- README e outros `.md` alterados por uma tarefa passam pela checagem de dados sensíveis do Alfa Centauri antes do
+  resumo final; vale para o vault e para qualquer projeto.
 
----
+## Regras para escrever skills
 
-## Estrutura do conhecimento
-
-- `Skills/` — padroes, regras de stack, prompts sistemicos. Subdividido em:
-  - `Skills/dev/` — engenharia (backend, frontend, qa, infra, security, swagger, supabase, layers).
-  - `Skills/ops/` — meta/processo (core, planner, memory, mentor, mcp-setup).
-  - `Skills/business/` — vertical comercial (vazio no momento).
-- `Docks/` — documentacoes de apoio, guias longos, snippets, templates.
-- `ADRs/` — decisoes arquiteturais duraveis (criadas conforme `Skills/ops/skill-memory.md`).
-- `Workflows/` — checklists operacionais.
-- `Plans/` — blueprints gerados pelo Planner local. Ignorados pelo Git por padrao.
-- `mcp-server/` — servidor MCP local em Node.js (v1.1).
-- `mcp-config/` — templates versionados:
-  - `mcp.brain-only.template.json` — apenas o Brain, seguro.
-  - `mcp.external.template.json` — MCPs externos com placeholders. **Copiar para fora do repo antes de preencher chaves.**
-  - `agents/*.template.json` — bloco do Brain ja formatado por agente.
-- `tools/brain-init.mjs` — inicializador opcional para atualizar JSONs MCP locais.
-- `plugin/obsidian-brain/` — source do plugin Cowork (arquitetura ponteiro).
-
----
-
-## Regras para escrever novas skills
-
-- Nao grave caminhos absolutos em skills, docks ou ADRs versionados — pertencem apenas a configs locais da IDE/agente.
-- Use caminhos relativos ao Brain (ex: `Skills/dev/skill-front.md`).
-- Coloque a skill no namespace correto (`dev/`, `ops/`, `business/`).
-- O agente deve consultar pelo MCP sempre que possivel — `read_section` > `read_file` > `search_brain` > `brain_status` em ordem de custo de tokens.
-- Nao versionar chaves reais nem `node_modules/`.
+- Caminhos sempre relativos ao vault (ex.: `Skills/dev/skill-front.md`), nunca absolutos.
+- Toda skill publicada para o OpenBot tem `description:` no frontmatter; quem recebe cada skill está em
+  `agente/openbot/matriz-skills.json`.
+- A skill define o padrão; os valores concretos de cada projeto (test runner, branches, deploy) vêm do "Perfil do
+  projeto" no `AGENTS.md` dele. Em conflito, o projeto vence.
