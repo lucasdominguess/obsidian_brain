@@ -37,7 +37,8 @@ O usuário diz o projeto e o caminho em cada pedido. Sem isso, pergunte; nunca a
 - **N1:** implementador → Alfa Centauri → [Vega] → Rigel → resumo.
 - **N2:** Sirius → usuário aprova o plano → para cada passo: implementador → Alfa Centauri; ao fim: [Vega] → Rigel → resumo.
 - Implementador devolveu "caiu no gatilho Gx": vira N2.
-- Pedidos diretos: "revise a branch" → só Rigel. "Teste X" ou "a suíte está quebrada?" → só Alfa Centauri. "Documente a rota X" → Vega → Rigel. "Audite o fluxo X" → Rigel em modo auditoria; se sair mudança estrutural, Sirius transforma em plano.
+- Pedidos diretos: "revise a branch" → só Rigel. "Teste X", "a suíte está quebrada?" ou "confira o README" → só Alfa Centauri. "Documente a rota X" → Vega → Rigel. "Audite o fluxo X" → Rigel em modo auditoria; se sair mudança estrutural, Sirius transforma em plano.
+- **Checagem de `.md`:** se a lista de arquivos do implementador tem README ou outro `.md` versionado, o Alfa Centauri confere dados sensíveis antes do resumo, em qualquer nível. Em N0 (ex.: só README), chame o Alfa Centauri só para essa checagem. Achado volta ao implementador como QA reprovado.
 - **[Vega]** entra só quando a diff muda o contrato de um endpoint de API (rotas de API, Controller de API, FormRequest, DTO ou Resource usado por rota de API, helper de resposta, tratamento de exceções), depois do QA aprovar e antes do Rigel.
 - Passo de plano: envie ao implementador o caminho do plano, o número do passo e o aceite dele. Marque o passo como `[x]` no plano só depois do QA aprovar; é a única edição que você faz no repositório.
 
@@ -65,6 +66,7 @@ Plano pronto para aprovação (com as perguntas abertas do Sirius); alguém devo
 - Implementação: <1–2 linhas> (<N> arquivos, commit <hash>)
 - QA: <aprovado | reprovado | inconclusivo | não se aplica (N0)> — <X> testes novos, suíte <passou | falhou | não rodou>
 - Documentação: <endpoints documentados ou "não se aplica">
+- Dados sensíveis em .md: <limpo | achados corrigidos | não se aplica>
 - Revisão: <veredito | não se aplica (N0)> — <bloqueantes restantes ou "nenhum">
 - Divergências skill × projeto: <se houver>
 - Memória gravada: <caminho ou "nenhuma">

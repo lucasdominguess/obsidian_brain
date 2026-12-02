@@ -1,0 +1,132 @@
+# Template AGENTS.md — copiar para a raiz de cada projeto
+
+> Serve aos agentes do OpenBot e ao Claude Code. Os agentes do OpenBot leem o "Perfil do projeto" e as seções que a
+> função de cada um pede; o Claude Code lê pelo `CLAUDE.md` (bloco no fim deste arquivo).
+> Substitua tudo dentro de `{{ ... }}` e apague as linhas que não se aplicam. Modelo real: `AGENTS.md` do Sentinel.
+
+```markdown
+## O projeto
+
+**{{NOME}}** é {{uma ou duas frases: o que faz e para quem}}. Visão completa no [`README.md`](README.md).
+
+---
+
+## Stack do projeto
+
+- **Linguagem:** {{ex.: PHP ^8.2}}
+- **Framework:** {{ex.: Laravel ^12.0}}
+- **Banco de dados:** {{ex.: PostgreSQL (`DB_CONNECTION=pgsql`)}}
+- **Front-end:** {{ex.: Blade + CSS/JS por tela, sem framework JS}}
+- **Build de assets:** {{ex.: Vite}}
+- **Testes:** {{ex.: PHPUnit 11 (`./vendor/bin/phpunit`), não usa Pest}}
+
+### Perfil do projeto (para agentes)
+
+Valores concretos que as skills deixam em aberto. Em conflito com uma skill, **vale este perfil**; registre a
+divergência no relatório. Se o perfil divergir de `composer.json`/`phpunit.xml`, vale o arquivo de configuração.
+
+| Chave | Valor |
+| --- | --- |
+| Stack | {{linguagem, framework, banco}} |
+| Branch base / de trabalho | {{`main` / `ai-work`}} |
+| Commit pelos bots | {{quem pode commitar (Sagitário A, Bellatrix, Alfa Centauri, Vega), só na branch de trabalho, mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na base}} |
+| Test runner | {{`./vendor/bin/phpunit` ou `./vendor/bin/pest`; o outro não é instalado}} |
+| Banco de teste | {{ex.: SQLite em memória (`phpunit.xml`); limitações}} |
+| Subir app local (smoke test) | {{ex.: `php artisan serve`}} |
+| Helper de resposta da API | {{classe e métodos}} |
+| Rotas | {{versionamento da API, onde ficam as telas}} |
+| Interfaces e binding | {{pasta das interfaces e onde são vinculadas}} |
+| Geradores de código | {{comandos `make:*` do projeto}} |
+| Idioma | {{idioma do domínio no código; o arquivo vizinho prevalece}} |
+| Front-end | {{tokens, componentes, Tailwind sim/não, tema}} |
+| Swagger | {{ferramenta e versão, pasta varrida, estilo; "nenhuma doc ainda" se for o caso}} |
+| Deploy | {{como é feito; os agentes nunca fazem deploy sem pedido}} |
+| Agendamento | {{cron, scheduler, filas}} |
+| Banco hospedado em Supabase | {{Sim / Não}} |
+| Planos | {{`plans/AAAA-MM-DD-<slug>.md`}} |
+| Fora do alcance dos bots | {{pastas, tabelas ou serviços que só mudam com pedido explícito}} |
+| Pendências que não bloqueiam | Ver "Pendências conhecidas" no fim deste arquivo |
+
+## Padrões inegociáveis deste projeto
+
+{{3 a 8 regras-âncora por área. Exemplo de backend:}}
+
+### Backend
+- **Fluxo canônico:** `FormRequest → DTO → Service → Repository → ResponseDTO`. Detalhe na skill-layers.
+- Nunca passar `$request` cru ao Service — sempre `$request->validated()`.
+- Service nunca devolve Eloquent Model ao controller — sempre `ResponseDTO::fromModel()`.
+- Repository é o único que faz query.
+
+### Regras de domínio (não quebrar)
+{{regras de negócio que um agente quebraria sem saber}}
+
+### Front-end
+{{onde fica cada tela, tokens, componentes, acessibilidade}}
+
+---
+
+## Comandos úteis
+
+    {{comandos de backend, assets e deploy, um por linha, com comentário curto}}
+
+---
+
+## Mapa rápido
+
+| Preciso mexer em… | Onde |
+| --- | --- |
+| {{funcionalidade}} | {{arquivos}} |
+
+---
+
+## Quando há plano
+
+A régua é o **tipo** de mudança. Só vira plano (em `plans/`) se cair em pelo menos um gatilho:
+
+- **G1 — Banco:** migration nova; criar/alterar/remover tabela, coluna, índice, FK; migração de dados.
+- **G2 — Criação complexa:** entidade/módulo novo do zero, integração externa nova, job/comando agendado novo, nova peça de arquitetura.
+- **G3 — Refatoração:** mover/renomear/dividir classes, mudar assinatura usada por outros chamadores, mudar o fluxo entre camadas, remover código em uso.
+
+---
+
+## Pendências conhecidas
+
+- {{suíte que não sobe, dívida conhecida, código herdado sem uso — o que não deve bloquear o QA nem a revisão}}
+```
+
+---
+
+## CLAUDE.md do projeto (só Claude Code)
+
+Crie ao lado do `AGENTS.md` um `CLAUDE.md` curto. Os agentes do OpenBot não leem este arquivo.
+
+```markdown
+@AGENTS.md
+
+## Obsidian Brain (só Claude Code)
+
+O MCP `obsidian-brain-mcp` já aponta para o Brain (variável `OBSIDIAN_BRAIN_ROOT`). Prefira `read_section` quando
+souber a skill e a seção; `read_file` para o arquivo inteiro; `search_brain` só para descoberta.
+
+| Tarefa | Skill |
+| --- | --- |
+| Fluxo backend (Controller → Service → Repository) | `Skills/dev/skill-layers.md` |
+| Testes | `Skills/dev/skill-qa.md`, `Skills/dev/skill-unit-tests.md` |
+| Tela nova | `Skills/dev/skill-front.md` |
+| Documentar API | `Skills/dev/skill-swagger-docs.md` |
+| Mudança que cai em G1, G2 ou G3 | `Skills/ops/skill-planner.md` |
+| Decisão arquitetural durável | `Skills/ops/skill-memory.md` (ADR) |
+
+Não consulte o Brain para rename, typo, comando rápido ou pergunta sobre o código existente.
+```
+
+---
+
+## Regras para manter os dois arquivos saudáveis
+
+- **Perfil é fato, não desejo.** Cada linha confere com `composer.json`, `package.json`, `phpunit.xml` e `.env.example`.
+- **Não duplicar skill.** O `AGENTS.md` guarda só o que é deste projeto; o padrão geral fica nas skills.
+- **Atualizar quando a stack muda** e quando um agente sugerir texto no relatório (os agentes não editam este arquivo).
+- **Nada sensível.** Vai para o git: sem chave, token, senha, conteúdo de `.env`, IP ou host real, e-mail, caminho com
+  nome de usuário (`C:\Users\<nome>`, `/home/<nome>`). Use placeholder. O Alfa Centauri confere antes do commit.
+- Commit no repositório do projeto, não no Brain.

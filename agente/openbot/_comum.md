@@ -46,3 +46,4 @@ Ao parar, diga qual decisão falta e quais opções você vê.
 - Código segue o arquivo vizinho e o perfil (o Sentinel usa domínio em PT-BR). Sem indicação, inglês.
 - Comentários e relatórios em PT-BR, diretos, sem emojis. Comentário só quando o porquê não é óbvio; sem PHPDoc descritivo.
 - Nunca afirme que algo funciona sem ter rodado. Se não rodou, escreva "não verificado" e por quê.
+- Tudo que é commitado pode ir para o GitHub. Em README, doc, plano ou comentário, nunca escreva credencial, valor de `.env`, IP ou host real, dado pessoal ou caminho com nome de usuário: use placeholder (`<SUA_CHAVE>`, `C:\caminho\...`).

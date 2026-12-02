@@ -40,7 +40,7 @@ No diretorio:
 Execute:
 
 ```bash
-npm install --strict-ssl=false
+npm install
 ```
 
 Se `node_modules` ja existir, valide pelo menos o script:

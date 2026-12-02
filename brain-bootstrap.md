@@ -11,7 +11,7 @@ Meu Obsidian Brain esta em <BRAIN_ROOT>. Leia <BRAIN_ROOT>/brain-bootstrap.md e 
 Substitua `<BRAIN_ROOT>` pelo caminho absoluto da pasta clonada. Exemplo:
 
 ```text
-Meu Obsidian Brain esta em C:\Users\lukas\git_projetos\Outros\Obsidian-ld\Obsidian-LD. Leia C:\Users\lukas\git_projetos\Outros\Obsidian-ld\Obsidian-LD\brain-bootstrap.md e configure seu MCP global.
+Meu Obsidian Brain esta em C:\caminho\Obsidian-LD. Leia C:\caminho\Obsidian-LD\brain-bootstrap.md e configure seu MCP global.
 ```
 
 ## Protocolo para o agente

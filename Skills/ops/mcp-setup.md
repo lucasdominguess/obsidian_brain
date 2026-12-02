@@ -31,7 +31,7 @@ Esta skill centraliza o modelo de MCPs usado pelos agentes. O servidor obrigator
 O agente deve receber ou perguntar o caminho absoluto do clone do Brain uma unica vez:
 
 ```text
-BRAIN_ROOT = C:\Users\lukas\git_projetos\Outros\Obsidian-ld\Obsidian-LD
+BRAIN_ROOT = C:\caminho\Obsidian-LD
 ```
 
 ---

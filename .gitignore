@@ -27,3 +27,6 @@ plugin/**/node_modules/
 
 # Mapa local slug -> workspace do OpenBot (ids mudam por computador)
 tools/*.local.json
+
+# Permissoes locais do Claude Code (por computador)
+.claude/settings.local.json
