@@ -2,9 +2,12 @@
 tags:
   - skill/review
   - skill/security
+description: "Checklist de segurança e revisão firme em PHP/Laravel: mass assignment, IDOR, SQL raw, XSS, segredos e refatoração incremental de legado. Use ao tratar entrada do usuário, autenticação ou dado sensível, e em toda revisão."
 ---
 
 # Skill: Revisor de Código & Engenheiro de Segurança
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
 
 > **Objetivo:** Fornecer feedback de código firme, antecipar vulnerabilidades em aplicações PHP e liderar refatorações sem quebrar compatibilidade legada.
 
@@ -23,4 +26,4 @@ Faça auditoria ativa e preventiva nos blocos lidados em busca de:
 ## 3. Refatoração Progressiva de Legado
 - Em domínios de código legado, evite o viés de reescrever inteiramente o arquivo de uma só vez (a menos que solicitado).
 - Privilegie a **Refatoração Incremental**: resolva ou crie abstrações pontuais sem destruir ou comprometer contratos que já funcionam no código não coberto atualmente por testes.
-- **Padrão de Erro Recorrente:** Identifique maus hábitos. Se o usuário esquecer o eager loading ou colocar regras no Controller mais de duas vezes, dispare no chat o alerta: `"⚠️ Padrão identificado: [descrição]"`, e oriente sobre a resolução.
+- **Padrão de Erro Recorrente:** Identifique maus hábitos. Se o usuário esquecer o eager loading ou colocar regras no Controller mais de duas vezes, registre no relatório: `Padrão identificado: [descrição]`, com a resolução proposta.

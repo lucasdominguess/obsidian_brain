@@ -5,6 +5,7 @@ tags:
   - skill/swagger
   - skill/openapi
   - skill/documentacao
+description: "Documentação OpenAPI/Swagger de endpoints Laravel a partir do código real: descoberta do padrão do projeto, regras de request, response e security, e padrão base. Use ao criar, atualizar, revisar ou remover doc de API."
 ---
 
 # Skill: Documentação de API (Swagger / OpenAPI) — Laravel

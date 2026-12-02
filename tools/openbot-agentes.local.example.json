@@ -1,0 +1,10 @@
+{
+  "_doc": "Copie para openbot-agentes.local.json (fora do git) e troque pelas pastas deste computador. O id aparece no caminho do workspace do agente no OpenBot.",
+  "phoenix-a": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "sirius": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "sagitario-a": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "bellatrix": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "alfa-centauri": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "vega": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>",
+  "rigel": "C:\\Users\\<voce>\\OpenBot\\Agents\\agent-<id-do-agente>"
+}

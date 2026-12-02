@@ -3,9 +3,12 @@ tags:
   - skill/frontend
   - skill/ui
   - skill/stitch
+description: "Arquitetura de front-end Blade/Vanilla: Blade + CSS + JS por tela, tokens globais, tema claro/escuro e uso do Stitch. Use ao criar ou alterar tela, componente ou tema, ou ao revisar diff de front-end."
 ---
 
 # Skill: Engenheiro de Frontend e UI Design
+
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
 
 > **Objetivo:** Estabelecer uma arquitetura limpa e perene de front-end nativo (Vanilla), utilizando a geração visual rápida do Google Stitch, mas submetendo todo seu output para uma separação estrutural incisiva no ecossistema Blade.
 

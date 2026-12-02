@@ -24,3 +24,6 @@ mcp-config/**/*.backup.json
 plugin/**/*.plugin
 plugin/**/*.zip
 plugin/**/node_modules/
+
+# Mapa local slug -> workspace do OpenBot (ids mudam por computador)
+tools/*.local.json

@@ -3,21 +3,26 @@ tags:
   - skill/infra
   - skill/devops
   - skill/deploy
+description: "Ambiente local, variáveis de ambiente, deploy e agendamento. Use ao criar variável de ambiente, configurar agendamento, mexer em configuração de deploy ou revisar mudança de infraestrutura."
 ---
 
 # Skill: Engenharia de Plataforma e Infraestrutura (DevOps)
 
+> **Precedência:** esta skill define o padrão. Valores concretos (stack, test runner, helper de resposta, idioma, branches, deploy) vêm do Perfil do projeto no `AGENTS.md` do repositório. Em conflito, o projeto vence; registre a divergência no relatório.
+
+> **Modo autônomo:** onde esta skill falar em perguntar, um agente sem humano por perto decide pelo Perfil do projeto e registra a escolha no relatório; só para quando a decisão muda o resultado para o usuário.
+
 > **Objetivo:** Garantir que o Agente IA seja autossuficiente para levantar, debugar e fazer o deploy do ambiente da aplicação de forma isolada e idêntica à produção.
 
-## 1. Bootstrapping (Inicialização do Zero)
-Sempre que o Agente iniciar o desenvolvimento em um projeto "fresco", ele deve ser capaz de seguir estes passos sem perguntar ao usuário:
-1. **Verificação de Dependências:** Confirmar se `composer.json` e `package.json` existem.
-2. **Ambiente `.env`:** O Agente deve analisar se o arquivo `.env` existe. Caso não, gerar a partir de `.env.example`. 
-   - *Regra SecOps:* Nunca hardcode chaves reais no `.env.example`.
-3. **Serviços Nativos:** Executar `npm run dev` para garantir que o Vite compile os assets para o Frontend Vanilla/Blade. Iniciar o backend via Docker (`docker compose up -d`) ou PHP artisan serve.
+## 1. Bootstrapping (ambiente local)
+Só quando a tarefa pedir para preparar o ambiente:
+1. **Dependências:** confirmar se `composer.json` e `package.json` existem. Instalar dependências só com pedido explícito.
+2. **`.env`:** se não existir, gerar a partir de `.env.example`. Nunca sobrescrever um `.env` existente.
+   - *Regra SecOps:* nunca colocar chave real no `.env.example`.
+3. **Serviços:** subir o app com o comando do Perfil do projeto. Não subir containers (`docker compose up`) nem watchers (`npm run dev`) sem pedido; para validar assets, preferir `npm run build`.
 
 ## 2. Padrões de Deploy (Render & Docker)
-O ecossistema oficial de deploy é focado em containers (Docker) hospedados no Render:
+Vale quando o Perfil do projeto indicar Docker/Render; o perfil define o deploy real (ex.: o Sentinel usa servidor Linux com `deploy.sh`). Deploy nunca é feito pelo agente sem pedido explícito.
 - **Dockerfile Multi-stage:** A compilação sempre deve ser dividida em passos lógicos: dependências (Composer/Node) -> Build (Vite) -> Runtime (PHP-FPM/Alpine).
 - **Sem persistência no container:** Os containers são *stateless* e *ephemeral*. Drivers locais como `SESSION_DRIVER=file` não devem ser usados em produção a longo prazo (ideal: `cookie` ou `redis` ou `database`).
 - **Nginx e PHP-FPM:** Em erro 500 sem corpo, debugar `nginx.conf`, `php.ini` e logs do Render.
