@@ -15,7 +15,8 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 ## Estrutura
 
 - `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase, postman-crud.
-- `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm e o guia `mcp-setup`.
+- `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm, texto-falado (Lunna) e o guia `mcp-setup`.
+- `Skills/fin/` — mercado financeiro: pesquisa de ativos da B3 (Betelgeuse).
 - `Docks/code-snippets/` — exemplos de código citados pela skill-layers (vão junto dela na publicação para o OpenBot).
 - `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
 - `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
@@ -36,7 +37,16 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 **Phoenix A** orquestra e não lê código. **Sirius** planeja (só nos gatilhos G1 banco, G2 criação complexa e G3
 refatoração), **Sagitário A** faz backend, **Bellatrix** front-end, **Alfa Centauri** testes e checagem de dados
 sensíveis em `.md`, **Vega** documentação OpenAPI e **Rigel** revisão. Os fluxos N0, N1 e N2 estão em
-`agente/openbot/phoenix-a/instrucoes.md`. Lunna e Betelgeuse existem, mas ainda não fazem parte do time.
+`agente/openbot/phoenix-a/instrucoes.md`.
+
+**Betelgeuse** pesquisa ações, FIIs e ETFs da B3, fora do fluxo de dev: não recebe o `_comum.md` (`"comum": null` na
+matriz) e usa a skill `Skills/fin/skill-pesquisa-b3.md`. O perfil do investidor fica em
+`agente/openbot/betelgeuse/perfil-investidor.local.md`, fora do git; o modelo está no `.example.md` ao lado.
+
+**Lunna** faz a versão para ler ou ouvir de qualquer relatório ou texto longo, com a skill
+`Skills/ops/skill-texto-falado.md`. Também fica fora do fluxo de dev (`"comum": null`). O perfil do ouvinte (tratamento,
+tom, termos) fica em `agente/openbot/lunna/perfil-ouvinte.local.md`, fora do git. O áudio em MP3 é gerado pelo projeto
+`tts` (edge-tts), fora deste vault.
 
 ### Editar e publicar
 
@@ -144,7 +154,8 @@ Este repositório vai para o GitHub. Em qualquer arquivo versionado (README, ski
 - Nada de chave, token, senha, certificado, conteúdo de `.env`, IP ou host real, e-mail ou caminho com nome de usuário
   (`C:\Users\<nome>`, `/home/<nome>`). Use placeholder: `<BRAIN_ROOT>`, `<SUA_CHAVE>`, `C:\caminho\...`.
 - `mcp-config/mcp.external.template.json` fica só com placeholders. Copie para fora do repositório antes de preencher.
-- Ficam fora do git: `tools/*.local.json`, `.claude/settings.local.json`, `mcp-server/node_modules/`.
+- Ficam fora do git: `tools/*.local.json`, `agente/openbot/**/*.local.md`, `.claude/settings.local.json`,
+  `mcp-server/node_modules/` e o `data.json` do Local REST API.
 - README e outros `.md` alterados por uma tarefa passam pela checagem de dados sensíveis do Alfa Centauri antes do
   resumo final; vale para o vault e para qualquer projeto.
 

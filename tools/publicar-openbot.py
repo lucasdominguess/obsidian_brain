@@ -2,14 +2,15 @@
 """Publica as instruções e as skills dos agentes do OpenBot a partir do vault.
 
 Fonte (vault, no git):
-  agente/openbot/_comum.md                 regras de todo o time
+  agente/openbot/_comum.md                 regras do time de dev (a matriz pode trocar ou dispensar: "comum")
   agente/openbot/<slug>/instrucoes.md      instruções do agente
+  agente/openbot/<slug>/*.local.md         dados pessoais anexados ao AGENTS.md (fora do git; modelo em *.example.md)
   agente/openbot/<slug>/descricao.md       descrição curta, colada à mão no perfil (só é medida aqui)
   agente/openbot/matriz-skills.json        skills de cada agente e anexos das skills
   tools/openbot-agentes.local.json         slug -> pasta do workspace NESTE computador (fora do git)
 
 Destino (gerado, nunca editar à mão):
-  <workspace>/AGENTS.md                          = _comum.md + instrucoes.md (é o item "Instruções" do perfil)
+  <workspace>/AGENTS.md                          = instrucoes.md + *.local.md + comum (é o item "Instruções" do perfil)
   <workspace>/.claude/skills/<skill>/SKILL.md    skills da matriz (Claude Code)
   <workspace>/.agents/skills/<skill>/SKILL.md    as mesmas, para outros provedores
 
@@ -72,12 +73,17 @@ def yaml_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def montar_agents_md(slug: str) -> str:
-    _, comum = separar_frontmatter(ler(BASE / "_comum.md"))
+def montar_agents_md(slug: str, comum_nome: str | None) -> str:
     _, instr = separar_frontmatter(ler(BASE / slug / "instrucoes.md"))
+    partes = [instr.rstrip()]
+    for local in sorted((BASE / slug).glob("*.local.md")):
+        partes.append(separar_frontmatter(ler(local))[1].rstrip())
+    if comum_nome:
+        _, comum = separar_frontmatter(ler(BASE / comum_nome))
+        partes.append("---\n\n" + comum.rstrip())
     cab = (f"<!-- Gerado a partir do vault (agente/openbot/{slug}). Não edite aqui: "
            f"edite no vault e rode tools/publicar-openbot.py. -->\n\n")
-    return cab + instr.rstrip() + "\n\n---\n\n" + comum.rstrip() + "\n"
+    return cab + "\n\n".join(partes) + "\n"
 
 
 def montar_skill(nome: str, rel: str, anexos: dict[str, str]) -> dict[str, bytes]:
@@ -153,7 +159,11 @@ def main() -> int:
             continue
         mudancas: list[str] = []
 
-        agents_md = montar_agents_md(slug).encode("utf-8")
+        for modelo in sorted((BASE / slug).glob("*.example.md")):
+            if not modelo.with_name(modelo.name.replace(".example.md", ".local.md")).exists():
+                avisos.append(f"{slug}: falta {modelo.name.replace('.example.md', '.local.md')} "
+                              f"(copie {modelo.name} e preencha); publicado sem ele.")
+        agents_md = montar_agents_md(slug, cfg.get("comum", "_comum.md")).encode("utf-8")
         alvo = ws / "AGENTS.md"
         if not alvo.exists() or alvo.read_bytes() != agents_md:
             diferencas += 1

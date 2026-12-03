@@ -1,5 +1,5 @@
 {
-  "_doc": "Fonte da publicação no OpenBot. 'skills': nome -> arquivo no vault. 'anexos': pasta do vault copiada para dentro da skill publicada (as referências no texto são reescritas). 'agentes': slug -> nome exibido e skills instaladas. A pasta do workspace de cada agente fica em tools/openbot-agentes.local.json (fora do git). Depois de editar, rode: python tools/publicar-openbot.py",
+  "_doc": "Fonte da publicação no OpenBot. 'skills': nome -> arquivo no vault. 'anexos': pasta do vault copiada para dentro da skill publicada (as referências no texto são reescritas). 'agentes': slug -> nome exibido, skills instaladas e, opcional, 'comum': arquivo de regras comuns anexado (padrão _comum.md; null = nenhum). A pasta do workspace de cada agente fica em tools/openbot-agentes.local.json (fora do git). Depois de editar, rode: python tools/publicar-openbot.py",
   "skills": {
     "skill-planner": "Skills/ops/skill-planner.md",
     "skill-memory": "Skills/ops/skill-memory.md",
@@ -12,7 +12,9 @@
     "skill-qa": "Skills/dev/skill-qa.md",
     "skill-unit-tests": "Skills/dev/skill-unit-tests.md",
     "skill-swagger-docs": "Skills/dev/skill-swagger-docs.md",
-    "skill-supabase": "Skills/dev/skill-supabase.md"
+    "skill-supabase": "Skills/dev/skill-supabase.md",
+    "skill-pesquisa-b3": "Skills/fin/skill-pesquisa-b3.md",
+    "skill-texto-falado": "Skills/ops/skill-texto-falado.md"
   },
   "anexos": {
     "skill-layers": {
@@ -26,6 +28,8 @@
     "bellatrix": {"nome": "Bellatrix", "skills": ["skill-front"]},
     "alfa-centauri": {"nome": "Alfa Centauri", "skills": ["skill-qa", "skill-unit-tests", "skill-supabase"]},
     "vega": {"nome": "Vega", "skills": ["skill-swagger-docs"]},
-    "rigel": {"nome": "Rigel", "skills": ["skill-layers", "skill-secur", "skill-qa", "skill-back", "skill-front", "skill-infra", "skill-swagger-docs"]}
+    "rigel": {"nome": "Rigel", "skills": ["skill-layers", "skill-secur", "skill-qa", "skill-back", "skill-front", "skill-infra", "skill-swagger-docs"]},
+    "betelgeuse": {"nome": "Betelgeuse", "skills": ["skill-pesquisa-b3"], "comum": null},
+    "lunna": {"nome": "Lunna", "skills": ["skill-texto-falado"], "comum": null}
   }
 }
