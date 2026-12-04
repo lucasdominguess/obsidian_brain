@@ -14,13 +14,18 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 
 ## Estrutura
 
-- `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase, postman-crud.
+- `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase,
+  postman-crud e varredura-seguranca (UY Scuti).
 - `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm, texto-falado (Lunna) e o guia `mcp-setup`.
 - `Skills/fin/` — mercado financeiro: pesquisa de ativos da B3 (Betelgeuse).
 - `Skills/design/` — design visual de telas, banners e artes (Antares).
 - `Docks/code-snippets/` — exemplos de código citados pela skill-layers (vão junto dela na publicação para o OpenBot).
 - `Docks/design-tools/design.py` — script da skill-design-visual: render de HTML/SVG em PNG, folha de direções,
   revisão visual, contraste, paleta e exportação (vai junto da skill, na pasta `ferramentas/`).
+- `Docks/security-tools/varredura.py` — script da skill-varredura-seguranca, só leitura: segredos e dados pessoais (árvore,
+  diff ou histórico do git, com valores mascarados), pontos quentes de código e dependências vulneráveis (osv-scanner ou
+  composer/npm audit). Vai junto da skill, na pasta `ferramentas/`; roda em qualquer projeto com
+  `python Docks/security-tools/varredura.py segredos --repo <projeto>`.
 - `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
 - `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
 - `Plans/` — planos sobre o próprio vault. Planos de projeto ficam no `plans/` de cada repositório.
@@ -55,6 +60,13 @@ tom, termos) fica em `agente/openbot/lunna/perfil-ouvinte.local.md`, fora do git
 (com o script `Docks/design-tools/design.py`) e a `skill-front`, e recebe o `_comum.md` porque também trabalha em
 repositório. Em projeto, só mexe nos arquivos de visual da tarefa; tela nova sai dele como mockup e spec para a
 Bellatrix. O gosto do usuário e as marcas ficam em `agente/openbot/antares/perfil-estilo.local.md`, fora do git.
+
+**UY Scuti** é o especialista em segurança, para qualquer projeto. Só lê: nunca edita o repositório, nunca testa uma
+credencial encontrada e mascara todo valor. Usa a skill `Skills/dev/skill-varredura-seguranca.md` com o script
+`Docks/security-tools/varredura.py`. Entra no fluxo de dev quando a tarefa cai num gatilho de segurança (login e
+permissões, upload, webhook, dado pessoal ou financeiro, `.env`/config/deploy, SQL ou shell montados à mão, dependência
+nova), entre o QA e o Rigel. A pedido do usuário, varre o projeto inteiro ou, antes de publicar, o histórico do git. O
+Rigel mantém o checklist leve de segurança e não repete o que o UY Scuti já apontou.
 
 ### Editar e publicar
 

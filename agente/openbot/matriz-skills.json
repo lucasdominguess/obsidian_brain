@@ -15,7 +15,8 @@
     "skill-supabase": "Skills/dev/skill-supabase.md",
     "skill-pesquisa-b3": "Skills/fin/skill-pesquisa-b3.md",
     "skill-texto-falado": "Skills/ops/skill-texto-falado.md",
-    "skill-design-visual": "Skills/design/skill-design-visual.md"
+    "skill-design-visual": "Skills/design/skill-design-visual.md",
+    "skill-varredura-seguranca": "Skills/dev/skill-varredura-seguranca.md"
   },
   "anexos": {
     "skill-layers": {
@@ -23,6 +24,9 @@
     },
     "skill-design-visual": {
       "Docks/design-tools": "ferramentas"
+    },
+    "skill-varredura-seguranca": {
+      "Docks/security-tools": "ferramentas"
     }
   },
   "agentes": {
@@ -35,6 +39,7 @@
     "rigel": {"nome": "Rigel", "skills": ["skill-layers", "skill-secur", "skill-qa", "skill-back", "skill-front", "skill-infra", "skill-swagger-docs"]},
     "betelgeuse": {"nome": "Betelgeuse", "skills": ["skill-pesquisa-b3"], "comum": null},
     "lunna": {"nome": "Lunna", "skills": ["skill-texto-falado"], "comum": null},
-    "antares": {"nome": "Antares", "skills": ["skill-design-visual", "skill-front"]}
+    "antares": {"nome": "Antares", "skills": ["skill-design-visual", "skill-front"]},
+    "uy-scuti": {"nome": "UY Scuti", "skills": ["skill-varredura-seguranca"]}
   }
 }
