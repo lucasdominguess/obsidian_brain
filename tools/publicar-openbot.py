@@ -6,7 +6,8 @@ Fonte (vault, no git):
   agente/openbot/<slug>/instrucoes.md      instruções do agente
   agente/openbot/<slug>/*.local.md         dados pessoais anexados ao AGENTS.md (fora do git; modelo em *.example.md)
   agente/openbot/<slug>/descricao.md       descrição curta, colada à mão no perfil (só é medida aqui)
-  agente/openbot/matriz-skills.json        skills de cada agente e anexos das skills
+  agente/openbot/matriz-skills.json        skills de cada agente e anexos das skills (arquivos de uma pasta do
+                                           vault copiados para dentro da skill, ex.: snippets, scripts)
   tools/openbot-agentes.local.json         slug -> pasta do workspace NESTE computador (fora do git)
 
 Destino (gerado, nunca editar à mão):
@@ -100,8 +101,9 @@ def montar_skill(nome: str, rel: str, anexos: dict[str, str]) -> dict[str, bytes
         origem = VAULT / pasta_vault
         if not origem.is_dir():
             raise SystemExit(f"ERRO: anexo {pasta_vault} de {nome} não existe no vault.")
-        for arq in sorted(origem.glob("*.md")):
-            arquivos[f"{destino.rstrip('/')}/{arq.name}"] = ler(arq).encode("utf-8")
+        for arq in sorted(p for p in origem.iterdir() if p.is_file() and not p.name.startswith(".")):
+            dados = ler(arq).encode("utf-8") if arq.suffix in (".md", ".py") else arq.read_bytes()
+            arquivos[f"{destino.rstrip('/')}/{arq.name}"] = dados
     skill_md = f"---\nname: {nome}\ndescription: {yaml_str(desc)}\n---\n\n{corpo.rstrip()}\n"
     arquivos["SKILL.md"] = skill_md.encode("utf-8")
     h = hashlib.sha256()

@@ -14,11 +14,15 @@
     "skill-swagger-docs": "Skills/dev/skill-swagger-docs.md",
     "skill-supabase": "Skills/dev/skill-supabase.md",
     "skill-pesquisa-b3": "Skills/fin/skill-pesquisa-b3.md",
-    "skill-texto-falado": "Skills/ops/skill-texto-falado.md"
+    "skill-texto-falado": "Skills/ops/skill-texto-falado.md",
+    "skill-design-visual": "Skills/design/skill-design-visual.md"
   },
   "anexos": {
     "skill-layers": {
       "Docks/code-snippets": "referencias"
+    },
+    "skill-design-visual": {
+      "Docks/design-tools": "ferramentas"
     }
   },
   "agentes": {
@@ -30,6 +34,7 @@
     "vega": {"nome": "Vega", "skills": ["skill-swagger-docs"]},
     "rigel": {"nome": "Rigel", "skills": ["skill-layers", "skill-secur", "skill-qa", "skill-back", "skill-front", "skill-infra", "skill-swagger-docs"]},
     "betelgeuse": {"nome": "Betelgeuse", "skills": ["skill-pesquisa-b3"], "comum": null},
-    "lunna": {"nome": "Lunna", "skills": ["skill-texto-falado"], "comum": null}
+    "lunna": {"nome": "Lunna", "skills": ["skill-texto-falado"], "comum": null},
+    "antares": {"nome": "Antares", "skills": ["skill-design-visual", "skill-front"]}
   }
 }

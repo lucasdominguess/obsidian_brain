@@ -17,7 +17,10 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 - `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase, postman-crud.
 - `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm, texto-falado (Lunna) e o guia `mcp-setup`.
 - `Skills/fin/` — mercado financeiro: pesquisa de ativos da B3 (Betelgeuse).
+- `Skills/design/` — design visual de telas, banners e artes (Antares).
 - `Docks/code-snippets/` — exemplos de código citados pela skill-layers (vão junto dela na publicação para o OpenBot).
+- `Docks/design-tools/design.py` — script da skill-design-visual: render de HTML/SVG em PNG, folha de direções,
+  revisão visual, contraste, paleta e exportação (vai junto da skill, na pasta `ferramentas/`).
 - `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
 - `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
 - `Plans/` — planos sobre o próprio vault. Planos de projeto ficam no `plans/` de cada repositório.
@@ -47,6 +50,11 @@ matriz) e usa a skill `Skills/fin/skill-pesquisa-b3.md`. O perfil do investidor 
 `Skills/ops/skill-texto-falado.md`. Também fica fora do fluxo de dev (`"comum": null`). O perfil do ouvinte (tratamento,
 tom, termos) fica em `agente/openbot/lunna/perfil-ouvinte.local.md`, fora do git. O áudio em MP3 é gerado pelo projeto
 `tts` (edge-tts), fora deste vault.
+
+**Antares** é o designer: layouts de tela, banners, posts e artes. Usa a skill `Skills/design/skill-design-visual.md`
+(com o script `Docks/design-tools/design.py`) e a `skill-front`, e recebe o `_comum.md` porque também trabalha em
+repositório. Em projeto, só mexe nos arquivos de visual da tarefa; tela nova sai dele como mockup e spec para a
+Bellatrix. O gosto do usuário e as marcas ficam em `agente/openbot/antares/perfil-estilo.local.md`, fora do git.
 
 ### Editar e publicar
 
