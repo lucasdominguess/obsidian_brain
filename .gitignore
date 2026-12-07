@@ -31,3 +31,5 @@ tools/*.local.json
 # Permissoes locais do Claude Code (por computador)
 .claude/settings.local.json
 .obsidian/plugins/obsidian-local-rest-api/data.json
+# Dados pessoais anexados ao AGENTS.md de um agente (ex.: perfil do investidor do Betelgeuse)
+agente/openbot/**/*.local.md
