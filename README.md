@@ -15,7 +15,7 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 ## Estrutura
 
 - `Skills/dev/` — skills de engenharia: layers, back, front, qa, unit-tests, dto-filler, secur, infra, swagger-docs, supabase,
-  postman-crud e varredura-seguranca (UY Scuti).
+  postman-crud, varredura-seguranca (UY Scuti) e auditoria-producao (Alnitak).
 - `Skills/ops/` — processo: planner, memory, core, mentor, notebooklm, texto-falado (Lunna) e o guia `mcp-setup`.
 - `Skills/fin/` — mercado financeiro: pesquisa de ativos da B3 (Betelgeuse).
 - `Skills/design/` — design visual de telas, banners e artes (Antares).
@@ -26,6 +26,9 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
   diff ou histórico do git, com valores mascarados), pontos quentes de código e dependências vulneráveis (osv-scanner ou
   composer/npm audit). Vai junto da skill, na pasta `ferramentas/`; roda em qualquer projeto com
   `python Docks/security-tools/varredura.py segredos --repo <projeto>`.
+- `Docks/auditoria/` — base fixa da skill-auditoria-producao: `packs/` (checklists e comandos permitidos por stack: geral,
+  php-laravel, python, node) e `modelos/` (relatório e plano de remediação). Vão junto da skill, nas pastas `packs/` e
+  `modelos/`.
 - `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
 - `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
 - `Plans/` — planos sobre o próprio vault. Planos de projeto ficam no `plans/` de cada repositório.
@@ -67,6 +70,14 @@ credencial encontrada e mascara todo valor. Usa a skill `Skills/dev/skill-varred
 permissões, upload, webhook, dado pessoal ou financeiro, `.env`/config/deploy, SQL ou shell montados à mão, dependência
 nova), entre o QA e o Rigel. A pedido do usuário, varre o projeto inteiro ou, antes de publicar, o histórico do git. O
 Rigel mantém o checklist leve de segurança e não repete o que o UY Scuti já apontou.
+
+**Alnitak** é o auditor de prontidão para produção (Go/No-Go), para qualquer projeto e linguagem: segurança, banco,
+regras de negócio, deploy, dependências e qualidade. Só lê o código; escreve o relatório em `plans/auditoria/` do
+projeto quando `plans/` é ignorado pelo git (senão, no próprio workspace), monta o plano de remediação que o Phoenix A
+executa lote a lote e, ao fim de cada lote, verifica o que foi corrigido. Usa a skill
+`Skills/dev/skill-auditoria-producao.md` (com `Docks/auditoria/`) e a skill-varredura-seguranca pelo script. O que ele
+aprende entre auditorias (registro e aprendizados) fica no workspace dele, fora do git; melhoria nos packs chega ao vault
+como proposta, e quem aplica é o usuário.
 
 ### Editar e publicar
 

@@ -16,7 +16,8 @@
     "skill-pesquisa-b3": "Skills/fin/skill-pesquisa-b3.md",
     "skill-texto-falado": "Skills/ops/skill-texto-falado.md",
     "skill-design-visual": "Skills/design/skill-design-visual.md",
-    "skill-varredura-seguranca": "Skills/dev/skill-varredura-seguranca.md"
+    "skill-varredura-seguranca": "Skills/dev/skill-varredura-seguranca.md",
+    "skill-auditoria-producao": "Skills/dev/skill-auditoria-producao.md"
   },
   "anexos": {
     "skill-layers": {
@@ -27,6 +28,10 @@
     },
     "skill-varredura-seguranca": {
       "Docks/security-tools": "ferramentas"
+    },
+    "skill-auditoria-producao": {
+      "Docks/auditoria/packs": "packs",
+      "Docks/auditoria/modelos": "modelos"
     }
   },
   "agentes": {
@@ -40,6 +45,7 @@
     "betelgeuse": {"nome": "Betelgeuse", "skills": ["skill-pesquisa-b3"], "comum": null},
     "lunna": {"nome": "Lunna", "skills": ["skill-texto-falado"], "comum": null},
     "antares": {"nome": "Antares", "skills": ["skill-design-visual", "skill-front"]},
-    "uy-scuti": {"nome": "UY Scuti", "skills": ["skill-varredura-seguranca"]}
+    "uy-scuti": {"nome": "UY Scuti", "skills": ["skill-varredura-seguranca"]},
+    "alnitak": {"nome": "Alnitak", "skills": ["skill-auditoria-producao", "skill-varredura-seguranca"]}
   }
 }
