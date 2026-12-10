@@ -8,7 +8,7 @@ das instruções dos agentes. Tem dois consumidores:
 | **Claude Code** (CLI, app desktop, IDE) | MCP `obsidian-brain-mcp` (`mcp-server/`) lê `Skills/`, `Docks/`, `ADRs/` e `Plans/`. Os agentes globais `audit-code` e `refactor-code` vêm de `agente/*.md`. | Variável `OBSIDIAN_BRAIN_ROOT` apontando para o clone |
 | **Time de agentes do OpenBot** | Recebe instruções e skills publicadas por `tools/publicar-openbot.py`. Consulta `ADRs/` pelo MCP `obsidian` nativo, só leitura. | `tools/openbot-agentes.local.json` (por computador) |
 
-A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
+As decisões estão em `ADRs/0002-time-openbot-fonte-unica-no-vault.md` e `ADRs/0003-time-openbot-projetos-isolados-e-licoes.md`.
 
 ---
 
@@ -29,12 +29,12 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 - `Docks/auditoria/` — base fixa da skill-auditoria-producao: `packs/` (checklists e comandos permitidos por stack: geral,
   php-laravel, python, node) e `modelos/` (relatório e plano de remediação). Vão junto da skill, nas pastas `packs/` e
   `modelos/`.
-- `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos.
+- `Docks/templates/AGENTS.md.template` — modelo de `AGENTS.md` e `CLAUDE.md` para projetos novos (vai junto da
+  skill-planner do Sirius, na pasta `modelos/`).
 - `ADRs/` — decisões arquiteturais duráveis (ver skill-memory).
 - `Plans/` — planos sobre o próprio vault. Planos de projeto ficam no `plans/` de cada repositório.
 - `agente/audit-code.md`, `agente/refactor-code.md` — fonte dos agentes globais do Claude Code (cópia em `~/.claude/agents/`).
 - `agente/openbot/` — fonte do time do OpenBot: `_comum.md`, `<agente>/instrucoes.md`, `<agente>/descricao.md` e `matriz-skills.json`.
-- `agente/memoria/` — notas de aprendizado que o Phoenix A cria ao fim das tarefas (a pasta nasce na primeira nota).
 - `mcp-server/` — servidor MCP em Node.js.
 - `mcp-config/` — templates de configuração do MCP por agente ou IDE.
 - `plugin/obsidian-brain/` — source do plugin que registra o MCP no app do Claude.
@@ -49,6 +49,15 @@ A decisão está em `ADRs/0002-time-openbot-fonte-unica-no-vault.md`.
 refatoração), **Sagitário A** faz backend, **Bellatrix** front-end, **Alfa Centauri** testes e checagem de dados
 sensíveis em `.md`, **Vega** documentação OpenAPI e **Rigel** revisão. Os fluxos N0, N1 e N2 estão em
 `agente/openbot/phoenix-a/instrucoes.md`.
+
+**Como o time trabalha (ADR 0003).** Cada projeto é uma pasta isolada numa raiz de projetos; a raiz fica em
+`agente/openbot/phoenix-a/projetos.local.md`, fora do git (modelo no `.example.md` ao lado). Planos e relatórios ficam
+em `plans/` do projeto, ignorado pelo git. As instruções não citam projeto, stack nem modelo: stack e comandos vêm do
+"Perfil do projeto", e o modelo de cada agente é escolhido na interface do OpenBot. Uma tarefa por conversa. Ressalvas
+não bloqueantes são corrigidas numa rodada só, no fim. O Phoenix A não recebe o `_comum.md` (`"comum": null`).
+Aprendizado: relatórios fecham com `Lição:` quando houve volta ou erro; o usuário faz a triagem, e a lição aprovada
+vira regra no vault, publicada com `tools/publicar-openbot.py`. O `--check` também acusa skill sem marcador (criada
+pelo skill learning, que fica desligado).
 
 **Betelgeuse** pesquisa ações, FIIs e ETFs da B3, fora do fluxo de dev: não recebe o `_comum.md` (`"comum": null` na
 matriz) e usa a skill `Skills/fin/skill-pesquisa-b3.md`. O perfil do investidor fica em
@@ -68,7 +77,8 @@ Bellatrix. O gosto do usuário e as marcas ficam em `agente/openbot/antares/perf
 credencial encontrada e mascara todo valor. Usa a skill `Skills/dev/skill-varredura-seguranca.md` com o script
 `Docks/security-tools/varredura.py`. Entra no fluxo de dev quando a tarefa cai num gatilho de segurança (login e
 permissões, upload, webhook, dado pessoal ou financeiro, `.env`/config/deploy, SQL ou shell montados à mão, dependência
-nova), entre o QA e o Rigel. A pedido do usuário, varre o projeto inteiro ou, antes de publicar, o histórico do git. O
+nova), depois do QA e antes do Rigel; em plano N2, uma vez por fase. Salva o relatório em `plans/seguranca/` do projeto
+quando `plans/` é ignorado pelo git (senão, no próprio workspace). A pedido do usuário, varre o projeto inteiro ou, antes de publicar, o histórico do git. O
 Rigel mantém o checklist leve de segurança e não repete o que o UY Scuti já apontou.
 
 **Alnitak** é o auditor de prontidão para produção (Go/No-Go), para qualquer projeto e linguagem: segurança, banco,

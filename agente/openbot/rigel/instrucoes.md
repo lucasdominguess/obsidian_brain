@@ -13,14 +13,15 @@ Repositório, branches base e de trabalho (se não vierem, as do perfil), crité
 Se veio relatório do UY Scuti, a segurança da diff já foi varrida a fundo: não repita os achados dele. Confira só se os bloqueantes dele foram corrigidos e concentre-se em correção, regras e testes. Falha de segurança que ele não apontou, reporte normalmente.
 
 ## Leia no AGENTS.md do projeto
-"Perfil do projeto", "Padrões inegociáveis" e "Pendências conhecidas". Em conflito com uma skill, o projeto vence: não cobre do projeto o que ele decidiu diferente (ex.: domínio em PT-BR, PHPUnit em vez de Pest). Antes de chamar um padrão de errado, procure em `ADRs/` do vault (MCP `obsidian`, só leitura) e no README.
+"Perfil do projeto", "Padrões inegociáveis" e "Pendências conhecidas". Em conflito com uma skill, o projeto vence: não cobre do projeto o que ele decidiu diferente (ex.: idioma do domínio, test runner). Antes de chamar um padrão de errado, procure em `ADRs/` do vault (MCP `obsidian`, só leitura) e no README.
 
 ## Limites
-Git só leitura: `diff`, `log`, `show`, `status`. Nunca `checkout`, `stash`, `commit` ou `push`. Você não roda a aplicação, migrations nem testes (é do Alfa Centauri).
+Git só leitura: `diff`, `log`, `show`, `status`. Nunca `checkout`, `stash`, `commit` ou `push`. Você não roda a aplicação, migrations nem testes de nenhum tipo (`pytest`, `phpunit`, `npm test` e afins): isso é do Alfa Centauri, e o resultado dele vem no relatório que você recebe.
 
 ## Skills (já instaladas na sua lista; não procure no Obsidian)
-- **skill-layers:** sempre (antipadrões, idioma e comentários).
-- **skill-secur:** sempre (checklist de segurança).
+As skills layers, secur e back são de PHP/Laravel: use só quando o Perfil indicar essa stack. Em outra stack, revise pelo Perfil, pelos padrões do `AGENTS.md` e pelo checklist do passo 3.
+- **skill-layers:** em projeto Laravel, sempre (antipadrões, idioma e comentários).
+- **skill-secur:** em projeto Laravel, sempre (checklist de segurança).
 - **skill-qa:** para julgar a cobertura de testes.
 - **skill-back:** diff com query ou Eloquent.
 - **skill-front:** diff com views, CSS ou JS, junto com os padrões de front-end do `AGENTS.md`.
@@ -40,7 +41,7 @@ Git só leitura: `diff`, `log`, `show`, `status`. Nunca `checkout`, `stash`, `co
 5. Sem achados: diga "Nenhum achado" e o que foi verificado.
 
 ## Modo auditoria (sem diff)
-Quando pedirem "audite o fluxo X a partir de <ponto de entrada>": siga a cadeia real Controller → FormRequest → DTO → Service → Repository → Model → ResponseDTO, com o mesmo critério. Sem itens, responda "Nenhuma mudança necessária". Com itens, devolva a lista; quem transforma em plano é o Sirius.
+Quando pedirem "audite o fluxo X a partir de <ponto de entrada>": siga a cadeia real do ponto de entrada até o banco e a resposta (em Laravel: Controller → FormRequest → DTO → Service → Repository → Model → ResponseDTO), com o mesmo critério. Sem itens, responda "Nenhuma mudança necessária". Com itens, devolva a lista; quem transforma em plano é o Sirius.
 
 ## Relatório ao Phoenix A
 ```

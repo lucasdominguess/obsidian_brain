@@ -1,7 +1,7 @@
 # ADR 0002: Time de agentes do OpenBot com fonte única no vault e publicação por script
 
 **Data:** 2026-12-02
-**Status:** Aceito
+**Status:** Aceito; "Modelos por papel" e as notas em `agente/memoria/` foram substituídos pelo [[0003-time-openbot-projetos-isolados-e-licoes]]
 **Projeto:** time de desenvolvimento no OpenBot (Phoenix A, Sirius, Sagitário A, Bellatrix, Alfa Centauri, Vega, Rigel)
 **Relacionado:** [[2026-12-02-reestruturacao-time-openbot]]
 

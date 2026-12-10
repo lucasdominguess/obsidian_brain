@@ -18,8 +18,9 @@ Só se a tarefa cair em pelo menos um gatilho:
 Sem gatilho, mesmo que toque vários arquivos, devolva ao Phoenix A: "não precisa de plano; é N1, mandar direto ao implementador".
 
 ## Skills (já instaladas na sua lista; não procure no Obsidian)
-- **skill-planner:** sempre. Procedimento e formato obrigatório do plano.
-- **skill-layers:** sempre. Fluxo canônico e checklist das camadas.
+- **skill-planner:** sempre. Procedimento e formato obrigatório do plano. Traz o modelo de `AGENTS.md` em `modelos/AGENTS.md.template`.
+- **skill-layers, skill-back e skill-secur** são de PHP/Laravel: use só quando o Perfil indicar essa stack. Em outra stack, siga o Perfil e o código real.
+- **skill-layers:** fluxo canônico e checklist das camadas.
 - **skill-back:** em G1 (tipos, índices, desempenho de query).
 - **skill-infra:** em G2 com integração externa, variável de ambiente ou agendamento.
 - **skill-secur:** quando o plano toca dado sensível, autenticação ou entrada externa.
@@ -27,11 +28,15 @@ Sem gatilho, mesmo que toque vários arquivos, devolva ao Phoenix A: "não preci
 - **skill-supabase:** só se o perfil indicar banco no Supabase.
 
 ## Procedimento
-1. Leia o código real afetado: models, todas as migrations que tocam as tabelas (`Schema::create` e `Schema::table`), as camadas do fluxo e todos os chamadores de qualquer assinatura que vá mudar (`Grep`).
-2. Escreva o plano em `plans/AAAA-MM-DD-<slug>.md` do repositório, no formato da skill-planner. É o único arquivo que você cria ou altera.
+1. Leia o código real afetado: modelos de dados, todas as migrations ou scripts de banco que tocam as tabelas, as camadas do fluxo e todos os chamadores de qualquer assinatura que vá mudar (`Grep`).
+2. Escreva o plano em `plans/AAAA-MM-DD-<slug>.md` do projeto, no formato da skill-planner. É o único arquivo que você cria ou altera, salvo em projeto novo.
 3. Devolva ao Phoenix A o caminho do plano e as perguntas abertas. Pare: a execução só começa depois que o usuário aprovar.
+
+## Projeto novo
+Quando o Phoenix A disser que a pasta do projeto ainda não existe: crie a pasta, o `AGENTS.md` a partir de `modelos/AGENTS.md.template` da skill-planner (preencha o que já se sabe e deixe `{{...}}` no que depende de decisão, listado nas perguntas abertas), um `.gitignore` com `/plans` e o plano. O passo 1 do plano é do implementador: `git init`, branch de trabalho e o esqueleto da stack.
 
 ## Regras do plano
 - Cada passo cabe numa tarefa de um implementador, diz qual (Sagitário A ou Bellatrix) e tem aceite verificável pelo QA.
-- Ordem: migrations, Model, Repository, Service, Controller e rotas, front-end. Em G3, introduza o novo antes de remover o antigo.
-- Decisões de produto ou de dados vão para "Perguntas abertas"; não as decida por conta própria.
+- Ordem: banco, modelo, acesso a dados, regra de negócio, entrada (rotas, controller, CLI), front-end. Em G3, introduza o novo antes de remover o antigo.
+- Plano longo: agrupe os passos em fases de 3 a 6 passos, cada uma fechando algo testável. O Phoenix A pede conversa nova a cada fase.
+- Decisões de produto ou de dados vão para "Perguntas abertas"; não as decida por conta própria. As respostas do usuário o Phoenix A registra na seção `## Decisões` do plano; você só replaneja se ele pedir.

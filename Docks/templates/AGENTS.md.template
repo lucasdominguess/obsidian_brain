@@ -2,7 +2,8 @@
 
 > Serve aos agentes do OpenBot e ao Claude Code. Os agentes do OpenBot leem o "Perfil do projeto" e as seções que a
 > função de cada um pede; o Claude Code lê pelo `CLAUDE.md` (bloco no fim deste arquivo).
-> Substitua tudo dentro de `{{ ... }}` e apague as linhas que não se aplicam. Modelo real: `AGENTS.md` do Sentinel.
+> Substitua tudo dentro de `{{ ... }}` e apague as linhas que não se aplicam. Serve para qualquer stack: os exemplos são só
+> exemplos. Cada projeto fica na sua pasta, com `/plans` no `.gitignore` (planos e relatórios do time ficam fora do git).
 
 ```markdown
 ## O projeto
@@ -23,14 +24,16 @@
 ### Perfil do projeto (para agentes)
 
 Valores concretos que as skills deixam em aberto. Em conflito com uma skill, **vale este perfil**; registre a
-divergência no relatório. Se o perfil divergir de `composer.json`/`phpunit.xml`, vale o arquivo de configuração.
+divergência no relatório. Se o perfil divergir dos arquivos de configuração (`composer.json`, `pyproject.toml`,
+`package.json`...), vale o arquivo de configuração.
 
 | Chave | Valor |
 | --- | --- |
 | Stack | {{linguagem, framework, banco}} |
 | Branch base / de trabalho | {{`main` / `ai-work`}} |
 | Commit pelos bots | {{quem pode commitar (Sagitário A, Bellatrix, Alfa Centauri, Vega), só na branch de trabalho, mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na base}} |
-| Test runner | {{`./vendor/bin/phpunit` ou `./vendor/bin/pest`; o outro não é instalado}} |
+| Test runner | {{ex.: `./vendor/bin/phpunit`, `python -m pytest`, `npm test`}} |
+| Validação | {{comandos que o implementador roda antes de entregar: lint, build, checagem de rotas. Ex.: `php -l`, `ruff check .`, `npm run build`}} |
 | Banco de teste | {{ex.: SQLite em memória (`phpunit.xml`); limitações}} |
 | Subir app local (smoke test) | {{ex.: `php artisan serve`}} |
 | Helper de resposta da API | {{classe e métodos}} |
@@ -43,7 +46,7 @@ divergência no relatório. Se o perfil divergir de `composer.json`/`phpunit.xml
 | Deploy | {{como é feito; os agentes nunca fazem deploy sem pedido}} |
 | Agendamento | {{cron, scheduler, filas}} |
 | Banco hospedado em Supabase | {{Sim / Não}} |
-| Planos | {{`plans/AAAA-MM-DD-<slug>.md`}} |
+| Planos | `plans/AAAA-MM-DD-<slug>.md` (`/plans` no `.gitignore`) |
 | Fora do alcance dos bots | {{pastas, tabelas ou serviços que só mudam com pedido explícito}} |
 | Pendências que não bloqueiam | Ver "Pendências conhecidas" no fim deste arquivo |
 
@@ -124,7 +127,7 @@ Não consulte o Brain para rename, typo, comando rápido ou pergunta sobre o có
 
 ## Regras para manter os dois arquivos saudáveis
 
-- **Perfil é fato, não desejo.** Cada linha confere com `composer.json`, `package.json`, `phpunit.xml` e `.env.example`.
+- **Perfil é fato, não desejo.** Cada linha confere com os arquivos de configuração do projeto e o `.env.example`.
 - **Não duplicar skill.** O `AGENTS.md` guarda só o que é deste projeto; o padrão geral fica nas skills.
 - **Atualizar quando a stack muda** e quando um agente sugerir texto no relatório (os agentes não editam este arquivo).
 - **Nada sensível.** Vai para o git: sem chave, token, senha, conteúdo de `.env`, IP ou host real, e-mail, caminho com

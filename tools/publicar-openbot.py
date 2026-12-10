@@ -22,7 +22,8 @@ Uso (Python 3.10+, sem dependências):
   python tools/publicar-openbot.py              publica
   python tools/publicar-openbot.py --dry-run    mostra o que mudaria, sem gravar
   python tools/publicar-openbot.py --check      sai com código 1 se algum workspace difere do vault
-                                                (ex.: alguém editou as Instruções pela interface)
+                                                (ex.: alguém editou as Instruções pela interface) ou tem
+                                                skill sem marcador nenhum (ex.: criada pelo skill learning)
   python tools/publicar-openbot.py --agente vega --agente rigel   só esses agentes
 
 Publique entre tarefas: mudar o AGENTS.md no meio de uma conversa reenvia o arquivo inteiro a ela.
@@ -147,6 +148,7 @@ def main() -> int:
         return 2
 
     diferencas = 0
+    estranhas = 0
     avisos: list[str] = []
     print(f"{'agente':<14} {'AGENTS.md':>10} {'~tokens':>8} {'descrição':>9}  skills")
     for slug in slugs:
@@ -207,6 +209,12 @@ def main() -> int:
                         mudancas.append(f"{raiz_rel.parts[0]}/{pasta.name} removida")
                         if gravar:
                             shutil.rmtree(pasta)
+                    elif (pasta.name not in desejadas and not (pasta / MARCADOR_OPENBOT).exists()
+                          and not (pasta / MARCADOR).exists()):
+                        # Skill sem marcador nenhum: criada pelo "skill learning" do OpenBot ou à mão.
+                        estranhas += 1
+                        avisos.append(f"{slug}: {raiz_rel.as_posix()}/{pasta.name} não veio do vault nem do OpenBot "
+                                      f"(skill learning?). Leve o conteúdo ao vault ou remova pela interface.")
 
         print(f"{slug:<14} {len(agents_md):>10} {len(agents_md) // 4:>8} {desc_len:>9}  "
               f"{', '.join(cfg['skills']) or '(nenhuma)'}")
@@ -216,9 +224,14 @@ def main() -> int:
     for a in avisos:
         print(f"AVISO: {a}")
     if args.check:
-        print("OK: workspaces iguais ao vault." if not diferencas else
-              f"DIFERENTE: {diferencas} item(ns) fora do vault. Rode sem --check para publicar.")
-        return 1 if diferencas else 0
+        if diferencas:
+            print(f"DIFERENTE: {diferencas} item(ns) fora do vault. Rode sem --check para publicar.")
+        if estranhas:
+            print(f"DIFERENTE: {estranhas} skill(s) sem marcador (ver AVISO acima). Publicar não resolve: "
+                  f"remova pela interface do OpenBot ou leve ao vault.")
+        if not (diferencas or estranhas):
+            print("OK: workspaces iguais ao vault.")
+        return 1 if (diferencas or estranhas) else 0
     if args.dry_run:
         print(f"{diferencas} item(ns) mudariam. Nada foi gravado.")
     else:

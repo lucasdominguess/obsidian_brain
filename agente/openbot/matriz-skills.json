@@ -23,6 +23,9 @@
     "skill-layers": {
       "Docks/code-snippets": "referencias"
     },
+    "skill-planner": {
+      "Docks/templates": "modelos"
+    },
     "skill-design-visual": {
       "Docks/design-tools": "ferramentas"
     },
@@ -35,7 +38,7 @@
     }
   },
   "agentes": {
-    "phoenix-a": {"nome": "Phoenix A", "skills": []},
+    "phoenix-a": {"nome": "Phoenix A", "skills": [], "comum": null},
     "sirius": {"nome": "Sirius", "skills": ["skill-planner", "skill-layers", "skill-back", "skill-infra", "skill-secur", "skill-memory", "skill-supabase"]},
     "sagitario-a": {"nome": "Sagitário A", "skills": ["skill-layers", "skill-back", "skill-dto-filler", "skill-secur", "skill-infra", "skill-supabase"]},
     "bellatrix": {"nome": "Bellatrix", "skills": ["skill-front"]},
