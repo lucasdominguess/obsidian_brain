@@ -59,7 +59,8 @@ Agentes/ + Skills/  (conteúdo neutro)
   em `agent_workspaces/_arquivo/agentes-claude-antigos-2026-12-17/`); o útil foi para Rigel e skill-pesquisa-b3.
 - [x] Teste no Claude Code 2.1.347 com projeto de teste: Phoenix no Opus 5.5 delega; Rigel barrado no `Write`;
   Sagitário A edita e commita. O CLI no PATH (2.1.142) não roda o Opus 5.5: atualizar com `claude update`.
-- [ ] Confirmar no app desktop que um projeto com `"agent": "phoenix-a"` abre como Phoenix A (no CLI do app funciona).
+- [x] Confirmado no app desktop (2026-12-17): sessão aberta num projeto com `"agent": "phoenix-a"` responde como
+  Phoenix A, no Opus 5.5, e reconhece o projeto pela pasta.
 - [x] O usuário removeu o plugin `obsidian-brain` do app do Claude (2026-12-17). Opcional: apagar a variável
   `OBSIDIAN_BRAIN_ROOT`.
 - [x] Publicar no OpenBot real (mudanças previstas no ADR 0004) entre tarefas.
