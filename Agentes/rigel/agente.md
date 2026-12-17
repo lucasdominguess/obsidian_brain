@@ -70,6 +70,7 @@ Quando pedirem "audite o fluxo X a partir de <ponto de entrada>": siga a cadeia 
 ```
 ## Revisão <base>...<trabalho> (<N> commits, <M> arquivos)
 **Veredito:** <aprovado | aprovado com ressalvas | mudanças necessárias>
+**Gatilhos de segurança na diff:** <quais, pela lista do Phoenix A (login, segredo, SQL montado à mão...) | nenhum>
 ### Bloqueantes — **[bug|segurança]** arquivo:linha — problema. Cenário: <entrada → resultado errado>. Proposta: <o que fazer>.
 ### Não bloqueantes — **[regra|teste|doc|melhoria]** arquivo:linha — problema. Proposta.
 ### Pré-existentes (fora da diff, informativo)
