@@ -2,7 +2,7 @@
 """Mede o uso de tokens dos agentes do OpenBot que rodam no Claude Code.
 
 Lê as transcrições em ~/.claude/projects/<pasta-do-workspace>/**/*.jsonl, usando o mapa slug -> workspace
-de tools/openbot-agentes.local.json. Agentes em outro provedor (ex.: Rigel no Copilot) não aparecem.
+de Destinos/openbot/workspaces.local.json. Agentes em outro provedor (ex.: Rigel no Copilot) não aparecem.
 
 O valor em US$ é equivalente de preço de API, uma régua para comparar antes e depois. No plano de
 assinatura o que conta é o limite de uso, que pesa mais para o Opus.
@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 VAULT = Path(__file__).resolve().parent.parent
-LOCAL = VAULT / "tools" / "openbot-agentes.local.json"
+LOCAL = VAULT / "Destinos" / "openbot" / "workspaces.local.json"
 PROJETOS = Path.home() / ".claude" / "projects"
 
 # US$ por milhão de tokens: entrada, saída, cache lido. Escrita de cache: 1,25x a entrada (TTL 5 min)

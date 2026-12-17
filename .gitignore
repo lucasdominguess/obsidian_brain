@@ -4,32 +4,18 @@
 .obsidian/core-plugins.json
 .obsidian/graph.json
 .obsidian/cache/
+# Chave do plugin Local REST API do Obsidian
+.obsidian/plugins/obsidian-local-rest-api/data.json
 
-# Dependencias do servidor MCP local
-mcp-server/node_modules/
-mcp-server/package-lock.json
+# Dados pessoais anexados às instruções de um agente (ex.: perfil do investidor do Betelgeuse)
+Agentes/**/*.local.md
 
-
-
-# Configuracoes locais geradas pelo bootstrap do Brain
-.env.brain
-brain.local.json
-mcp-config/generated/
-mcp-config/**/*.local.json
-mcp-config/**/*.backup.json
-*.mcp-backup.json
-*.backup.json
-
-# Artefatos do plugin Cowork (versiona-se o source em plugin/obsidian-brain/, nao o pacote)
-plugin/**/*.plugin
-plugin/**/*.zip
-plugin/**/node_modules/
-
-# Mapa local slug -> workspace do OpenBot (ids mudam por computador)
+# Configuração de cada destino neste computador (ex.: pastas dos workspaces do OpenBot)
+Destinos/**/*.local.json
 tools/*.local.json
 
-# Permissoes locais do Claude Code (por computador)
+# Permissões locais do Claude Code (por computador)
 .claude/settings.local.json
-.obsidian/plugins/obsidian-local-rest-api/data.json
-# Dados pessoais anexados ao AGENTS.md de um agente (ex.: perfil do investidor do Betelgeuse)
-agente/openbot/**/*.local.md
+
+# Python
+__pycache__/
