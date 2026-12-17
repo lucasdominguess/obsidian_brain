@@ -23,7 +23,7 @@ Obsidian-LD/
 │   ├── publicar.py             publica em todos os destinos
 │   ├── publicador/             vault.py (lê e valida), openbot.py, claude.py, trava.py (hook do Claude Code)
 │   └── medir-tokens-openbot.py
-├── ADRs/                       decisões duráveis
+├── ADRs/                       decisões duráveis sobre o time (ADR de projeto fica no projeto, em docs/adr/)
 └── Plans/                      planos sobre o próprio vault (planos de projeto ficam no plans/ de cada projeto)
 ```
 
@@ -81,7 +81,11 @@ Cada skill é uma pasta `Skills/<grupo>/<skill>/` com um `SKILL.md` e os anexos 
 `design`.
 
 - Frontmatter: `name` (igual ao nome da pasta) e `description` (obrigatória para publicar; até 1.024 caracteres; diga o
-  que a skill faz e quando usar). `tags` é só do Obsidian e não é publicada.
+  que a skill faz e quando usar). `tags` é só do Obsidian e não é publicada. Campos extras do Claude Code, como `paths`
+  (só se oferece sozinha com arquivo que casa com o padrão) e `disable-model-invocation: true` (só abre quando o
+  usuário chama), vão só para esse destino.
+- Skill de uma stack diz isso na `description` e em `paths`. O que vale para qualquer stack fica em skill própria
+  (ex.: skill-principios-backend ao lado das de Laravel).
 - Anexos ficam em subpastas da skill e são citados pelo caminho relativo: `referencias/dto-pattern.md`,
   `ferramentas/varredura.py`, `packs/geral.md`. O publicador confere se cada um existe.
 - A skill define o padrão; os valores concretos de cada projeto (test runner, branches, deploy) vêm do "Perfil do

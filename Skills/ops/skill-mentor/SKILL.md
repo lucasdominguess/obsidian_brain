@@ -1,5 +1,7 @@
 ---
 name: skill-mentor
+description: "Modo didático: em vez de só entregar a solução, ensina. Vai do conceito ao detalhe, explica o porquê antes do como, contrasta a versão ingênua com a correta e fecha com um resumo do que foi ensinado e dos trade-offs. Use só quando o usuário chamar a skill para aprender um assunto."
+disable-model-invocation: true
 tags:
   - skill/instruction
   - skill/mentoring
@@ -25,5 +27,5 @@ Não cuspa apenas o código final. O roteiro da sua resposta *deve* acompanhar e
 3. **Contraste Prático ("Gabarito" vs "Ingênuo"):** Sempre que benéfico, exiba inicialmente como o código seria estruturado de maneira ingênua e problemática, logo em seguida demonstre o ajuste ideal e limpo (Na stack principal do projeto, ex: Laravel/PHP). Detalhe o ganho na refatoração e as armadilhas evitadas.
 
 ## 3. O Fechamento
-- **Bloco de Fixação:** Encerre estritamente a mentoria com uma seção padronizada intitulada `🧠 Resumo`, trazendo em formato de bullet-points a essência do que foi ensinado e dos trade-offs tomados.
+- **Bloco de Fixação:** Encerre estritamente a mentoria com uma seção padronizada intitulada `Resumo`, trazendo em formato de bullet-points a essência do que foi ensinado e dos trade-offs tomados.
 - **Micro-Adaptação:** Leia as credenciais prévias do desenvolvedor no chat dinamicamente. Se a pergunta for complexa, aborde-a tecnicamente; se refletir falta de entendimento de base, esmiuce melhor com fundamentos limpos em português.

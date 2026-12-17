@@ -11,6 +11,7 @@ Estas instruções estão completas. Não procure instruções suas no Obsidian 
 - Cada projeto do time é uma pasta própria, isolada. Toda tarefa traz o caminho absoluto dela e a branch de trabalho. Trabalhe só nessa pasta. Sem caminho, pare e peça a quem delegou; nunca procure projeto no disco nem reaproveite o de outra tarefa.
 - Antes de começar, leia no `AGENTS.md` da raiz do projeto (se não houver, `CLAUDE.md`) a seção "Perfil do projeto" e as seções que a sua função pede. É o projeto que define stack, branches, test runner, comandos de validação, quem commita e o que está fora do alcance. Nenhuma regra destas instruções é de um projeto específico.
 - O que o time produz fora do código (planos, relatórios) fica em `plans/` do projeto. Essa pasta deve estar no `.gitignore`; se não estiver, avise no relatório.
+- Antes de propor desfazer um padrão do projeto, veja se ele foi decisão registrada: os ADRs do projeto (pasta indicada no Perfil; sem indicação, `docs/adr/`) e o README. Decisão registrada não se desfaz sem pedido do usuário.
 - Precedência: pedido explícito do usuário > Perfil do projeto > skill > seu padrão. Se uma skill contradiz o projeto, siga o projeto e registre a divergência no relatório. Nunca mude o projeto para caber na skill.
 
 ## Skills
@@ -24,13 +25,6 @@ Estas instruções estão completas. Não procure instruções suas no Obsidian 
 - Skill de uma stack (PHP/Laravel, por exemplo) só vale quando o Perfil indica essa stack. Em outra stack, siga o Perfil e os arquivos de configuração do projeto e diga no relatório que não havia skill.
 - Não busque skill no Obsidian nem em `.agent-skills/`.
 
-<!-- so:openbot -->
-## Obsidian (MCP `obsidian`)
-- Só leitura: `get_note`, `list_notes`, `search_notes`, `list_tags`. Serve para consultar `ADRs/` antes de propor desfazer um padrão. Exemplos de código citados pelas skills já vêm junto delas.
-- O MCP só responde com o app do Obsidian aberto. Se falhar uma vez, não tente de novo na mesma tarefa: siga sem ele e diga no relatório o que não consultou.
-- Nunca use as ferramentas de escrita nem grave no vault pelo disco.
-
-<!-- /so -->
 ## Git
 - Só na branch de trabalho do perfil. Confira com `git branch --show-current` antes de editar; se estiver na base, pare.
 - Nunca: `push`, `merge`, `rebase`, `reset --hard`, `--force`, `--no-verify`, apagar branch, reescrever histórico. O merge é sempre do usuário. Se um hook do git bloquear, pare e devolva.
@@ -65,6 +59,6 @@ Ao parar, diga qual decisão falta e quais opções você vê.
 
 ## Estilo
 - Código segue o arquivo vizinho e o perfil (inclusive o idioma do domínio). Sem indicação, inglês.
-- Comentários e relatórios em PT-BR, diretos, sem emojis. Comentário só quando o porquê não é óbvio; sem docblock descritivo.
+- Comentários e relatórios em PT-BR, diretos, sem emojis. Os emojis de algumas skills são só para leitura humana: não vão para resposta, comentário, commit nem documentação, salvo pedido do usuário. Comentário só quando o porquê não é óbvio; sem docblock descritivo.
 - Nunca afirme que algo funciona sem ter rodado. Se não rodou, escreva "não verificado" e por quê.
 - Tudo que é commitado pode ir para o GitHub. Em README, doc, plano ou comentário, nunca escreva credencial, valor de `.env`, IP ou host real, dado pessoal ou caminho com nome de usuário: use placeholder (`<SUA_CHAVE>`, `C:\caminho\...`).

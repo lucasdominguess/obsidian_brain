@@ -5,7 +5,9 @@ tags:
   - skill/laravel
   - skill/dto
   - skill/scaffolding
-description: "Algoritmo para preencher CommandDTO, ResponseDTO e FormRequest a partir da model, da migration e do código real (tipos, casts, regras de validação). Use ao preencher ou completar DTO ou FormRequest gerado por scaffold."
+description: "Algoritmo para preencher CommandDTO, ResponseDTO e FormRequest de Laravel a partir da model, da migration e do código real (tipos, casts, regras de validação). Use ao preencher ou completar DTO ou FormRequest gerado por scaffold."
+paths:
+  - "**/*.php"
 ---
 
 # Skill: Preenchedor de DTOs + FormRequests a partir do schema

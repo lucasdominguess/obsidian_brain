@@ -23,16 +23,16 @@ Sempre que uma das situacoes abaixo ocorrer, o agente deve propor ou criar um AD
 - Descoberta de bug critico de versao depois de troubleshooting.
 - Introducao de nova biblioteca base.
 - Decisao que afeta multiplos projetos, agentes ou workflows.
-- Mudanca no fluxo do time de agentes, no Brain ou em MCP.
+- Mudanca no fluxo do time de agentes ou nas skills.
 
 ## 3. Onde salvar
 
-ADRs ficam numerados na pasta `ADRs/` do vault. Agente sem permissao de gravar no vault propoe o texto do ADR no plano ou no relatorio; quem grava e o usuario.
+ADR de projeto fica no repositorio do projeto, numerado, na pasta que o Perfil do projeto indicar (sem indicacao, `docs/adr/`). ADR sobre o proprio time de agentes fica em `ADRs/` do vault. Agente que nao grava o ADR propoe o texto no plano ou no relatorio.
 
 Exemplo:
 
 ```text
-ADRs/0001-nome-da-decisao.md
+docs/adr/0001-nome-da-decisao.md
 ```
 
 ## 4. Template obrigatorio
@@ -54,4 +54,4 @@ Impacto positivo e negativo da decisao.
 
 ## 5. Retencao ativa
 
-Antes de sugerir desfazer um padrao estabelecido ou reverter codigo que parece fora do lugar, o agente deve buscar nos ADRs (MCP `obsidian`, so leitura) para verificar se aquilo foi uma decisao arquitetural documentada.
+Antes de sugerir desfazer um padrao estabelecido ou reverter codigo que parece fora do lugar, o agente deve ler os ADRs do projeto (pasta do Perfil; sem indicacao, `docs/adr/`) para verificar se aquilo foi uma decisao arquitetural documentada.

@@ -1,5 +1,8 @@
 ---
 name: skill-postman-crud
+description: "Cria no Postman, pelo MCP do Postman, as 5 requests de CRUD (list, show, create, update, delete) de uma model Laravel, na collection do projeto, com URLs, headers e bodies tirados das rotas, da migration e do FormRequest reais. Use quando pedirem para criar as rotas, o CRUD ou a collection de uma model no Postman."
+paths:
+  - "**/*.php"
 tags:
   - skill/postman
   - skill/api

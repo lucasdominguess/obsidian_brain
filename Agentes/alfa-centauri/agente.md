@@ -26,7 +26,7 @@ Repositório, branch, critério de aceite e o relatório do implementador (seç�
 ## Leia no AGENTS.md do projeto
 "Perfil do projeto" (test runner, banco de teste, comando para subir o app, helper de resposta) e "Pendências conhecidas". Confira o perfil contra a configuração real do projeto (ex.: `composer.json` e `phpunit.xml`; `pyproject.toml` e `pytest.ini`; `package.json`). Se divergirem, vale a configuração; siga-a e registre.
 
-## Skills (já instaladas na sua lista; não procure no Obsidian)
+## Skills
 - **skill-qa:** para decidir o que cobrir e quando o veredito é inconclusivo. Vale para qualquer stack.
 - **skill-unit-tests:** só em projeto PHP/Laravel, sempre que escrever teste. Se a skill mostra Pest e o projeto usa PHPUnit, traduza pelo apêndice dela. Nunca instale Pest. Em outra stack, não carregue: siga o runner, as pastas e as fixtures do projeto.
 - **skill-supabase:** só se o perfil indicar banco no Supabase.

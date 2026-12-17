@@ -39,7 +39,7 @@ Agentes/ + Skills/  (conteúdo neutro)
   `setup-environment.md`, skill-core, mcp-setup, `tools/publicar-openbot.py`, `matriz-skills.json`.
 - [x] Prova: publicação nova igual à antiga (184 comparações); só mudam o cabeçalho do `AGENTS.md` e a origem no
   marcador das skills.
-- [ ] Publicar nos workspaces reais do OpenBot (só cabeçalho e marcador mudam) — depois do ok do usuário.
+- [x] Publicar nos workspaces reais do OpenBot (só cabeçalho e marcador mudam) — depois do ok do usuário.
 
 ## Fase 2 — o time no Claude Code
 
@@ -62,20 +62,25 @@ Agentes/ + Skills/  (conteúdo neutro)
 - [ ] Confirmar no app desktop que um projeto com `"agent": "phoenix-a"` abre como Phoenix A (no CLI do app funciona).
 - [ ] Usuário: desligar o plugin `obsidian-brain` no app do Claude (vem da conta; ainda há um `node` rodando o
   `mcp-server/index.js` antigo); se quiser, apagar a variável `OBSIDIAN_BRAIN_ROOT`.
-- [ ] Publicar no OpenBot real (mudanças previstas no ADR 0004) entre tarefas.
+- [x] Publicar no OpenBot real (mudanças previstas no ADR 0004) entre tarefas.
 - [ ] Decidir: Sirius (planos G1–G3), Rigel e UY Scuti fazem trabalho crítico e, pela regra de modelos, estão em
   Sonnet. Trocar é uma linha em `por_agente` do `config.json`.
 
 ## Fase 3 — conteúdo das skills
 
-- [ ] Laravel no nome, na descrição e em `paths` (layers, back, dto-filler, front, secur, supabase, swagger-docs,
-  unit-tests, postman-crud); princípios sem stack em skill própria.
-- [ ] skill-unit-tests (694 linhas) abaixo de 500 + arquivos de referência.
-- [ ] `description` na skill-mentor (só quando chamada), skill-postman-crud e skill-notebooklm.
-- [ ] Regras úteis da antiga skill-core para o `_comum.md`: não carregar skill em tarefa mecânica; emojis das skills
+- [x] Laravel na descrição e em `paths` (layers, back, dto-filler, front, secur, supabase, swagger-docs,
+  unit-tests, postman-crud); os nomes ficam (decisão do usuário). Princípios sem stack na skill-principios-backend,
+  dada a Sagitário A, Sirius e Rigel.
+- [x] skill-unit-tests (694 linhas) abaixo de 500 + arquivos de referência (283 linhas; exemplos por camada e helpers
+  do Pest em `referencias/`).
+- [x] `description` na skill-mentor (só quando chamada), skill-postman-crud e skill-notebooklm. Mentor e notebooklm
+  com `disable-model-invocation: true` (no Claude Code só abrem quando o usuário chama).
+- [x] Regras úteis da antiga skill-core para o `_comum.md`: não carregar skill em tarefa mecânica; emojis das skills
   não vão para resposta, commit ou código; consultar ADR antes de propor desfazer um padrão.
-- [ ] Consulta a ADR sem MCP: ADR de projeto mora no projeto. Tirar o bloco do MCP `obsidian` do `_comum.md` e as
-  menções em Sirius e Rigel. O ADR 0001 (saldo de estoque) é de projeto: levar ao repositório dele.
+- [x] Consulta a ADR sem MCP: ADR de projeto mora no projeto (pasta do Perfil; padrão `docs/adr/`, linha nova no
+  modelo de `AGENTS.md`). Saíram o bloco do MCP `obsidian` do `_comum.md` e as menções em Sirius, Rigel, Antares e
+  skill-memory.
+- [ ] O ADR 0001 (saldo de estoque) é de projeto: levar ao repositório dele — só com o ok do usuário.
 
 ## Fase 4 — automação e paridade
 

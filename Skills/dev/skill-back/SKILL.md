@@ -5,7 +5,9 @@ tags:
   - skill/php
   - skill/laravel
   - skill/arquitetura
-description: "Padrões de backend PHP/Laravel: Eloquent, queries, índices, cache, desempenho e postura de código. Use ao mexer em query, modelo de dados ou desempenho de banco, ou ao revisar código backend."
+description: "Padrões de backend PHP/Laravel: Eloquent, queries, índices, cache, desempenho e postura de código. Use ao mexer em query, modelo de dados ou desempenho de banco, ou ao revisar código backend, em projeto Laravel."
+paths:
+  - "**/*.php"
 ---
 
 # Skill: Engenheiro de Software Backend Sênior

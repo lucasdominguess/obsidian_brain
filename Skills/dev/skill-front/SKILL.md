@@ -4,7 +4,11 @@ tags:
   - skill/frontend
   - skill/ui
   - skill/stitch
-description: "Arquitetura de front-end Blade/Vanilla: Blade + CSS + JS por tela, tokens globais, tema claro/escuro e uso do Stitch. Use ao criar ou alterar tela, componente ou tema, ou ao revisar diff de front-end."
+description: "Arquitetura de front-end Laravel Blade com CSS e JS puros: Blade + CSS + JS por tela, tokens globais, tema claro/escuro e uso do Stitch. Use ao criar ou alterar tela, componente ou tema, ou ao revisar diff de front-end."
+paths:
+  - "**/*.blade.php"
+  - "resources/css/**"
+  - "resources/js/**"
 ---
 
 # Skill: Engenheiro de Frontend e UI Design

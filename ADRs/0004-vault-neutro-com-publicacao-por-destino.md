@@ -53,6 +53,12 @@ Claude Code agora, outra depois), com tudo versionado no git do vault.
   coberto por Sagitário A e pelo `_comum`) e `pesquisa-ativo` (o útil foi para a skill-pesquisa-b3). As cópias do
   `~/.claude/agents` foram arquivadas fora do vault.
 
+- **Fase 3 (conteúdo).** ADR de projeto mora no repositório do projeto, na pasta que o Perfil indicar (padrão
+  `docs/adr/`); `ADRs/` do vault fica para decisões sobre o próprio time. Skills de Laravel mantêm o nome e dizem a
+  stack na `description` e em `paths` (o Claude Code só as oferece sozinho quando há arquivo PHP); o que vale em
+  qualquer stack fica na skill-principios-backend. Campos extras do frontmatter (`paths`,
+  `disable-model-invocation`) vão só ao Claude Code; o OpenBot recebe `name` e `description`.
+
 Alternativas descartadas:
 - Ler o vault pelo caminho absoluto (um `CLAUDE.md` apontando para o arquivo): perde a descoberta automática da skill
   pela descrição.
@@ -66,10 +72,12 @@ Alternativas descartadas:
 - **Positivas:** cada skill completa num lugar só; o Obsidian mostra a ficha do agente como Propriedades; erro de
   skill ou de marcador é barrado antes de publicar; uma ferramenta nova não toca no conteúdo; sem servidor para manter.
 - **Negativas:** vários arquivos `SKILL.md` no Obsidian (a pasta diz qual é qual); os marcadores aparecem no modo de
-  edição; Sirius e Rigel ainda citam o MCP `obsidian` para consultar ADRs (fase 3); sem backup, um `*.local.md` perdido
+  edição; sem backup, um `*.local.md` perdido
   precisa ser refeito do modelo. A trava lê comando de terminal por heurística: pega o descuido, não quem quer
-  contornar (`python -c` passa). As 17 skills ficam visíveis em toda sessão do Claude Code, inclusive para agentes que
-  não as usam; as instruções dizem para usar só as suas.
+  contornar (`python -c` passa). As 21 skills ficam visíveis em toda sessão do Claude Code, inclusive para agentes que
+  não as usam (as de Laravel só se oferecem sozinhas com arquivo PHP); as instruções dizem para usar só as suas. No
+  OpenBot, `disable-model-invocation` não existe: lá a skill-mentor e a skill-notebooklm só não são instaladas em
+  nenhum agente.
 - **Verificação da fase 1:** a publicação nova para o OpenBot gerou o mesmo conteúdo da antiga (184 comparações em 12
   agentes); só mudaram a linha de cabeçalho do `AGENTS.md` e o caminho de origem no marcador das skills.
 - **Verificação da fase 2:** a trava acertou 60 de 60 chamadas de exemplo (git leitura e commit, escrita fora de
@@ -78,3 +86,7 @@ Alternativas descartadas:
   pelo `Agent`; o Rigel (Sonnet 5.5) foi barrado ao tentar o `Write` e rodou o `git status`; o Sagitário A (Sonnet 5.5)
   corrigiu o arquivo e commitou sem bloqueio. No OpenBot mudaram só os trechos previstos (caminhos com marca, a frase
   das skills dividida em dois itens, o modo auditoria do Rigel e o modelo de projeto).
+- **Verificação da fase 3:** `--validar` passou (12 agentes, 21 skills, nenhuma sem descrição); `--check` deu os dois
+  destinos iguais ao vault depois de publicar; a saída gerada foi conferida (frontmatter com `paths` e
+  `disable-model-invocation` no Claude, `referencias/` da skill-unit-tests publicada, skill nova nos workspaces do
+  OpenBot de Sagitário A, Sirius e Rigel).

@@ -47,6 +47,7 @@ divergência no relatório. Se o perfil divergir dos arquivos de configuração 
 | Agendamento | {{cron, scheduler, filas}} |
 | Banco hospedado em Supabase | {{Sim / Não}} |
 | Planos | `plans/AAAA-MM-DD-<slug>.md` (`/plans` no `.gitignore`) |
+| ADRs | {{pasta das decisões de arquitetura; padrão `docs/adr/`}} |
 | Fora do alcance dos bots | {{pastas, tabelas ou serviços que só mudam com pedido explícito}} |
 | Pendências que não bloqueiam | Ver "Pendências conhecidas" no fim deste arquivo |
 

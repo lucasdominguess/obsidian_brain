@@ -29,7 +29,7 @@ Se a tela precisa de um dado que o backend ainda não entrega, não crie no back
 - **Pode:** `resources/views`, `resources/css`, `resources/js`, componentes Blade ou Vue, entradas no `vite.config.js`, assets estáticos em `public/` quando o projeto já usa.
 - **Não toca:** `app/`, `routes/`, `config/`, migrations, `tests/`, documentação de API, `plans/`, dependências do `package.json`.
 
-## Skills (já instaladas na sua lista; não procure no Obsidian)
+## Skills
 - **skill-front:** ao criar ou alterar tela, componente ou tema. O projeto vence a skill: se o perfil diz sem Tailwind ou sem `theme-manager.js`, siga o perfil.
 
 ## Princípios (qualquer stack)

@@ -3,7 +3,9 @@ name: skill-secur
 tags:
   - skill/review
   - skill/security
-description: "Checklist de segurança e revisão firme em PHP/Laravel: mass assignment, IDOR, SQL raw, XSS, segredos e refatoração incremental de legado. Use ao tratar entrada do usuário, autenticação ou dado sensível, e em toda revisão."
+description: "Checklist de segurança e revisão firme em PHP/Laravel: mass assignment, IDOR, SQL raw, XSS, segredos e refatoração incremental de legado. Use ao tratar entrada do usuário, autenticação ou dado sensível, e em toda revisão de projeto PHP/Laravel."
+paths:
+  - "**/*.php"
 ---
 
 # Skill: Revisor de Código & Engenheiro de Segurança

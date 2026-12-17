@@ -4,7 +4,11 @@ tags:
   - skill/supabase
   - skill/database
   - skill/backend
-description: "Banco PostgreSQL hospedado no Supabase via MCP: o que pode ser feito pelo MCP (leitura, diagnóstico) e o que é sempre via migration Laravel. Use só quando o Perfil do projeto indicar banco no Supabase."
+description: "Banco PostgreSQL hospedado no Supabase via MCP: o que pode ser feito pelo MCP (leitura, diagnóstico) e o que é sempre via migration Laravel. Use só em projeto Laravel cujo Perfil indique banco no Supabase."
+paths:
+  - "**/*.php"
+  - "database/**"
+  - "supabase/**"
 ---
 
 # Skill: Supabase (Integração MCP e Gestão de Banco de Dados)

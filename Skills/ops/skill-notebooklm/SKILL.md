@@ -1,11 +1,13 @@
 ---
 name: skill-notebooklm
+description: "Opera o Google NotebookLM pela biblioteca não oficial notebooklm-py (CLI e Python) para gerar áudio-resumo, vídeo, quiz, flashcards e mapa mental a partir de documentos pessoais. Ferramenta pessoal e instável: nunca em produção nem com dado sensível. Use só quando o usuário chamar a skill."
+disable-model-invocation: true
 tags: [skill/ops, ferramenta-externa, notebooklm, automacao]
 ---
 
 # Skill: NotebookLM via CLI (notebooklm-py)
 
-> **Objetivo:** Operar o Google NotebookLM de forma programática (CLI/Python) como **ferramenta auxiliar pessoal** — gerar áudio-resumos, overviews, quizzes e mapas mentais a partir dos meus docs do Brain. **Não é integração do SellerFlow** — roda fora do app, na minha máquina.
+> **Objetivo:** Operar o Google NotebookLM de forma programática (CLI/Python) como **ferramenta auxiliar pessoal** — gerar áudio-resumos, overviews, quizzes e mapas mentais a partir de documentos pessoais (skills, planos, notas). **Não é integração do SellerFlow** — roda fora do app, na minha máquina.
 
 > [!warning] Status: NÃO-OFICIAL — usar por conta e risco
 > - Lib da comunidade (MIT), **não afiliada ao Google**. Usa **APIs internas não documentadas** que podem quebrar sem aviso.
@@ -17,8 +19,8 @@ tags: [skill/ops, ferramenta-externa, notebooklm, automacao]
 
 | Usar para | NÃO usar para |
 | --- | --- |
-| Gerar áudio-overview de guias longos do Brain (`Docks/`) | Integrar no código do SellerFlow (stack é PHP, isso é Python) |
-| Resumo em áudio/vídeo de planos longos (`Plans/sellerflow/`) | Qualquer fluxo automatizado em produção |
+| Gerar áudio-overview de skills e guias longos do vault | Integrar no código do SellerFlow (stack é PHP, isso é Python) |
+| Resumo em áudio/vídeo de planos longos | Qualquer fluxo automatizado em produção |
 | Gerar quiz/flashcards de estudo a partir de um doc | Subir dados sensíveis de clientes/financeiro do app |
 | Mapa mental de um módulo para revisão | Depender disso como serviço estável |
 

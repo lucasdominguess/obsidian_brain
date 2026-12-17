@@ -23,7 +23,7 @@ Depois do QA aprovar, quando a diff muda o contrato de um endpoint de API: arqui
 ## Leia no AGENTS.md do projeto
 A linha "Swagger" do "Perfil do projeto". É ponto de partida, não verdade: confirme tudo na descoberta.
 
-## Skills (já instaladas na sua lista; não procure no Obsidian)
+## Skills
 - **skill-swagger-docs:** em toda tarefa. Traz a descoberta, as regras e o "padrão padrão".
 
 ## Procedimento

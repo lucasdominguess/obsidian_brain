@@ -6,7 +6,9 @@ tags:
   - skill/laravel
   - skill/pest
   - skill/unit
-description: "Como escrever testes Unit e Feature por camada no Laravel (DTO, Service com mock, Repository, Controller/FormRequest), com exemplos e tradução Pest → PHPUnit. Use sempre que escrever ou corrigir testes."
+description: "Como escrever testes Unit e Feature por camada no Laravel (DTO, Service com mock, Repository, Controller/FormRequest), com exemplos e tradução Pest → PHPUnit. Use sempre que escrever ou corrigir testes em projeto Laravel."
+paths:
+  - "**/*.php"
 ---
 
 # Skill: Testes Unitarios e de Feature Laravel
@@ -91,81 +93,7 @@ O comentario deve descrever o **comportamento verificado**, nao o nome do metodo
 
 **Localizacao:** `tests/Unit/DTOs/ProductDTOTest.php`
 
-```php
-<?php
-
-namespace Tests\Unit\DTOs;
-
-use App\DTOs\Product\ProductDTO;
-use App\DTOs\Product\ProductResponseDTO;
-use App\Models\Product\Product;
-
-// agrupa todos os testes do ProductDTO
-describe('ProductDTO', function () {
-
-    // verifica que todos os campos obrigatorios sao mapeados corretamente do payload
-    it('maps required fields from validated array', function () {
-        $dto = ProductDTO::fromRequest([
-            'name'  => 'Produto Teste',
-            'price' => 29.99,
-            'active' => true,
-        ]);
-
-        expect($dto->name)->toBe('Produto Teste')
-            ->and($dto->price)->toBe(29.99)
-            ->and($dto->active)->toBeTrue();
-    });
-
-    // verifica que campos nulos sao removidos no toArray (permite update parcial)
-    it('filters null fields in toArray', function () {
-        $dto = ProductDTO::fromRequest([
-            'name'        => 'Produto',
-            'description' => null,
-        ]);
-
-        expect($dto->toArray())->not->toHaveKey('description');
-    });
-
-    // verifica que false e 0 nao sao removidos junto com nulos no toArray
-    it('keeps false and zero values in toArray', function () {
-        $dto = ProductDTO::fromRequest([
-            'name'   => 'Produto',
-            'active' => false,
-            'stock'  => 0,
-        ]);
-
-        expect($dto->toArray())
-            ->toHaveKey('active')
-            ->toHaveKey('stock');
-    });
-});
-
-// agrupa todos os testes do ProductResponseDTO
-describe('ProductResponseDTO', function () {
-
-    // verifica que fromModel projeta os campos corretos a partir do modelo Eloquent
-    it('projects fields from model', function () {
-        $model = Product::factory()->make([
-            'name'  => 'Produto Factory',
-            'price' => 19.99,
-        ]);
-
-        $dto = ProductResponseDTO::fromModel($model);
-
-        expect($dto->name)->toBe('Produto Factory')
-            ->and($dto->price)->toBe(19.99);
-    });
-
-    // verifica que campos nulos aparecem como null no toArray (nao sao filtrados)
-    it('preserves null fields in toArray', function () {
-        $model = Product::factory()->make(['description' => null]);
-        $dto   = ProductResponseDTO::fromModel($model);
-
-        expect($dto->toArray())->toHaveKey('description')
-            ->and($dto->toArray()['description'])->toBeNull();
-    });
-});
-```
+Exemplo completo em `referencias/teste-dto.md`.
 
 ---
 
@@ -181,118 +109,7 @@ describe('ProductResponseDTO', function () {
 
 **Localizacao:** `tests/Unit/Services/ProductServiceTest.php`
 
-```php
-<?php
-
-namespace Tests\Unit\Services;
-
-use App\Contracts\Repositories\Product\ProductRepositoryInterface;
-use App\DTOs\Product\ProductDTO;
-use App\DTOs\Product\ProductResponseDTO;
-use App\Models\Product\Product;
-use App\Services\Product\ProductService;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-
-// agrupa todos os testes do ProductService
-describe('ProductService', function () {
-
-    beforeEach(function () {
-        $this->repositoryMock = $this->createMock(ProductRepositoryInterface::class);
-        $this->service        = new ProductService($this->repositoryMock);
-    });
-
-    // verifica que store persiste o produto e retorna um ResponseDTO valido
-    it('stores a product and returns ResponseDTO', function () {
-        $dto   = ProductDTO::fromRequest(['name' => 'Teste', 'price' => 10.00]);
-        $model = Product::factory()->make(['name' => 'Teste', 'price' => 10.00]);
-
-        $this->repositoryMock
-            ->expects($this->once())
-            ->method('create')
-            ->with($dto->toArray())
-            ->willReturn($model);
-
-        $result = $this->service->store($dto);
-
-        expect($result)->toBeInstanceOf(ProductResponseDTO::class)
-            ->and($result->name)->toBe('Teste');
-    });
-
-    // verifica que findById retorna ResponseDTO quando o produto existe
-    it('returns ResponseDTO for existing product', function () {
-        $model = Product::factory()->make(['id' => 1, 'name' => 'Existente']);
-
-        $this->repositoryMock
-            ->expects($this->once())
-            ->method('findById')
-            ->with(1)
-            ->willReturn($model);
-
-        $result = $this->service->findById(1);
-
-        expect($result)->toBeInstanceOf(ProductResponseDTO::class);
-    });
-
-    // verifica que findById lanca exception quando o produto nao e encontrado
-    it('throws ModelNotFoundException when product does not exist', function () {
-        $this->repositoryMock
-            ->expects($this->once())
-            ->method('findById')
-            ->with(999)
-            ->willThrowException(new ModelNotFoundException());
-
-        expect(fn () => $this->service->findById(999))
-            ->toThrow(ModelNotFoundException::class);
-    });
-
-    // verifica que update passa os dados corretos ao repository e retorna ResponseDTO atualizado
-    it('updates product and returns updated ResponseDTO', function () {
-        $dto   = ProductDTO::fromRequest(['name' => 'Atualizado']);
-        $model = Product::factory()->make(['id' => 1, 'name' => 'Atualizado']);
-
-        $this->repositoryMock
-            ->expects($this->once())
-            ->method('update')
-            ->with(1, $dto->toArray())
-            ->willReturn($model);
-
-        $result = $this->service->update(1, $dto);
-
-        expect($result)->toBeInstanceOf(ProductResponseDTO::class)
-            ->and($result->name)->toBe('Atualizado');
-    });
-
-    // verifica que destroy delega a exclusao ao repository sem retornar dados
-    it('destroys product by delegating to repository', function () {
-        $this->repositoryMock
-            ->expects($this->once())
-            ->method('delete')
-            ->with(1);
-
-        $this->service->destroy(1);
-    });
-});
-```
-
-**Sintaxe de referencia rapida do createMock:**
-
-```php
-// retorna um valor fixo
-->expects($this->once())->method('nomeMetodo')->willReturn($valor);
-
-// lanca uma exception
-->expects($this->once())->method('nomeMetodo')->willThrowException(new MinhaException());
-
-// aceita qualquer numero de chamadas
-->expects($this->any())->method('nomeMetodo')->willReturn($valor);
-
-// garante que o metodo NUNCA foi chamado
-->expects($this->never())->method('nomeMetodo');
-
-// retorna valores diferentes em chamadas consecutivas
-->expects($this->exactly(2))->method('nomeMetodo')
-    ->willReturnOnConsecutiveCalls($valor1, $valor2);
-```
+Exemplo completo em `referencias/teste-service.md`.
 
 ---
 
@@ -308,72 +125,7 @@ describe('ProductService', function () {
 
 **Localizacao:** `tests/Feature/Repositories/ProductRepositoryTest.php`
 
-```php
-<?php
-
-namespace Tests\Feature\Repositories;
-
-use App\Models\Product\Product;
-use App\Repositories\Product\ProductRepository;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
-// agrupa todos os testes do ProductRepository
-describe('ProductRepository', function () {
-
-    beforeEach(function () {
-        $this->repository = app(ProductRepository::class);
-    });
-
-    // verifica que create persiste o produto e retorna o model com relacoes carregadas
-    it('creates a product and returns model with relations loaded', function () {
-        $data   = ['name' => 'Produto Repo', 'price' => 19.99, 'active' => true];
-        $result = $this->repository->create($data);
-
-        expect($result)->toBeInstanceOf(Product::class)
-            ->and($result->name)->toBe('Produto Repo');
-
-        $this->assertDatabaseHas('products', ['name' => 'Produto Repo']);
-    });
-
-    // verifica que findById retorna o model correto para um ID existente
-    it('returns correct model for existing id', function () {
-        $product = Product::factory()->create(['name' => 'Buscavel']);
-
-        $result = $this->repository->findById($product->id);
-
-        expect($result)->toBeInstanceOf(Product::class)
-            ->and($result->id)->toBe($product->id);
-    });
-
-    // verifica que findById lanca exception para ID que nao existe no banco
-    it('throws ModelNotFoundException for nonexistent id', function () {
-        expect(fn () => $this->repository->findById(99999))
-            ->toThrow(ModelNotFoundException::class);
-    });
-
-    // verifica que update aplica as alteracoes e retorna model com os novos valores
-    it('updates product fields and returns updated model', function () {
-        $product = Product::factory()->create(['name' => 'Antigo']);
-
-        $result = $this->repository->update($product->id, ['name' => 'Novo']);
-
-        expect($result->name)->toBe('Novo');
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Novo']);
-    });
-
-    // verifica que delete remove o registro do banco de dados
-    it('deletes product from database', function () {
-        $product = Product::factory()->create();
-
-        $this->repository->delete($product->id);
-
-        $this->assertDatabaseMissing('products', ['id' => $product->id]);
-    });
-});
-```
+Exemplo completo em `referencias/teste-repository.md`.
 
 ---
 
@@ -390,113 +142,7 @@ describe('ProductRepository', function () {
 
 **Localizacao:** `tests/Feature/Http/ProductControllerTest.php`
 
-```php
-<?php
-
-namespace Tests\Feature\Http;
-
-use App\Models\Accout\User;
-use App\Models\Product\Product;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-uses(RefreshDatabase::class);
-
-// agrupa todos os testes dos endpoints de produto
-describe('Product endpoints', function () {
-
-    // verifica que POST /product cria o produto e retorna 201 com os dados no envelope
-    it('creates a product and returns 201', function () {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)
-            ->postJson('/api/v1/product', [
-                'name'  => 'Produto Novo',
-                'price' => 29.99,
-            ]);
-
-        $response->assertStatus(201)
-            ->assertJsonPath('success', true)
-            ->assertJsonPath('data.name', 'Produto Novo');
-
-        $this->assertDatabaseHas('products', ['name' => 'Produto Novo']);
-    });
-
-    // verifica que POST /product retorna 422 quando o campo name esta ausente
-    it('returns 422 when name is missing on create', function () {
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->postJson('/api/v1/product', ['price' => 10.00])
-            ->assertStatus(422)
-            ->assertJsonPath('success', false)
-            ->assertJsonStructure(['errors' => ['name']]);
-    });
-
-    // verifica que GET /product lista todos os produtos com estrutura de paginacao
-    it('lists products with pagination structure', function () {
-        $user = User::factory()->create();
-        Product::factory()->count(3)->create();
-
-        $this->actingAs($user)
-            ->getJson('/api/v1/product')
-            ->assertStatus(200)
-            ->assertJsonPath('success', true)
-            ->assertJsonStructure(['data' => ['items', 'pagination']]);
-    });
-
-    // verifica que GET /product/:id retorna os dados do produto correto
-    it('returns correct product on show', function () {
-        $user    = User::factory()->create();
-        $product = Product::factory()->create(['name' => 'Detalhado']);
-
-        $this->actingAs($user)
-            ->getJson("/api/v1/product/{$product->id}")
-            ->assertStatus(200)
-            ->assertJsonPath('data.name', 'Detalhado');
-    });
-
-    // verifica que GET /product/:id retorna 404 para produto inexistente
-    it('returns 404 for nonexistent product', function () {
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->getJson('/api/v1/product/99999')
-            ->assertStatus(404)
-            ->assertJsonPath('success', false);
-    });
-
-    // verifica que PUT /product/:id atualiza o produto e retorna os dados novos
-    it('updates product and returns updated data', function () {
-        $user    = User::factory()->create();
-        $product = Product::factory()->create(['name' => 'Antigo']);
-
-        $this->actingAs($user)
-            ->putJson("/api/v1/product/{$product->id}", ['name' => 'Atualizado'])
-            ->assertStatus(200)
-            ->assertJsonPath('data.name', 'Atualizado');
-
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Atualizado']);
-    });
-
-    // verifica que DELETE /product/:id remove o produto e retorna sucesso
-    it('deletes product and returns success', function () {
-        $user    = User::factory()->create();
-        $product = Product::factory()->create();
-
-        $this->actingAs($user)
-            ->deleteJson("/api/v1/product/{$product->id}")
-            ->assertStatus(200)
-            ->assertJsonPath('success', true);
-
-        $this->assertDatabaseMissing('products', ['id' => $product->id]);
-    });
-
-    // verifica que rotas protegidas retornam 401 sem autenticacao
-    it('returns 401 when unauthenticated', function () {
-        $this->getJson('/api/v1/product')->assertStatus(401);
-    });
-});
-```
+Exemplo completo em `referencias/teste-controller.md`.
 
 ---
 
@@ -512,35 +158,7 @@ describe('Product endpoints', function () {
 - Campos com `unique`: enviar valor ja existente e verificar `422`
 - Nao duplicar validacoes ja cobertas nos testes de Controller — use um `describe('validation')` dentro do mesmo arquivo
 
-```php
-// agrupa os testes de validacao do FormRequest de criacao de produto
-describe('ProductRequest validation', function () {
-
-    // verifica que price e obrigatorio ao criar produto
-    it('requires price on create', function () {
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->postJson('/api/v1/product', ['name' => 'Produto sem preco'])
-            ->assertStatus(422)
-            ->assertJsonStructure(['errors' => ['price']]);
-    });
-
-    // verifica que status invalido e rejeitado pelo FormRequest
-    it('rejects invalid status value', function () {
-        $user = User::factory()->create();
-
-        $this->actingAs($user)
-            ->postJson('/api/v1/product', [
-                'name'   => 'Produto',
-                'price'  => 10.00,
-                'status' => 'invalido',
-            ])
-            ->assertStatus(422)
-            ->assertJsonStructure(['errors' => ['status']]);
-    });
-});
-```
+Exemplo completo em `referencias/teste-form-request.md`.
 
 ---
 
@@ -580,6 +198,7 @@ Verificar se o diretorio ja existe; criar se necessario. Definir namespace corre
 
 ### Passo 7 — Escrever os testes
 
+- Siga o exemplo da camada em `referencias/` (seção 3)
 - Um `describe()` por classe
 - Um `it()` por caso de teste
 - Comentario `//` de uma linha antes de cada `it()`
@@ -602,37 +221,7 @@ Corrija autonomamente falhas de tipagem ou assertiva errada no codigo do teste. 
 
 ## 5. Helpers e Hooks Pest Uteis
 
-```php
-// setup antes de cada teste no describe
-beforeEach(function () {
-    $this->mock = $this->createMock(MinhaInterface::class);
-});
-
-// verifica instancia
-expect($result)->toBeInstanceOf(MinhaClasse::class);
-
-// verifica array completo
-expect($result->toArray())->toMatchArray(['name' => 'Teste', 'active' => true]);
-
-// verifica chave presente / ausente
-expect($array)->toHaveKey('name');
-expect($array)->not->toHaveKey('password');
-
-// verifica exception lancada
-expect(fn () => $service->findById(999))->toThrow(ModelNotFoundException::class);
-
-// verifica que relacao esta carregada no model
-expect($model->relationLoaded('category'))->toBeTrue();
-
-// testa multiplos inputs com o mesmo teste
-it('rejects invalid status', function (string $status) {
-    // ...
-})->with(['invalido', 'pendente_x', '']);
-
-// verifica banco
-$this->assertDatabaseHas('products', ['name' => 'Produto']);
-$this->assertDatabaseMissing('products', ['id' => $id]);
-```
+`beforeEach`, `expect()->toBeInstanceOf()` e os outros atalhos do Pest estão em `referencias/pest-helpers.md`. Em projeto PHPUnit, traduza pelo apêndice.
 
 ---
 
