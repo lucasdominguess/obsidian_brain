@@ -91,4 +91,5 @@ Agentes/ + Skills/  (conteúdo neutro)
 - [x] Script de medir tokens removido a pedido do usuário (`tools/medir-tokens-openbot.py`; fica no histórico do
   git). O custo da paridade vem do que cada ferramenta mostra.
 - [x] Tarefas de referência em `tools/paridade/` (projeto montado por script, três tarefas, conferidor).
-- [ ] Rodada 1 de paridade: lado Claude Code rodado; lado OpenBot com o usuário (resultado em `Plans/paridade/`).
+- [x] Rodada 1 de paridade (`Plans/paridade/2026-12-17.md`): nota máxima nas três tarefas nos dois destinos, mesmo
+  fluxo. Ajuste que saiu dela: UY Scuti em revisão avulsa com gatilho de segurança.
