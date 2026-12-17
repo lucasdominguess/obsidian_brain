@@ -1,7 +1,7 @@
 # ADR 0003: Time do OpenBot com projetos isolados, conversa por tarefa e lições com triagem
 
 **Data:** 2026-12-10
-**Status:** Aceito
+**Status:** Aceito; pastas e publicação reorganizadas e modelo no Claude Code definido pelo [[0004-vault-neutro-com-publicacao-por-destino]]
 **Projeto:** time de agentes do OpenBot (todos os agentes de `agente/openbot/`)
 **Relacionado:** [[0002-time-openbot-fonte-unica-no-vault]] (este ADR substitui a parte "Modelos por papel" e a gravação
 de notas em `agente/memoria/`)
