@@ -13,6 +13,9 @@ Uso:
   python tools/publicar.py --agente vega --agente rigel
   python tools/publicar.py --saida <pasta>      grava numa pasta de teste em vez dos lugares reais
   python tools/publicar.py --descricoes         mostra a descrição de cada agente em cada destino
+  python tools/publicar.py --forcar             grava mesmo com o destino ocupado (ex.: turno rodando no OpenBot)
+
+Destino ocupado (função ocupado() do destino) não é gravado: os outros seguem e o código de saída é 3.
 """
 from __future__ import annotations
 
@@ -39,6 +42,7 @@ def main() -> int:
     ap.add_argument("--agente", action="append", help="slug do agente (pode repetir)")
     ap.add_argument("--saida", type=Path, help="pasta de teste no lugar dos destinos reais")
     ap.add_argument("--descricoes", action="store_true", help="mostra a descrição de cada agente por destino")
+    ap.add_argument("--forcar", action="store_true", help="grava mesmo com o destino ocupado")
     args = ap.parse_args()
     gravar = not (args.dry_run or args.check)
 
@@ -72,8 +76,18 @@ def main() -> int:
         return 2
 
     total = 0
+    adiados: list[str] = []
     for nome in args.destino or list(DESTINOS):
         print(f"\n== {nome}")
+        verificar = getattr(DESTINOS[nome], "ocupado", None)
+        if gravar and args.saida is None and verificar:
+            motivo, avisos_ocupado = verificar()
+            for a in avisos_ocupado:
+                print(f"AVISO: {a}")
+            if motivo and not args.forcar:
+                print(f"ADIADO: {motivo}. Nada gravado em {nome}; rode de novo quando terminar (ou use --forcar).")
+                adiados.append(nome)
+                continue
         try:
             saida = args.saida / nome if args.saida else None
             diferencas, estranhas, avisos_destino = DESTINOS[nome].publicar(
@@ -96,7 +110,9 @@ def main() -> int:
             print(f"{diferencas} item(ns) mudariam. Nada foi gravado.")
         else:
             print(f"{diferencas} item(ns) publicados.")
-    return 1 if (args.check and total) else 0
+    if args.check and total:
+        return 1
+    return 3 if adiados else 0
 
 
 if __name__ == "__main__":

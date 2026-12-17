@@ -22,7 +22,8 @@ Obsidian-LD/
 ├── tools/
 │   ├── publicar.py             publica em todos os destinos
 │   ├── publicador/             vault.py (lê e valida), openbot.py, claude.py, trava.py (hook do Claude Code)
-│   └── medir-tokens-openbot.py
+│   └── paridade/               projeto e tarefas de referência para comparar os destinos
+├── .githooks/                  pre-commit valida; post-commit e post-merge publicam
 ├── ADRs/                       decisões duráveis sobre o time (ADR de projeto fica no projeto, em docs/adr/)
 └── Plans/                      planos sobre o próprio vault (planos de projeto ficam no plans/ de cada projeto)
 ```
@@ -97,7 +98,8 @@ Cada skill é uma pasta `Skills/<grupo>/<skill>/` com um `SKILL.md` e os anexos 
 ## Editar e publicar
 
 1. Edite no vault (`Agentes/...` ou `Skills/...`). Nunca edite à mão o que foi publicado num destino.
-2. Publique entre tarefas (no OpenBot, mudar o `AGENTS.md` no meio de uma conversa reenvia o arquivo inteiro):
+2. Publique entre tarefas (no OpenBot, mudar o `AGENTS.md` no meio de uma conversa reenvia o arquivo inteiro). Com os
+   hooks ligados, o commit já publica (veja abaixo). À mão:
    ```powershell
    python tools/publicar.py                 # valida e publica em todos os destinos
    python tools/publicar.py --validar       # só valida o vault
@@ -105,12 +107,24 @@ Cada skill é uma pasta `Skills/<grupo>/<skill>/` com um `SKILL.md` e os anexos 
    python tools/publicar.py --agente vega --dry-run
    python tools/publicar.py --destino claude      # só um destino (openbot | claude)
    python tools/publicar.py --saida C:\caminho\teste   # grava numa pasta de teste
+   python tools/publicar.py --forcar        # grava mesmo com turno rodando no OpenBot
    ```
+   Com turno rodando no OpenBot (lido em `%APPDATA%\OpenBot\openbot.db`, só leitura), o publicador não grava nele:
+   mostra `ADIADO`, publica nos outros destinos e sai com código 3. Turno marcado como rodando há mais de 12 horas é
+   tratado como sobra e só gera aviso.
 3. Se mudou a `descricao` de um agente, rode `python tools/publicar.py --descricoes --destino openbot` e cole o texto
    na Descrição dele no OpenBot.
 4. Commit no vault.
 
-Primeira vez num computador: copie `Destinos/openbot/workspaces.example.json` para `workspaces.local.json` (pasta do
+**Hooks do git** (`.githooks/`, versionados). Ligue uma vez por clone: `git config core.hooksPath .githooks`.
+
+- `pre-commit`: se o commit mexe em `Agentes/`, `Skills/`, `Destinos/` ou no publicador, roda `--validar` e barra o
+  commit com erro. Pular uma vez: `git commit --no-verify`.
+- `post-commit` e `post-merge`: se o que entrou mexe nessas pastas, publica nos destinos (OpenBot só sem turno
+  rodando). Não publica se houver mudança não commitada nelas, para rascunho não chegar aos agentes. Para não
+  publicar num commit: `VAULT_SEM_PUBLICAR=1 git commit ...`.
+
+Primeira vez num computador: `git config core.hooksPath .githooks`; copie `Destinos/openbot/workspaces.example.json` para `workspaces.local.json` (pasta do
 workspace de cada agente) e `Destinos/claude/pastas.example.json` para `pastas.local.json` (pasta do Claude Code e raiz
 das pastas pessoais dos agentes).
 
@@ -142,13 +156,11 @@ checada é registrada nele.
 delega ao time. Sem ele, a sessão é o Claude Code comum e o time aparece como subagentes. O modelo de projeto
 (`modelos/AGENTS.md.template` da skill-planner) explica; o Sirius cria o arquivo em projeto novo só se o usuário pedir.
 
-### Medir custo
+### Paridade entre destinos
 
-```powershell
-python tools/medir-tokens-openbot.py --desde AAAA-MM-DDTHH:MM --ferramentas
-```
-
-O script lê as transcrições dos agentes e conta cada resposta uma vez só.
+ `tools/paridade/tarefas.md` tem três tarefas de referência (bug, função nova e revisão)
+sobre um projeto montado por `tools/paridade/montar.py`; `tools/paridade/conferir.py` confere os critérios objetivos.
+Resultados em `Plans/paridade/`.
 
 ---
 

@@ -1,0 +1,2 @@
+# Os hooks do git rodam no sh: sempre LF, mesmo com core.autocrlf=true no Windows.
+.githooks/* text eol=lf

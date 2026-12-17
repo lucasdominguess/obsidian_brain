@@ -1,0 +1,5 @@
+#!/bin/sh
+# Depois de merge ou pull: se veio mudança no time, publica nos destinos (OpenBot só sem turno rodando).
+. "$(dirname "$0")/_comum.sh"
+git diff --name-only ORIG_HEAD HEAD 2>/dev/null | publicar_se_relevante post-merge
+exit 0

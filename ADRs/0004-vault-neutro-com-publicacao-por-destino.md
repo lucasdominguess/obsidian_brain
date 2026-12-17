@@ -59,6 +59,12 @@ Claude Code agora, outra depois), com tudo versionado no git do vault.
   qualquer stack fica na skill-principios-backend. Campos extras do frontmatter (`paths`,
   `disable-model-invocation`) vão só ao Claude Code; o OpenBot recebe `name` e `description`.
 
+- **Fase 4 (automação e paridade).** Hooks do git versionados em `.githooks/`: `pre-commit` valida; `post-commit` e
+  `post-merge` publicam só o que está commitado. O destino OpenBot não grava com turno rodando (lido no banco do
+  OpenBot, só leitura); o adiamento não bloqueia os outros destinos. A paridade se mede com um projeto de referência
+  montado por script e três tarefas fixas, com critérios objetivos conferidos por script; o custo vem do que cada
+  ferramenta mostra (o script de medir tokens saiu a pedido do usuário).
+
 Alternativas descartadas:
 - Ler o vault pelo caminho absoluto (um `CLAUDE.md` apontando para o arquivo): perde a descoberta automática da skill
   pela descrição.

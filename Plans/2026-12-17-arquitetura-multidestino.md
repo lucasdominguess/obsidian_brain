@@ -43,7 +43,7 @@ Agentes/ + Skills/  (conteúdo neutro)
 
 ## Fase 2 — o time no Claude Code
 
-- [x] `tools/publicador/claude.py`, a partir do rascunho `tools/publicar-claude.py` (o rascunho pode ser apagado).
+- [x] `tools/publicador/claude.py`, a partir do rascunho `tools/publicar-claude.py` (rascunho apagado).
 - [x] Ficha com capacidades neutras: `edita_projeto`, `delega`, `git` (`nenhum` | `leitura` | `commit`),
   `pre_carregar` e `reporta_a`. Tradução no Claude: `tools`/`disallowedTools` + hook `PreToolUse`
   (`tools/publicador/trava.py`), que só checa as chamadas do próprio agente.
@@ -63,8 +63,8 @@ Agentes/ + Skills/  (conteúdo neutro)
 - [ ] Usuário: desligar o plugin `obsidian-brain` no app do Claude (vem da conta; ainda há um `node` rodando o
   `mcp-server/index.js` antigo); se quiser, apagar a variável `OBSIDIAN_BRAIN_ROOT`.
 - [x] Publicar no OpenBot real (mudanças previstas no ADR 0004) entre tarefas.
-- [ ] Decidir: Sirius (planos G1–G3), Rigel e UY Scuti fazem trabalho crítico e, pela regra de modelos, estão em
-  Sonnet. Trocar é uma linha em `por_agente` do `config.json`.
+- [x] Decidido pelo usuário: Sirius (planos G1–G3), Rigel e UY Scuti fazem trabalho crítico e vão para o Opus 5.5
+  (`por_agente` do `config.json`; esforço continua alto).
 
 ## Fase 3 — conteúdo das skills
 
@@ -80,11 +80,15 @@ Agentes/ + Skills/  (conteúdo neutro)
 - [x] Consulta a ADR sem MCP: ADR de projeto mora no projeto (pasta do Perfil; padrão `docs/adr/`, linha nova no
   modelo de `AGENTS.md`). Saíram o bloco do MCP `obsidian` do `_comum.md` e as menções em Sirius, Rigel, Antares e
   skill-memory.
-- [ ] O ADR 0001 (saldo de estoque) é de projeto: levar ao repositório dele — só com o ok do usuário.
+- [x] O ADR 0001 (saldo de estoque) era de projeto: removido do vault a pedido do usuário (fica no histórico do git).
 
 ## Fase 4 — automação e paridade
 
-- [ ] `.githooks/` versionado (`git config core.hooksPath .githooks`): `pre-commit` roda `--validar`; `post-commit` e
-  `post-merge` publicam (Claude sempre; OpenBot só sem turno rodando).
-- [ ] Medir paridade: 2–3 tarefas de referência nos dois destinos; `medir-tokens` lendo também as transcrições do
-  Claude Code.
+- [x] `.githooks/` versionado (`git config core.hooksPath .githooks`): `pre-commit` roda `--validar`; `post-commit` e
+  `post-merge` publicam (Claude sempre; OpenBot só sem turno rodando). O publicador lê os turnos do OpenBot e adia
+  esse destino (código 3, `--forcar` ignora); os hooks não publicam com mudança não commitada no time. Testado num
+  clone: commit válido publica, vault inválido barra, commit fora do time não roda, árvore suja adia, merge publica.
+- [x] Script de medir tokens removido a pedido do usuário (`tools/medir-tokens-openbot.py`; fica no histórico do
+  git). O custo da paridade vem do que cada ferramenta mostra.
+- [x] Tarefas de referência em `tools/paridade/` (projeto montado por script, três tarefas, conferidor).
+- [ ] Rodada 1 de paridade: lado Claude Code rodado; lado OpenBot com o usuário (resultado em `Plans/paridade/`).

@@ -8,7 +8,8 @@ Destino (gerado, nunca editar à mão):
 O mapa slug -> workspace deste computador fica em Destinos/openbot/workspaces.local.json (fora do git).
 Skills do próprio OpenBot (pasta com .openbot-managed.json) nunca são tocadas. Skill publicada por aqui leva o
 marcador .publicado-pelo-vault.json; só essas são atualizadas ou removidas.
-Publique entre tarefas: mudar o AGENTS.md no meio de uma conversa reenvia o arquivo inteiro a ela.
+Publique entre tarefas: mudar o AGENTS.md no meio de uma conversa reenvia o arquivo inteiro a ela. Por isso
+ocupado() lê o banco do OpenBot (só leitura) e o publicar.py não grava aqui com turno rodando (--forcar ignora).
 
 Marcas de caminho: {{SKILL_DIR:<skill>}} = <workspace>/.claude/skills/<skill>; {{AGENT_HOME}} = <workspace>.
 A descrição do perfil (colada à mão na interface) é a da ficha + a frase de descricao_perfil(); veja com
@@ -18,7 +19,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
+import sqlite3
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import vault
@@ -30,6 +34,43 @@ MARCADOR = ".publicado-pelo-vault.json"
 MARCADOR_OPENBOT = ".openbot-managed.json"
 PASTAS_SKILLS = (Path(".claude") / "skills", Path(".agents") / "skills")
 LIMITE_DESCRICAO = 400   # Descrição do perfil, colada à mão na interface
+FINAIS = ("completed", "failed", "interrupted")
+TURNO_ESQUECIDO = timedelta(hours=12)   # turno "rodando" há mais que isso é sobra de app fechado; não trava
+
+
+def _banco() -> Path:
+    return Path(os.environ.get("OPENBOT_DB") or Path(os.environ.get("APPDATA", "")) / "OpenBot" / "openbot.db")
+
+
+def ocupado(agora: datetime | None = None) -> tuple[str | None, list[str]]:
+    """(motivo para não gravar ou None, avisos). Lê projection_turns só para leitura; na dúvida, não grava."""
+    banco = _banco()
+    if not banco.exists():
+        return None, [f"não achei o banco do OpenBot ({banco}); publiquei sem conferir turnos."]
+    try:
+        con = sqlite3.connect(f"file:{banco.as_posix()}?mode=ro", uri=True, timeout=5)
+        try:
+            linhas = con.execute(
+                f"select turn_id, status, started_at from projection_turns "
+                f"where completed_at is null or status not in ({','.join('?' * len(FINAIS))})", FINAIS).fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error as e:
+        return f"não consegui ler os turnos no banco do OpenBot ({e})", []
+    agora = agora or datetime.now(timezone.utc)
+    rodando, avisos = [], []
+    for turno, status, inicio in linhas:
+        try:
+            quando = datetime.fromisoformat(str(inicio).replace("Z", "+00:00"))
+        except ValueError:
+            quando = agora
+        if agora - quando > TURNO_ESQUECIDO:
+            avisos.append(f"turno {turno} consta como '{status}' desde {inicio}: provável sobra, não travou a publicação.")
+        else:
+            rodando.append(f"{turno} ({status}, desde {inicio})")
+    if rodando:
+        return f"{len(rodando)} turno(s) rodando: {'; '.join(rodando)}", avisos
+    return None, avisos
 
 
 def descricao_perfil(ag: Agente) -> str:
