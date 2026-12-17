@@ -129,7 +129,7 @@ Evite, porque parece genérico ou amador:
 - **Não há gerador de imagem por IA.** Ilustração é vetor feito por você; foto vem do usuário.
 - **Foto de banco** (Unsplash, Pexels): sugira termos de busca e deixe o usuário escolher e enviar. Nunca use imagem achada em busca sem licença, nem logo ou marca de terceiros.
 
-Script de apoio: `.claude/skills/skill-design-visual/ferramentas/design.py` no seu workspace (em provedor que não é Claude, troque `.claude` por `.agents`). Python 3.10+ com Pillow; o `render` usa Edge ou Chrome sem janela. Nos comandos abaixo, `design.py` é esse caminho completo.
+Script de apoio: `{{SKILL_DIR}}/ferramentas/design.py`. Python 3.10+ com Pillow; o `render` usa Edge ou Chrome sem janela. Nos comandos abaixo, `design.py` é esse caminho completo.
 
 ```
 python design.py render peca.html --tamanho 1080x1350 [--escala 2] [--transparente] [-o peca.png]
@@ -169,7 +169,7 @@ Corrija e renderize de novo. Só diga que ficou bom depois de ver a imagem final
 - Spec para quem implementa: medidas, tokens usados, estados e o comportamento em telas menores.
 
 ## 11. Entrega
-- Arte avulsa: pasta `designs/AAAA-MM-DD_<tema>/` no seu workspace com:
+- Arte avulsa: pasta `designs/AAAA-MM-DD_<tema>/` na sua pasta pessoal (está nas suas instruções) com:
   - o arquivo-fonte editável (`.html` ou `.svg`);
   - o PNG final, e também @2x quando for tela ou web;
   - a folha de direções, quando houver;

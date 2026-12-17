@@ -4,7 +4,7 @@ Carregado em toda auditoria. Os packs de stack só acrescentam; não repetem o q
 
 ## Comandos (allowlist)
 
-`<repo>` é o caminho absoluto do projeto. `varredura.py` é `.claude/skills/skill-varredura-seguranca/ferramentas/varredura.py` no seu workspace (em provedor que não é Claude, `.agents/...`).
+`<repo>` é o caminho absoluto do projeto. `varredura.py` é `{{SKILL_DIR:skill-varredura-seguranca}}/ferramentas/varredura.py`.
 
 **Git (só leitura)**
 ```

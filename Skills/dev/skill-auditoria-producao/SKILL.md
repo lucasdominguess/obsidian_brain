@@ -35,7 +35,7 @@ Quem pede deve informar; o que faltar, deduza e declare no relatório:
 
 São duas pastas. Nunca grave nos packs nem nos modelos: são publicados a partir do vault e sobrescritos na próxima publicação.
 
-**Fixa (vem com esta skill, só leitura):** `.claude/skills/skill-auditoria-producao/` no seu workspace (em provedor que não é Claude, `.agents/skills/...`).
+**Fixa (vem com esta skill, só leitura):** `{{SKILL_DIR}}/`.
 
 | Arquivo | Quando ler |
 |---|---|
@@ -44,7 +44,7 @@ São duas pastas. Nunca grave nos packs nem nos modelos: são publicados a parti
 | `modelos/relatorio.md` | ao escrever relatório |
 | `modelos/remediacao.md` | no modo `remediacao` |
 
-**De trabalho (sua, persiste entre auditorias):** pasta `auditoria/` na raiz do seu workspace. Se não existir, crie com os arquivos abaixo vazios, cada um só com o título.
+**De trabalho (sua, persiste entre auditorias):** pasta `auditoria/` na sua pasta pessoal (está nas suas instruções). Se não existir, crie com os arquivos abaixo vazios, cada um só com o título.
 
 | Arquivo | Quando ler |
 |---|---|
@@ -52,7 +52,7 @@ São duas pastas. Nunca grave nos packs nem nos modelos: são publicados a parti
 | `auditoria/aprendizados.md` | sempre (padrões aprendidos e falsos positivos conhecidos) |
 | `auditoria/packs-rascunho/<stack>.rascunho.md` | stack sem pack oficial, se já houver rascunho |
 
-**Script de apoio:** `.claude/skills/skill-varredura-seguranca/ferramentas/varredura.py` (vem com a skill-varredura-seguranca, também instalada). Comandos e uso no pack `geral.md`.
+**Script de apoio:** `{{SKILL_DIR:skill-varredura-seguranca}}/ferramentas/varredura.py` (vem com a skill-varredura-seguranca, também instalada). Comandos e uso no pack `geral.md`.
 
 **Detecção de stack → pack** (projeto poliglota carrega todos os que se aplicam):
 
@@ -182,7 +182,7 @@ Siga `modelos/relatorio.md`. Antes de dar por pronto, rode sobre o próprio rela
 ## 8. Onde salvar
 
 1. Se `<projeto>/plans/` estiver ignorado pelo git (`git -C <projeto> check-ignore -q plans/_probe.md`): `<projeto>/plans/auditoria/AAAA-MM-DD_<sha>_<modo>.md`. É a única pasta do projeto onde você escreve, e só arquivos seus.
-2. Senão: `auditoria/relatorios/<nome-do-projeto>/AAAA-MM-DD_<sha>_<modo>.md` no seu workspace. **Nunca** grave relatório de vulnerabilidades em pasta versionada.
+2. Senão: `auditoria/relatorios/<nome-do-projeto>/AAAA-MM-DD_<sha>_<modo>.md` na sua pasta pessoal. **Nunca** grave relatório de vulnerabilidades em pasta versionada.
 3. Nunca sobrescreva: se existir, use sufixo `_v2`, `_v3`. Exceção: no modo `verificacao`, você atualiza os `[x]` e o "Registro de execução" do plano de remediação.
 4. Plano de remediação: mesma pasta do relatório, `AAAA-MM-DD_remediacao.md`.
 

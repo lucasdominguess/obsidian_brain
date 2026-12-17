@@ -35,7 +35,23 @@ Claude Code agora, outra depois), com tudo versionado no git do vault.
 - **Modelo no Claude Code:** a sessão principal, onde o usuário pergunta ou delega (Phoenix A), usa Opus 5.5 com
   esforço alto, para planejar e pensar com mais crítica; os agentes de execução chamados por ela usam Sonnet 5.5 com
   esforço alto, porque executam trabalho já planejado. Isso fica na configuração do destino (`Destinos/claude/`), nunca
-  nas instruções, como pede o ADR 0003. No OpenBot o modelo continua escolhido na interface.
+  nas instruções, como pede o ADR 0003. No OpenBot o modelo continua escolhido na interface. Os ids vão completos
+  (`claude-opus-5-5`, `claude-sonnet-5-5`): o alias `sonnet` resolveu para `claude-sonnet-4-6` num Claude Code antigo.
+- **Capacidades na ficha, sem nome de ferramenta** (fase 2): `edita_projeto`, `delega`, `git` (`nenhum` | `leitura` |
+  `commit`), `pre_carregar` e `reporta_a`. Cada destino traduz. No Claude Code: `delega` vira `tools: Agent(<time>)`
+  (os outros têm `disallowedTools: Agent`); `pre_carregar` vira `skills:`; `git` e `edita_projeto` viram um hook
+  `PreToolUse` (`tools/publicador/trava.py`), porque tirar `Write`/`Edit` não basta (o terminal também grava).
+- **A trava só checa as chamadas do próprio agente.** Com o Phoenix A como sessão principal, o hook dele roda também
+  nas chamadas dos subagentes; a entrada do hook traz `agent_type`, e cada trava ignora as chamadas de outro agente.
+- **Marcas de caminho** `{{SKILL_DIR}}`, `{{SKILL_DIR:<skill>}}` e `{{AGENT_HOME}}` no lugar de "no seu workspace". Cada
+  destino troca pelo caminho absoluto dele; no Claude Code a pasta pessoal fica fora de `~/.claude`.
+- **A descrição da ficha é neutra.** A frase "Regras completas no seu AGENTS.md…" é do OpenBot e o destino a acrescenta
+  conforme `delega` e `reporta_a`.
+- **Modo time por projeto:** `.claude/settings.local.json` com `"agent": "phoenix-a"` (local porque o agente só existe
+  neste computador). Sem ele, o projeto abre no Claude Code comum, com o time disponível como subagentes.
+- **Agentes antigos aposentados:** `audit-code` (o útil foi para o modo auditoria do Rigel), `refactor-code` (já
+  coberto por Sagitário A e pelo `_comum`) e `pesquisa-ativo` (o útil foi para a skill-pesquisa-b3). As cópias do
+  `~/.claude/agents` foram arquivadas fora do vault.
 
 Alternativas descartadas:
 - Ler o vault pelo caminho absoluto (um `CLAUDE.md` apontando para o arquivo): perde a descoberta automática da skill
@@ -50,7 +66,15 @@ Alternativas descartadas:
 - **Positivas:** cada skill completa num lugar só; o Obsidian mostra a ficha do agente como Propriedades; erro de
   skill ou de marcador é barrado antes de publicar; uma ferramenta nova não toca no conteúdo; sem servidor para manter.
 - **Negativas:** vários arquivos `SKILL.md` no Obsidian (a pasta diz qual é qual); os marcadores aparecem no modo de
-  edição; até a fase 2 do plano, descrições e instruções ainda têm frases do OpenBot ("Regras completas no seu
-  AGENTS.md", "seu workspace", MCP `obsidian`); sem backup, um `*.local.md` perdido precisa ser refeito do modelo.
+  edição; Sirius e Rigel ainda citam o MCP `obsidian` para consultar ADRs (fase 3); sem backup, um `*.local.md` perdido
+  precisa ser refeito do modelo. A trava lê comando de terminal por heurística: pega o descuido, não quem quer
+  contornar (`python -c` passa). As 17 skills ficam visíveis em toda sessão do Claude Code, inclusive para agentes que
+  não as usam; as instruções dizem para usar só as suas.
 - **Verificação da fase 1:** a publicação nova para o OpenBot gerou o mesmo conteúdo da antiga (184 comparações em 12
   agentes); só mudaram a linha de cabeçalho do `AGENTS.md` e o caminho de origem no marcador das skills.
+- **Verificação da fase 2:** a trava acertou 60 de 60 chamadas de exemplo (git leitura e commit, escrita fora de
+  `plans/`, redirecionamento, instalação de pacote, chamada de outro agente). No Claude Code 2.1.347, num projeto de
+  teste com `"agent": "phoenix-a"`: a sessão abriu como Phoenix A no Opus 5.5 com só as ferramentas dele; ele delegou
+  pelo `Agent`; o Rigel (Sonnet 5.5) foi barrado ao tentar o `Write` e rodou o `git status`; o Sagitário A (Sonnet 5.5)
+  corrigiu o arquivo e commitou sem bloqueio. No OpenBot mudaram só os trechos previstos (caminhos com marca, a frase
+  das skills dividida em dois itens, o modo auditoria do Rigel e o modelo de projeto).

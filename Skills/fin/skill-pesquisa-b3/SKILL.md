@@ -28,7 +28,7 @@ description: "Pesquisa factual de ativos da B3 (ações, FIIs, FIAGROs, ETFs): f
 3. Documento estruturado (aviso de rendimento, informe mensal, ata) abre em HTML:
    `https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id={id}`
 4. PDF (relatório gerencial, fato relevante):
-   `https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id={id}`. PDF longo que não abrir vira lacuna declarada ("relatório gerencial não lido").
+   `https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id={id}`. PDF longo que não abrir: se houver `pdftotext`, extraia o texto para a sua pasta pessoal (nunca para um projeto) e leia o `.txt`; senão, vira lacuna declarada ("relatório gerencial não lido").
 
 Documentos mais úteis: **Aviso aos Cotistas - Estruturado** (rendimento: valor por cota, data-base, data de pagamento), **Informe Mensal Estruturado** (PL, VP por cota, cotas emitidas, cotistas), **Relatório Gerencial** (carteira, vacância, contratos, CRIs, resultado, comentário da gestão), **Fato Relevante**.
 
@@ -40,7 +40,7 @@ Informe mensal de todos os fundos, um zip de CSVs por ano; filtre pelo CNPJ (pre
 ### Ações
 - **RI da companhia:** central de resultados (release, ITR, DFP, apresentação) e avisos aos acionistas (proventos). Costuma ser o caminho mais fácil.
 - **CVM Dados Abertos:** cadastro `https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv`; DFP `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/`; ITR `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/`.
-- **CVM RAD:** `https://www.rad.cvm.gov.br/ENET/frmConsultaExternaCVM.aspx`. É dinâmico e costuma não abrir por fetch; use o RI ou os dados abertos.
+- **CVM RAD:** `https://www.rad.cvm.gov.br/ENET/frmConsultaExternaCVM.aspx`. É dinâmico e costuma não abrir por fetch; use o RI, os dados abertos ou um site que republica os documentos da CVM (ex.: a página de documentos do fundo no brfiis.com.br), dizendo que é espelho.
 
 ### ETFs
 Página do ETF no site da gestora (índice, taxa de administração, patrimônio, carteira, política de distribuição) e regulamento. Para o índice, a metodologia no provedor.

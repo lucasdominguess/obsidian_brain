@@ -13,7 +13,7 @@ Só se a ferramenta já estiver instalada:
 ruff check --no-cache <repo>
 bandit -r <repo> -q -f txt -x <repo>/.venv,<repo>/venv,<repo>/tests
 pip-audit --no-deps --disable-pip -r <repo>/requirements.txt      # só com requirements fixados (==); consulta o PyPI
-mypy --cache-dir <workspace>/auditoria/tmp/mypy <pacote>           # só se o projeto já usa mypy
+mypy --cache-dir <pasta-pessoal>/auditoria/tmp/mypy <pacote>           # só se o projeto já usa mypy
 ```
 Dependências sem pip-audit: `varredura.py dependencias` (osv-scanner lê `requirements*.txt`, `poetry.lock`, `Pipfile.lock`, `uv.lock`).
 

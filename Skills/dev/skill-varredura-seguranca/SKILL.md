@@ -33,7 +33,7 @@ Objetivo: dizer, com evidência, se o projeto ou a mudança pode ir para o GitHu
 Sem modo dito: diff se veio base ou branch; completo se veio só o projeto. Na dúvida entre completo e pré-publicação, pergunte se o repositório vai ficar público.
 
 ## Script de apoio
-`.claude/skills/skill-varredura-seguranca/ferramentas/varredura.py` no seu workspace (em provedor que não é Claude, troque `.claude` por `.agents`). Python 3.10+, sem dependências, só leitura. Nos comandos abaixo, `varredura.py` é esse caminho completo e `<repo>` o caminho absoluto do projeto.
+`{{SKILL_DIR}}/ferramentas/varredura.py`. Python 3.10+, sem dependências, só leitura. Nos comandos abaixo, `varredura.py` é esse caminho completo e `<repo>` o caminho absoluto do projeto.
 
 ```
 python varredura.py resumo --repo <repo>                                  # stack, git, .gitignore, ferramentas

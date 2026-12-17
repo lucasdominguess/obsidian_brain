@@ -43,27 +43,28 @@ Agentes/ + Skills/  (conteúdo neutro)
 
 ## Fase 2 — o time no Claude Code
 
-- [ ] `tools/publicador/claude.py`, a partir do rascunho `tools/publicar-claude.py` (o rascunho ainda importa o
-  publicador antigo e não roda).
-- [ ] Ficha com capacidades neutras: `edita_projeto`, `delega`, `git` (`leitura` | `commit`) e `pre_carregar`.
-  Tradução no Claude: `disallowedTools` + hook `PreToolUse` (o `Bash` também grava; tirar `Edit`/`Write` não basta).
-- [ ] `Destinos/claude/config.json`: `model`/`effort` da sessão principal e dos agentes de execução.
-- [ ] Marcadores `{{SKILL_DIR}}` (pasta da skill) e `{{AGENT_HOME}}` (pasta pessoal do agente) em: skill-varredura
-  (caminho do script), skill-design-visual (script e `designs/`), skill-auditoria-producao (`auditoria/` e caminho do
-  `varredura.py`), instruções de Alnitak, Antares, Betelgeuse, Lunna e UY Scuti ("seu workspace").
-- [ ] Frase "Regras completas no seu AGENTS.md…" das descrições vira só do OpenBot.
-- [ ] Pré-carregar só a skill que é a função do agente e não depende de stack; Phoenix sem a ferramenta `Skill`.
-- [ ] Phoenix como sessão principal: `.claude/settings.json` com `"agent": "phoenix-a"` em cada projeto do time e
-  `CLAUDE.md` com `@AGENTS.md` (no `modelos/AGENTS.md.template` da skill-planner). Na volta de correção, retomar o
-  mesmo agente em vez de abrir outro.
-- [ ] Aposentar `agente/audit-code.md`, `agente/refactor-code.md` e `~/.claude/agents/pesquisa-ativo.md`, levando o que
-  houver de útil para Rigel, Sagitário A e Betelgeuse.
-- [ ] Teste: tarefa N1 num projeto de teste (Phoenix delega, Rigel é barrado se tentar editar, script da varredura roda
-  de dentro do projeto). Confirmar que o app desktop respeita o `agent` do settings do projeto.
-- [ ] Usuário: desligar o plugin `obsidian-brain` no app do Claude (vem da conta); se quiser, apagar a variável
-  `OBSIDIAN_BRAIN_ROOT`.
-- [ ] Decidir: Sirius (planos G1–G3), Rigel e UY Scuti fazem trabalho crítico e, pela regra de modelos, ficariam em
-  Sonnet. Pelas instruções, o Phoenix não planeja. Ver se o Sirius herda o Opus ou se o Phoenix passa a planejar.
+- [x] `tools/publicador/claude.py`, a partir do rascunho `tools/publicar-claude.py` (o rascunho pode ser apagado).
+- [x] Ficha com capacidades neutras: `edita_projeto`, `delega`, `git` (`nenhum` | `leitura` | `commit`),
+  `pre_carregar` e `reporta_a`. Tradução no Claude: `tools`/`disallowedTools` + hook `PreToolUse`
+  (`tools/publicador/trava.py`), que só checa as chamadas do próprio agente.
+- [x] `Destinos/claude/config.json` (modelo e esforço, ids completos) e `pastas.local.json` (caminhos, fora do git).
+- [x] Marcas `{{SKILL_DIR}}`, `{{SKILL_DIR:<skill>}}` e `{{AGENT_HOME}}` em skill-varredura, skill-design-visual,
+  skill-auditoria-producao (e packs) e nas instruções de Alnitak, Antares, Betelgeuse, Lunna e UY Scuti.
+- [x] Frase "Regras completas no seu AGENTS.md…" sai da ficha; o destino OpenBot acrescenta (`--descricoes`).
+- [x] Pré-carregar só a skill que é a função do agente; Phoenix sem `Skill` e sem `Bash`.
+- [x] Phoenix como sessão principal: `.claude/settings.local.json` com `"agent": "phoenix-a"` (local, não
+  `settings.json`: o agente só existe neste computador) e `CLAUDE.md` com `@AGENTS.md`, no modelo de projeto. Trechos
+  `so:claude` no Phoenix (delegar com `Agent`, retomar com `SendMessage`) e no `_comum` (lista "Suas skills", trava).
+- [x] Aposentar `agente/audit-code.md`, `agente/refactor-code.md` e `~/.claude/agents/pesquisa-ativo.md` (arquivados
+  em `agent_workspaces/_arquivo/agentes-claude-antigos-2026-12-17/`); o útil foi para Rigel e skill-pesquisa-b3.
+- [x] Teste no Claude Code 2.1.347 com projeto de teste: Phoenix no Opus 5.5 delega; Rigel barrado no `Write`;
+  Sagitário A edita e commita. O CLI no PATH (2.1.142) não roda o Opus 5.5: atualizar com `claude update`.
+- [ ] Confirmar no app desktop que um projeto com `"agent": "phoenix-a"` abre como Phoenix A (no CLI do app funciona).
+- [ ] Usuário: desligar o plugin `obsidian-brain` no app do Claude (vem da conta; ainda há um `node` rodando o
+  `mcp-server/index.js` antigo); se quiser, apagar a variável `OBSIDIAN_BRAIN_ROOT`.
+- [ ] Publicar no OpenBot real (mudanças previstas no ADR 0004) entre tarefas.
+- [ ] Decidir: Sirius (planos G1–G3), Rigel e UY Scuti fazem trabalho crítico e, pela regra de modelos, estão em
+  Sonnet. Trocar é uma linha em `por_agente` do `config.json`.
 
 ## Fase 3 — conteúdo das skills
 

@@ -14,7 +14,13 @@ Estas instruções estão completas. Não procure instruções suas no Obsidian 
 - Precedência: pedido explícito do usuário > Perfil do projeto > skill > seu padrão. Se uma skill contradiz o projeto, siga o projeto e registre a divergência no relatório. Nunca mude o projeto para caber na skill.
 
 ## Skills
-- As suas já estão instaladas e aparecem na sua lista de skills. Use só essas, e só quando a tarefa pedir. Tarefa mecânica (renomear, corrigir typo, rodar um comando) não carrega skill.
+<!-- so:openbot -->
+- As suas já estão instaladas e aparecem na sua lista de skills. Use só essas, e só quando a tarefa pedir.
+<!-- /so -->
+<!-- so:claude -->
+- As suas estão na seção "Suas skills", no fim deste arquivo; as marcadas como carregadas já estão no seu contexto. A lista de skills do Claude mostra também as dos outros agentes: use só as suas, e só quando a tarefa pedir.
+<!-- /so -->
+- Tarefa mecânica (renomear, corrigir typo, rodar um comando) não carrega skill.
 - Skill de uma stack (PHP/Laravel, por exemplo) só vale quando o Perfil indica essa stack. Em outra stack, siga o Perfil e os arquivos de configuração do projeto e diga no relatório que não havia skill.
 - Não busque skill no Obsidian nem em `.agent-skills/`.
 
@@ -28,6 +34,9 @@ Estas instruções estão completas. Não procure instruções suas no Obsidian 
 ## Git
 - Só na branch de trabalho do perfil. Confira com `git branch --show-current` antes de editar; se estiver na base, pare.
 - Nunca: `push`, `merge`, `rebase`, `reset --hard`, `--force`, `--no-verify`, apagar branch, reescrever histórico. O merge é sempre do usuário. Se um hook do git bloquear, pare e devolva.
+<!-- so:claude -->
+- Uma trava (hook) bloqueia comando de git e escrita fora do que a sua função permite. Se for bloqueado, não tente contornar por outro comando: devolva com o motivo.
+<!-- /so -->
 - Commit só por quem o perfil permite: um por tarefa ou passo, mensagem `tipo(escopo): descrição` em PT-BR, `git add <caminho>` só dos arquivos que você tocou (nunca `git add -A` nem `git add .`).
 
 ## Proibido sem pedido explícito do usuário repassado na tarefa

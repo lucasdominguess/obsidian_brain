@@ -9,6 +9,10 @@ O mapa slug -> workspace deste computador fica em Destinos/openbot/workspaces.lo
 Skills do próprio OpenBot (pasta com .openbot-managed.json) nunca são tocadas. Skill publicada por aqui leva o
 marcador .publicado-pelo-vault.json; só essas são atualizadas ou removidas.
 Publique entre tarefas: mudar o AGENTS.md no meio de uma conversa reenvia o arquivo inteiro a ela.
+
+Marcas de caminho: {{SKILL_DIR:<skill>}} = <workspace>/.claude/skills/<skill>; {{AGENT_HOME}} = <workspace>.
+A descrição do perfil (colada à mão na interface) é a da ficha + a frase de descricao_perfil(); veja com
+tools/publicar.py --descricoes.
 """
 from __future__ import annotations
 
@@ -28,16 +32,33 @@ PASTAS_SKILLS = (Path(".claude") / "skills", Path(".agents") / "skills")
 LIMITE_DESCRICAO = 400   # Descrição do perfil, colada à mão na interface
 
 
-def montar_agents_md(ag: Agente, comum: str) -> bytes:
+def descricao_perfil(ag: Agente) -> str:
+    """Descrição do perfil no OpenBot: a da ficha + onde estão as regras e a quem recorrer sem elas."""
+    if ag.delega:
+        fim = "avise o usuário antes de agir."
+    elif ag.reporta_a == "phoenix-a":
+        fim = "pare e avise o Phoenix A."
+    else:
+        fim = "pare e avise o usuário."
+    return (f"{ag.descricao} Regras completas no seu AGENTS.md (Instruções); "
+            f"se elas não estiverem no contexto, {fim}")
+
+
+def _pasta_skill(ws: Path):
+    return lambda nome: (ws / PASTAS_SKILLS[0] / nome).as_posix()
+
+
+def montar_agents_md(ag: Agente, comum: str, ws: Path) -> bytes:
     cab = (f"<!-- Gerado a partir do vault (Agentes/{ag.slug}). Não edite aqui: "
            f"edite no vault e rode tools/publicar.py. -->\n\n")
-    return (cab + ag.instrucoes_para(NOME, comum) + "\n").encode("utf-8")
+    txt = ag.instrucoes_para(NOME, comum, _pasta_skill(ws), home=ws.as_posix())
+    return (cab + txt + "\n").encode("utf-8")
 
 
-def montar_skill(s: Skill) -> dict[str, bytes]:
-    """Arquivos da pasta da skill publicada: {caminho relativo: conteúdo}."""
-    arquivos = s.anexos()
-    corpo = s.corpo_para(NOME)
+def montar_skill(s: Skill, ws: Path) -> dict[str, bytes]:
+    """Arquivos da pasta da skill publicada no workspace ws: {caminho relativo: conteúdo}."""
+    arquivos = s.anexos(_pasta_skill(ws))
+    corpo = s.corpo_para(NOME, _pasta_skill(ws))
     arquivos["SKILL.md"] = (f"---\nname: {s.nome}\ndescription: {vault.yaml_str(s.descricao)}\n---\n\n"
                             f"{corpo.rstrip()}\n").encode("utf-8")
     h = hashlib.sha256()
@@ -90,10 +111,11 @@ def publicar(skills: dict[str, Skill], agentes: dict[str, Agente], comum: str, s
         mudancas: list[str] = []
         for falta in ag.faltando_local():
             avisos.append(f"{slug}: falta {falta} (copie o .example.md ao lado e preencha); publicado sem ele.")
-        if len(ag.descricao) > LIMITE_DESCRICAO:
-            avisos.append(f"{slug}: descricao tem {len(ag.descricao)} caracteres (meta: até {LIMITE_DESCRICAO}).")
+        descricao = descricao_perfil(ag)
+        if len(descricao) > LIMITE_DESCRICAO:
+            avisos.append(f"{slug}: descrição do perfil tem {len(descricao)} caracteres (meta: até {LIMITE_DESCRICAO}).")
 
-        agents_md = montar_agents_md(ag, comum)
+        agents_md = montar_agents_md(ag, comum, ws)
         alvo = ws / "AGENTS.md"
         if not alvo.exists() or alvo.read_bytes() != agents_md:
             diferencas += 1
@@ -101,7 +123,7 @@ def publicar(skills: dict[str, Skill], agentes: dict[str, Agente], comum: str, s
             if gravar:
                 alvo.write_bytes(agents_md)
 
-        desejadas = {n: montar_skill(skills[n]) for n in ag.skills}
+        desejadas = {n: montar_skill(skills[n], ws) for n in ag.skills}
         for raiz_rel in PASTAS_SKILLS:
             raiz = ws / raiz_rel
             for nome, arquivos in desejadas.items():
@@ -138,8 +160,12 @@ def publicar(skills: dict[str, Skill], agentes: dict[str, Agente], comum: str, s
                         avisos.append(f"{slug}: {raiz_rel.as_posix()}/{pasta.name} não veio do vault nem do OpenBot "
                                       f"(skill learning?). Leve o conteúdo ao vault ou remova pela interface.")
 
-        print(f"{slug:<14} {len(agents_md):>10} {len(agents_md) // 4:>8} {len(ag.descricao):>9}  "
+        print(f"{slug:<14} {len(agents_md):>10} {len(agents_md) // 4:>8} {len(descricao):>9}  "
               f"{', '.join(ag.skills) or '(nenhuma)'}")
         for m in mudancas:
             print(f"{'':<16}{'-> ' if gravar else '?? '}{m}")
     return diferencas, estranhas, avisos
+
+
+def descricoes(agentes: dict[str, Agente]) -> dict[str, str]:
+    return {s: descricao_perfil(a) for s, a in agentes.items()}

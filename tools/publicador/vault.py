@@ -5,7 +5,7 @@ decide só o formato e o lugar onde gravar.
 
 Fonte:
   Agentes/_comum.md               regras do time (entram nos agentes com regras_do_time: true)
-  Agentes/<slug>/agente.md        ficha no frontmatter (nome, descricao, skills, regras_do_time) + instruções
+  Agentes/<slug>/agente.md        ficha no frontmatter + instruções (campos em CAMPOS_FICHA)
   Agentes/<slug>/*.local.md       dados pessoais anexados às instruções (fora do git; modelo em *.example.md)
   Skills/<grupo>/<skill>/SKILL.md skill no formato Agent Skills (name, description) + anexos na mesma pasta
 
@@ -14,6 +14,11 @@ Trecho que vale só para alguns destinos fica entre marcadores, cada um sozinho 
   ...
   <!-- /so -->
 Os marcadores somem da saída; o trecho fica só nos destinos listados.
+
+Caminhos que dependem de onde o destino instala as coisas viram marcas, trocadas na publicação:
+  {{SKILL_DIR}}           pasta desta skill (só dentro de uma skill)
+  {{SKILL_DIR:<skill>}}   pasta de outra skill (em agente: só de skill dele; em skill: de skill que vai junto)
+  {{AGENT_HOME}}          pasta pessoal do agente (só nas instruções de agente)
 """
 from __future__ import annotations
 
@@ -29,12 +34,18 @@ COMUM = AGENTES / "_comum.md"
 
 DESTINOS = ("openbot", "claude")
 LIMITE_DESCRICAO_SKILL = 1024          # padrão Agent Skills
-EXTENSOES_TEXTO = (".md", ".py")       # normalizadas para LF ao publicar
+EXTENSOES_TEXTO = (".md", ".py", ".template")  # normalizadas para LF ao publicar
 IGNORAR = ("__pycache__",)
 
 _ABRE = re.compile(r"^<!--\s*so:\s*([\w\s,-]+?)\s*-->\s*$")
 _FECHA = re.compile(r"^<!--\s*/so\s*-->\s*$")
 _REF = re.compile(r"`([\w.-]+/[^`\s<>*]+\.\w+)`")
+_MARCA = re.compile(r"\{\{(SKILL_DIR|AGENT_HOME)(?::([\w.-]+))?\}\}")
+_MARCA_SOLTA = re.compile(r"\{\{\s*(?:SKILL_DIR|AGENT_HOME)[^}]*\}\}")
+
+# Ficha: o que cada agente pode fazer, dito sem nome de ferramenta. Cada destino traduz.
+GIT = ("nenhum", "leitura", "commit")
+REPORTA_A = ("phoenix-a", "usuario")
 
 
 class ErroVault(Exception):
@@ -129,6 +140,31 @@ def filtrar_destino(txt: str, destino: str, origem: str = "") -> str:
     return "\n".join(saida)
 
 
+# --- marcas de caminho -----------------------------------------------------------------------------------
+
+def marcas(txt: str) -> list[tuple[str, str | None]]:
+    """[(nome, argumento)] de cada {{SKILL_DIR...}} / {{AGENT_HOME}} do texto."""
+    return [(m.group(1), m.group(2)) for m in _MARCA.finditer(txt)]
+
+
+def marcas_malformadas(txt: str) -> list[str]:
+    return [m.group(0) for m in _MARCA_SOLTA.finditer(txt) if not _MARCA.fullmatch(m.group(0))]
+
+
+def resolver(txt: str, pasta_skill, home: str | None = None, propria: str | None = None) -> str:
+    """Troca as marcas. pasta_skill(nome) -> caminho; propria = skill dona do texto (para {{SKILL_DIR}})."""
+    def troca(m: re.Match) -> str:
+        if m.group(1) == "AGENT_HOME":
+            if home is None:
+                raise ErroVault(f"{m.group(0)} fora das instruções de um agente")
+            return home
+        alvo = m.group(2) or propria
+        if alvo is None:
+            raise ErroVault(f"{m.group(0)} sem nome de skill fora de uma skill")
+        return pasta_skill(alvo)
+    return _MARCA.sub(troca, txt)
+
+
 # --- skills e agentes -----------------------------------------------------------------------------------
 
 @dataclass
@@ -142,19 +178,46 @@ class Skill:
     def descricao(self) -> str:
         return self.campos.get("description") or ""
 
-    def corpo_para(self, destino: str) -> str:
-        return filtrar_destino(self.corpo, destino, rel(self.pasta / "SKILL.md"))
+    def corpo_para(self, destino: str, pasta_skill=None) -> str:
+        corpo = filtrar_destino(self.corpo, destino, rel(self.pasta / "SKILL.md"))
+        return resolver(corpo, pasta_skill, propria=self.nome) if pasta_skill else corpo
 
-    def anexos(self) -> dict[str, bytes]:
-        """Arquivos da pasta da skill, exceto o SKILL.md: {caminho relativo: conteúdo}."""
-        arquivos: dict[str, bytes] = {}
+    def textos(self) -> dict[str, str]:
+        """SKILL.md (corpo) e anexos de texto, para validar marcas."""
+        out = {"SKILL.md": self.corpo}
+        for p in self._arquivos():
+            if p.suffix in EXTENSOES_TEXTO:
+                out[p.relative_to(self.pasta).as_posix()] = ler(p)
+        return out
+
+    def _arquivos(self) -> list[Path]:
+        out = []
         for p in sorted(self.pasta.rglob("*")):
             r = p.relative_to(self.pasta)
-            if (not p.is_file() or r.as_posix() == "SKILL.md"
-                    or any(parte.startswith(".") or parte in IGNORAR for parte in r.parts)):
-                continue
-            arquivos[r.as_posix()] = ler(p).encode("utf-8") if p.suffix in EXTENSOES_TEXTO else p.read_bytes()
+            if (p.is_file() and r.as_posix() != "SKILL.md"
+                    and not any(parte.startswith(".") or parte in IGNORAR for parte in r.parts)):
+                out.append(p)
+        return out
+
+    def anexos(self, pasta_skill=None) -> dict[str, bytes]:
+        """Arquivos da pasta da skill, exceto o SKILL.md: {caminho relativo: conteúdo}. Texto vai com LF e, se
+        pasta_skill vier, com as marcas trocadas."""
+        arquivos: dict[str, bytes] = {}
+        for p in self._arquivos():
+            r = p.relative_to(self.pasta).as_posix()
+            if p.suffix in EXTENSOES_TEXTO:
+                txt = ler(p)
+                if pasta_skill:
+                    txt = resolver(txt, pasta_skill, propria=self.nome)
+                arquivos[r] = txt.encode("utf-8")
+            else:
+                arquivos[r] = p.read_bytes()
         return arquivos
+
+    def referencias(self) -> set[str]:
+        """Outras skills citadas por {{SKILL_DIR:<skill>}}."""
+        return {arg for txt in self.textos().values() for nome, arg in marcas(txt)
+                if nome == "SKILL_DIR" and arg and arg != self.nome}
 
 
 @dataclass
@@ -181,19 +244,49 @@ class Agente:
     def regras_do_time(self) -> bool:
         return self.campos.get("regras_do_time", True) is not False
 
+    @property
+    def pre_carregar(self) -> list[str]:
+        return list(self.campos.get("pre_carregar") or [])
+
+    @property
+    def edita_projeto(self) -> bool:
+        """False: só grava em plans/ do projeto e na pasta pessoal."""
+        return self.campos.get("edita_projeto") is True
+
+    @property
+    def delega(self) -> bool:
+        return self.campos.get("delega") is True
+
+    @property
+    def git(self) -> str:
+        return self.campos.get("git") or "nenhum"
+
+    @property
+    def reporta_a(self) -> str:
+        """A quem devolve quando está bloqueado ou sem instruções: phoenix-a ou usuario."""
+        return self.campos.get("reporta_a") or "usuario"
+
     def faltando_local(self) -> list[str]:
         """Modelos *.example.md sem o *.local.md preenchido ao lado."""
         return [m.name.replace(".example.md", ".local.md") for m in sorted(self.pasta.glob("*.example.md"))
                 if not m.with_name(m.name.replace(".example.md", ".local.md")).exists()]
 
-    def instrucoes_para(self, destino: str, comum: str | None) -> str:
-        """Instruções completas: corpo + *.local.md + regras do time, já filtradas para o destino."""
-        partes = [filtrar_destino(self.corpo, destino, rel(self.pasta / "agente.md")).rstrip()]
+    def textos(self, comum: str | None = None) -> dict[str, str]:
+        out = {rel(self.pasta / "agente.md"): self.corpo}
         for local in self.locais:
-            partes.append(filtrar_destino(separar_frontmatter(ler(local))[1], destino, rel(local)).rstrip())
+            out[rel(local)] = separar_frontmatter(ler(local))[1]
         if self.regras_do_time and comum is not None:
-            partes.append("---\n\n" + filtrar_destino(comum, destino, rel(COMUM)).rstrip())
-        return "\n\n".join(partes)
+            out[rel(COMUM)] = comum
+        return out
+
+    def instrucoes_para(self, destino: str, comum: str | None, pasta_skill=None, home: str | None = None) -> str:
+        """Instruções completas: corpo + *.local.md + regras do time, filtradas para o destino e, se pasta_skill
+        vier, com as marcas de caminho trocadas."""
+        partes = [filtrar_destino(txt, destino, origem).rstrip() for origem, txt in self.textos(comum).items()]
+        if self.regras_do_time and comum is not None:
+            partes[-1] = "---\n\n" + partes[-1]
+        txt = "\n\n".join(partes)
+        return resolver(txt, pasta_skill, home=home) if pasta_skill else txt
 
 
 def carregar_skills() -> dict[str, Skill]:
@@ -246,14 +339,48 @@ def validar(skills: dict[str, Skill], agentes: dict[str, Agente], comum: str) ->
             except ErroVault as e:
                 erros.append(str(e))
 
+        for arq, txt in s.textos().items():
+            for m in marcas_malformadas(txt):
+                erros.append(f"{onde}: marca malformada {m} em {arq}")
+            for nome, arg in marcas(txt):
+                if nome == "AGENT_HOME":
+                    erros.append(f"{onde}: {{{{AGENT_HOME}}}} em {arq}; skill fala em 'sua pasta pessoal' e o "
+                                 f"caminho fica nas instruções do agente")
+                elif arg and arg not in skills:
+                    erros.append(f"{onde}: {{{{SKILL_DIR:{arg}}}}} em {arq}, skill que não existe")
+
+    delegados = [a.slug for a in agentes.values() if a.delega]
+    if len(delegados) > 1:
+        erros.append(f"mais de um agente com delega: true ({', '.join(delegados)})")
     for a in agentes.values():
         onde = rel(a.pasta / "agente.md")
-        for campo in ("nome", "descricao"):
+        for campo in ("nome", "descricao", "git", "reporta_a"):
             if not a.campos.get(campo):
                 erros.append(f"{onde}: falta '{campo}' no frontmatter")
+        for campo in ("edita_projeto", "delega"):
+            if not isinstance(a.campos.get(campo), bool):
+                erros.append(f"{onde}: '{campo}' precisa ser true ou false")
+        if a.campos.get("git") and a.git not in GIT:
+            erros.append(f"{onde}: git '{a.git}' inválido (use {', '.join(GIT)})")
+        if a.campos.get("reporta_a") and a.reporta_a not in REPORTA_A:
+            erros.append(f"{onde}: reporta_a '{a.reporta_a}' inválido (use {', '.join(REPORTA_A)})")
         for nome in a.skills:
             if nome not in skills:
                 erros.append(f"{onde}: skill '{nome}' não existe em Skills/")
+            else:
+                for ref in sorted(skills[nome].referencias() - set(a.skills)):
+                    erros.append(f"{onde}: usa {nome}, que precisa de {ref} junto; ponha {ref} em skills")
+        for nome in a.pre_carregar:
+            if nome not in a.skills:
+                erros.append(f"{onde}: pre_carregar '{nome}' não está em skills")
+        for arq, txt in a.textos(comum).items():
+            for m in marcas_malformadas(txt):
+                erros.append(f"{onde}: marca malformada {m} em {arq}")
+            for nome, arg in marcas(txt):
+                if nome == "SKILL_DIR" and not arg:
+                    erros.append(f"{onde}: {{{{SKILL_DIR}}}} sem nome de skill em {arq}; use {{{{SKILL_DIR:<skill>}}}}")
+                elif nome == "SKILL_DIR" and arg not in a.skills:
+                    erros.append(f"{onde}: {{{{SKILL_DIR:{arg}}}}} em {arq}, mas {arg} não está em skills")
         for d in DESTINOS:
             try:
                 a.instrucoes_para(d, comum)

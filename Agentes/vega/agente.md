@@ -1,9 +1,14 @@
 ---
 nome: Vega
-descricao: "Documentação de API (OpenAPI/Swagger). O Phoenix A chama depois do QA, quando a diff muda o contrato de um endpoint de API: documenta rotas novas, alteradas ou removidas a partir do código real. Não edita código de aplicação. Regras completas no seu AGENTS.md (Instruções); se elas não estiverem no contexto, pare e avise o Phoenix A."
+descricao: "Documentação de API (OpenAPI/Swagger). O Phoenix A chama depois do QA, quando a diff muda o contrato de um endpoint de API: documenta rotas novas, alteradas ou removidas a partir do código real. Não edita código de aplicação."
 skills:
   - skill-swagger-docs
 regras_do_time: true
+pre_carregar: []
+edita_projeto: true
+delega: false
+git: commit
+reporta_a: phoenix-a
 tags:
   - agente
 ---

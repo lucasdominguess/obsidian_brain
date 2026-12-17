@@ -1,7 +1,7 @@
 # Template AGENTS.md — copiar para a raiz de cada projeto
 
-> Serve aos agentes do OpenBot e ao Claude Code. Os agentes do OpenBot leem o "Perfil do projeto" e as seções que a
-> função de cada um pede; o Claude Code lê pelo `CLAUDE.md` (bloco no fim deste arquivo).
+> Serve aos agentes do OpenBot e ao Claude Code. Os agentes leem o "Perfil do projeto" e as seções que a função
+> de cada um pede; o Claude Code chega aqui pelo `CLAUDE.md` (bloco no fim deste arquivo).
 > Substitua tudo dentro de `{{ ... }}` e apague as linhas que não se aplicam. Serve para qualquer stack: os exemplos são só
 > exemplos. Cada projeto fica na sua pasta, com `/plans` no `.gitignore` (planos e relatórios do time ficam fora do git).
 
@@ -101,27 +101,21 @@ A régua é o **tipo** de mudança. Só vira plano (em `plans/`) se cair em pelo
 
 ## CLAUDE.md do projeto (só Claude Code)
 
-Crie ao lado do `AGENTS.md` um `CLAUDE.md` curto. Os agentes do OpenBot não leem este arquivo.
+Crie ao lado do `AGENTS.md` um `CLAUDE.md` de uma linha, para o Claude Code ler o mesmo arquivo. Os agentes do OpenBot
+não leem o `CLAUDE.md`.
 
 ```markdown
 @AGENTS.md
-
-## Obsidian Brain (só Claude Code)
-
-O MCP `obsidian-brain-mcp` já aponta para o Brain (variável `OBSIDIAN_BRAIN_ROOT`). Prefira `read_section` quando
-souber a skill e a seção; `read_file` para o arquivo inteiro; `search_brain` só para descoberta.
-
-| Tarefa | Skill |
-| --- | --- |
-| Fluxo backend (Controller → Service → Repository) | `Skills/dev/skill-layers.md` |
-| Testes | `Skills/dev/skill-qa.md`, `Skills/dev/skill-unit-tests.md` |
-| Tela nova | `Skills/dev/skill-front.md` |
-| Documentar API | `Skills/dev/skill-swagger-docs.md` |
-| Mudança que cai em G1, G2 ou G3 | `Skills/ops/skill-planner.md` |
-| Decisão arquitetural durável | `Skills/ops/skill-memory.md` (ADR) |
-
-Não consulte o Brain para rename, typo, comando rápido ou pergunta sobre o código existente.
 ```
+
+Para abrir o projeto no Claude Code já com o Phoenix A como sessão principal (modo time), crie também
+`.claude/settings.local.json` (fica fora do git: ponha `.claude/settings.local.json` no `.gitignore`):
+
+```json
+{ "agent": "phoenix-a" }
+```
+
+Sem esse arquivo, a sessão é o Claude Code comum e o time continua disponível como subagentes.
 
 ---
 

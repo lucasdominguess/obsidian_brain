@@ -2,16 +2,17 @@
 """Publica agentes e skills do vault em cada ferramenta (destino).
 
 O vault guarda o conteúdo neutro (Agentes/, Skills/); cada destino em tools/publicador/ traduz para o formato
-da sua ferramenta. Hoje: openbot. Python 3.10+, sem dependências.
+da sua ferramenta. Hoje: openbot e claude. Python 3.10+, sem dependências.
 
 Uso:
   python tools/publicar.py                      valida e publica em todos os destinos
-  python tools/publicar.py --destino openbot    só esse destino
+  python tools/publicar.py --destino openbot    só esse destino (openbot | claude)
   python tools/publicar.py --dry-run            mostra o que mudaria, sem gravar
   python tools/publicar.py --check              sai com código 1 se algum destino difere do vault
   python tools/publicar.py --validar            só valida o vault
   python tools/publicar.py --agente vega --agente rigel
-  python tools/publicar.py --saida <pasta>      grava em <pasta>/<slug> em vez dos workspaces (teste)
+  python tools/publicar.py --saida <pasta>      grava numa pasta de teste em vez dos lugares reais
+  python tools/publicar.py --descricoes         mostra a descrição de cada agente em cada destino
 """
 from __future__ import annotations
 
@@ -19,9 +20,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from publicador import openbot, vault
+from publicador import claude, openbot, vault
 
-DESTINOS = {openbot.NOME: openbot}
+DESTINOS = {openbot.NOME: openbot, claude.NOME: claude}
 
 
 def main() -> int:
@@ -36,7 +37,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="só confere; código 1 se houver diferença")
     ap.add_argument("--validar", action="store_true", help="só valida o vault")
     ap.add_argument("--agente", action="append", help="slug do agente (pode repetir)")
-    ap.add_argument("--saida", type=Path, help="pasta de teste no lugar dos workspaces reais")
+    ap.add_argument("--saida", type=Path, help="pasta de teste no lugar dos destinos reais")
+    ap.add_argument("--descricoes", action="store_true", help="mostra a descrição de cada agente por destino")
     args = ap.parse_args()
     gravar = not (args.dry_run or args.check)
 
@@ -56,6 +58,12 @@ def main() -> int:
     print(f"Vault OK: {len(agentes)} agentes, {len(skills)} skills.")
     if args.validar:
         return 0
+    if args.descricoes:
+        for nome in args.destino or list(DESTINOS):
+            print(f"\n== {nome}")
+            for slug, d in DESTINOS[nome].descricoes(agentes).items():
+                print(f"\n{slug} ({len(d)} caracteres)\n{d}")
+        return 0
 
     slugs = args.agente or list(agentes)
     desconhecidos = [s for s in slugs if s not in agentes]
@@ -67,8 +75,9 @@ def main() -> int:
     for nome in args.destino or list(DESTINOS):
         print(f"\n== {nome}")
         try:
+            saida = args.saida / nome if args.saida else None
             diferencas, estranhas, avisos_destino = DESTINOS[nome].publicar(
-                skills, agentes, comum, slugs, gravar, args.saida)
+                skills, agentes, comum, slugs, gravar, saida)
         except vault.ErroVault as e:
             print(f"ERRO: {e}", file=sys.stderr)
             return 2
