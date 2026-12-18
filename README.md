@@ -124,9 +124,16 @@ Cada skill é uma pasta `Skills/<grupo>/<skill>/` com um `SKILL.md` e os anexos 
   rodando). Não publica se houver mudança não commitada nelas, para rascunho não chegar aos agentes. Para não
   publicar num commit: `VAULT_SEM_PUBLICAR=1 git commit ...`.
 
-Primeira vez num computador: `git config core.hooksPath .githooks`; copie `Destinos/openbot/workspaces.example.json` para `workspaces.local.json` (pasta do
-workspace de cada agente) e `Destinos/claude/pastas.example.json` para `pastas.local.json` (pasta do Claude Code e raiz
-das pastas pessoais dos agentes).
+**Primeira vez num computador** (Python 3.10+ e o vault clonado na branch de trabalho):
+
+1. `git config core.hooksPath .githooks`
+2. Claude Code: copie `Destinos/claude/pastas.example.json` para `pastas.local.json` e preencha a pasta do Claude Code
+   (`~/.claude`) e a raiz das pastas pessoais dos agentes.
+3. OpenBot, só se ele estiver instalado nesse computador: copie `Destinos/openbot/workspaces.example.json` para
+   `workspaces.local.json` com a pasta do workspace de cada agente. Sem esse arquivo, o destino é pulado.
+4. Dados pessoais (`Agentes/**/*.local.md`) não vão pelo git: copie à mão do outro computador, se quiser os mesmos
+   perfis; sem eles, os agentes funcionam e o publicador só avisa.
+5. `python tools/publicar.py`. Daí em diante, cada `git pull` com mudança no time publica sozinho (post-merge).
 
 ### Destino OpenBot
 

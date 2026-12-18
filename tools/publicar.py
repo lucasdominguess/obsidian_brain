@@ -16,6 +16,7 @@ Uso:
   python tools/publicar.py --forcar             grava mesmo com o destino ocupado (ex.: turno rodando no OpenBot)
 
 Destino ocupado (função ocupado() do destino) não é gravado: os outros seguem e o código de saída é 3.
+Destino sem configuração local neste computador (ex.: sem OpenBot) é pulado, salvo se pedido com --destino.
 """
 from __future__ import annotations
 
@@ -79,6 +80,10 @@ def main() -> int:
     adiados: list[str] = []
     for nome in args.destino or list(DESTINOS):
         print(f"\n== {nome}")
+        falta = getattr(DESTINOS[nome], "falta_configurar", lambda: None)() if args.saida is None else None
+        if falta and not args.destino:
+            print(f"PULADO: {nome} não está configurado neste computador ({falta}).")
+            continue
         verificar = getattr(DESTINOS[nome], "ocupado", None)
         if gravar and args.saida is None and verificar:
             motivo, avisos_ocupado = verificar()

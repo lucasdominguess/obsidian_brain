@@ -38,6 +38,11 @@ FINAIS = ("completed", "failed", "interrupted")
 TURNO_ESQUECIDO = timedelta(hours=12)   # turno "rodando" há mais que isso é sobra de app fechado; não trava
 
 
+def falta_configurar() -> str | None:
+    """O que falta para este destino existir neste computador, ou None."""
+    return None if MAPA.exists() else f"falta {vault.rel(MAPA)}"
+
+
 def _banco() -> Path:
     return Path(os.environ.get("OPENBOT_DB") or Path(os.environ.get("APPDATA", "")) / "OpenBot" / "openbot.db")
 

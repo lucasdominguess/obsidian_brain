@@ -62,6 +62,11 @@ def pastas(saida: Path | None) -> tuple[Path, Path, str]:
     return claude, Path(cfg["agentes"]), (cfg.get("python") or Path(sys.executable).as_posix())
 
 
+def falta_configurar() -> str | None:
+    """O que falta para este destino existir neste computador, ou None."""
+    return None if PASTAS.exists() else f"falta {vault.rel(PASTAS)}"
+
+
 def modelo(ag: Agente, cfg: dict) -> dict:
     base = dict(cfg.get("principal" if ag.delega else "execucao") or {})
     base.update((cfg.get("por_agente") or {}).get(ag.slug) or {})
