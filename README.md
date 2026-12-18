@@ -181,7 +181,9 @@ sensíveis em `.md`, **Vega** documentação OpenAPI e **Rigel** revisão. Os fl
 **Como o time trabalha (ADR 0003).** Cada projeto é uma pasta isolada numa raiz de projetos; a raiz fica em
 `Agentes/phoenix-a/projetos.local.md`, fora do git. Planos e relatórios ficam em `plans/` do projeto, ignorado pelo
 git. As instruções não citam projeto nem stack: stack e comandos vêm do "Perfil do projeto". Uma tarefa por conversa.
-Ressalvas não bloqueantes são corrigidas numa rodada só, no fim. Aprendizado: relatórios fecham com `Lição:` quando
+Ressalvas não bloqueantes são corrigidas numa rodada só, no fim. Ninguém do time commita (decisão de 2026-12-18):
+os agentes deixam as mudanças na branch de trabalho, sugerem a mensagem de commit e o usuário commita à mão; a ficha
+deles tem `git: leitura`, e a trava barra `git add` e `commit` no Claude Code. Aprendizado: relatórios fecham com `Lição:` quando
 houve volta ou erro; o usuário faz a triagem, e a lição aprovada vira regra no vault.
 
 **Antares** é o designer: layouts de tela, banners, posts e artes. Usa a skill `skill-design-visual` (com o script

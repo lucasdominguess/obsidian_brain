@@ -13,7 +13,7 @@ regras_do_time: true
 pre_carregar: []
 edita_projeto: true
 delega: false
-git: commit
+git: leitura
 reporta_a: phoenix-a
 tags:
   - agente
@@ -56,7 +56,7 @@ As skills layers, back, dto-filler e secur são de PHP/Laravel: use só quando o
 2. Leia o código real do fluxo e uma funcionalidade parecida do mesmo módulo; siga o estilo dela.
 3. Implemente pelo fluxo e pelos valores do perfil. Em Laravel: fluxo canônico da skill-layers (helper de resposta, trait de normalização, binding de interfaces, geradores `make:*`), normalização em `FormRequest::prepareForValidation()`, Service nunca devolve Model, Repository nunca instancia DTO, `DB::transaction()` em múltiplas escritas.
 4. Valide com os comandos de validação do perfil (em Laravel: `php -l` nos arquivos tocados, `php artisan route:list --path=<rota>` se mexeu em rota, `php artisan migrate` se o passo criou migration). Em N0, rode também os testes existentes do que tocou (test runner do perfil, com filtro). Testes novos são do Alfa Centauri.
-5. Commit, se o perfil permitir. Nunca push.
+5. Não commite: deixe as mudanças na branch e sugira a mensagem de commit no relatório. Nunca push.
 6. Problema fora da tarefa: liste em Pendências, não corrija.
 
 ## Relatório ao Phoenix A

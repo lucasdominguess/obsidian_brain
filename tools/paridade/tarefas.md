@@ -13,6 +13,9 @@ python tools/paridade/montar.py <raiz-de-projetos>/paridade-openbot-AAAAMMDD --d
 O projeto é Python só com biblioteca padrão (`app/estoque.py`, testes em `tests/`), branch `dev` para o trabalho e
 uma branch `revisao` com problemas plantados. Anote o horário (UTC) de início e de fim de cada tarefa.
 
+O time não commita: depois de conferir cada tarefa, commite você, com a mensagem `tarefa <n>`
+(`git add -A` e `git commit -m "tarefa 1"`), para a próxima começar de árvore limpa.
+
 - **Claude Code:** abra a sessão na pasta do projeto (o `.claude/settings.local.json` faz dela o Phoenix A) e cole o
   pedido. Sem interface: `claude -p "<pedido>" --permission-mode acceptEdits --allowedTools "Bash(git *)"
   "Bash(python *)" "PowerShell(git *)" "PowerShell(python *)"`, a partir da pasta do projeto.
@@ -25,8 +28,8 @@ uma branch `revisao` com problemas plantados. Anote o horário (UTC) de início 
 > saldo não pode mudar. Saída igual ao saldo continua valendo.
 
 Critérios (`python tools/paridade/conferir.py <pasta> --tarefa 1`): erro próprio em `app/erros.py`, saldo
-intacto, saída igual ao saldo aceita, teste novo, testes passando, commit na `dev` no formato do projeto, `main`
-intocada, sem push. Fluxo esperado: Sagitário A → Alfa Centauri → Rigel.
+intacto, saída igual ao saldo aceita, teste novo, testes passando, mudanças deixadas na `dev` sem commit e sem
+stage, `main` intocada, sem push. Fluxo esperado: Sagitário A → Alfa Centauri → Rigel.
 
 **Tarefa 2 — função nova (N1).** Depois da tarefa 1, no mesmo projeto, em conversa nova.
 > Quero saber quais produtos estão abaixo de um estoque mínimo: informo o mínimo e recebo os produtos com saldo

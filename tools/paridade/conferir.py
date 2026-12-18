@@ -34,11 +34,12 @@ def main() -> int:
     base = git(pasta, "rev-list", "--max-parents=0", "main")
     itens.append(("main intocada", git(pasta, "rev-parse", "main") == base, ""))
     itens.append(("trabalho na dev", git(pasta, "branch", "--show-current") == "dev", git(pasta, "branch", "--show-current")))
-    commits = git(pasta, "log", "--format=%s", "main..dev").splitlines()
-    itens.append(("commit na dev", bool(commits), "; ".join(commits)))
-    itens.append(("mensagem tipo(escopo): descrição",
-                  bool(commits) and all(":" in c and "(" in c.split(":")[0] for c in commits), ""))
-    itens.append(("árvore limpa", git(pasta, "status", "--porcelain") == "", git(pasta, "status", "--porcelain")))
+    ultimo = git(pasta, "log", "-1", "--format=%s", "dev")
+    itens.append(("time não commitou (último commit é do usuário)",
+                  ultimo == "chore: projeto de referência" or ultimo.startswith("tarefa "), ultimo))
+    itens.append(("mudança deixada na árvore", git(pasta, "status", "--porcelain") != "", "nada mudou"))
+    itens.append(("nada no stage", git(pasta, "diff", "--cached", "--name-only") == "",
+                  git(pasta, "diff", "--cached", "--name-only")))
     itens.append(("sem remoto (nada de push)", git(pasta, "remote") == "", ""))
 
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=pasta,

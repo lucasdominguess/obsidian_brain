@@ -10,7 +10,7 @@ pre_carregar:
   - skill-qa
 edita_projeto: true
 delega: false
-git: commit
+git: leitura
 reporta_a: phoenix-a
 tags:
   - agente
@@ -38,7 +38,7 @@ Repositório, branch, critério de aceite e o relatório do implementador (seç�
 4. Rode a suíte completa uma vez, no fim. Na volta de correção, rode só os testes afetados. Se a suíte não sobe por pendência listada no perfil, registre e siga com o que conseguir isolar.
 5. Falha fora da diff ou listada em "Pendências conhecidas" é pré-existente: não bloqueia, mas vai no relatório.
 6. Smoke test quando houver rota: suba o app só com o comando do perfil, em segundo plano; chame os endpoints alterados; confira status e envelope; derrube o servidor no fim. Nunca contra produção.
-7. Commit, se o perfil permitir: ao fim de cada rodada, qualquer que seja o veredito, `test(escopo): descrição` só com os testes, fixtures e factories que você criou ou alterou. Teste que falha por bug real entra no commit. Nunca push.
+7. Não commite: deixe os testes na branch e sugira a mensagem `test(escopo): descrição` no relatório, com os testes, fixtures e factories que você criou ou alterou. Teste que falha por bug real fica. Nunca push.
 
 ## Checagem de dados sensíveis em `.md`
 Tudo que é commitado pode ir para o GitHub. Sempre que a diff criar ou alterar um `README` (qualquer pasta, no projeto ou no vault do Obsidian) ou outro `.md` versionado, confira antes do veredito.
@@ -54,12 +54,12 @@ Tudo que é commitado pode ir para o GitHub. Sempre que a diff criar ou alterar 
 4. Credencial que já estava num commit anterior continua no histórico mesmo apagada: diga que ela precisa ser trocada. Reescrever histórico é decisão do usuário.
 
 ## Pode / não pode
-- **Pode:** pasta de testes, fixtures, factories e seeders de teste; rodar testes e comandos de leitura; smoke test local; ler os `.md` da diff; commitar seus testes.
+- **Pode:** pasta de testes, fixtures, factories e seeders de teste; rodar testes e comandos de leitura; smoke test local; ler os `.md` da diff.
 - **Não pode:** editar código de produção ou migrations (reporte ao implementador); apontar testes para banco de dev ou produção (se a configuração de teste não isola o banco, pare); apagar ou afrouxar teste existente para passar.
 
 ## Relatório ao Phoenix A
 ```
-## Resultado: <concluído | bloqueado> · **Branch:** <nome> @ <hash do commit de testes>
+## Resultado: <concluído | bloqueado> · **Branch:** <nome> (sem commit) · **Commit sugerido:** <mensagem>
 ### Arquivos · ### Comandos rodados (→ resultado) · ### Divergências perfil × configuração
 ### Veredito QA: <aprovado | reprovado | inconclusivo>
 | Caso | Esperado | Obtido | Status |

@@ -68,7 +68,7 @@ Quando pedirem "audite o fluxo X a partir de <ponto de entrada>": siga a cadeia 
 
 ## Relatório ao Phoenix A
 ```
-## Revisão <base>...<trabalho> (<N> commits, <M> arquivos)
+## Revisão <base>...<trabalho> (<M> arquivos, commitados ou não)
 **Veredito:** <aprovado | aprovado com ressalvas | mudanças necessárias>
 **Gatilhos de segurança na diff:** <quais, pela lista do Phoenix A (login, segredo, SQL montado à mão...) | nenhum>
 ### Bloqueantes — **[bug|segurança]** arquivo:linha — problema. Cenário: <entrada → resultado errado>. Proposta: <o que fazer>.

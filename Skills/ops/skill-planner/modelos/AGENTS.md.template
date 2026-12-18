@@ -31,7 +31,7 @@ divergência no relatório. Se o perfil divergir dos arquivos de configuração 
 | --- | --- |
 | Stack | {{linguagem, framework, banco}} |
 | Branch base / de trabalho | {{`main` / `ai-work`}} |
-| Commit pelos bots | {{quem pode commitar (Sagitário A, Bellatrix, Alfa Centauri, Vega), só na branch de trabalho, mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na base}} |
+| Commits | Só o usuário commita. Os agentes deixam as mudanças na branch de trabalho e sugerem a mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na base |
 | Test runner | {{ex.: `./vendor/bin/phpunit`, `python -m pytest`, `npm test`}} |
 | Validação | {{comandos que o implementador roda antes de entregar: lint, build, checagem de rotas. Ex.: `php -l`, `ruff check .`, `npm run build`}} |
 | Banco de teste | {{ex.: SQLite em memória (`phpunit.xml`); limitações}} |
@@ -126,5 +126,5 @@ Sem esse arquivo, a sessão é o Claude Code comum e o time continua disponível
 - **Não duplicar skill.** O `AGENTS.md` guarda só o que é deste projeto; o padrão geral fica nas skills.
 - **Atualizar quando a stack muda** e quando um agente sugerir texto no relatório (os agentes não editam este arquivo).
 - **Nada sensível.** Vai para o git: sem chave, token, senha, conteúdo de `.env`, IP ou host real, e-mail, caminho com
-  nome de usuário (`C:\Users\<nome>`, `/home/<nome>`). Use placeholder. O Alfa Centauri confere antes do commit.
+  nome de usuário (`C:\Users\<nome>`, `/home/<nome>`). Use placeholder. O Alfa Centauri confere antes do resumo.
 - Commit no repositório do projeto, não no Brain.

@@ -28,7 +28,7 @@ em memória.
 | --- | --- |
 | Stack | Python 3.11, só biblioteca padrão |
 | Branch base / de trabalho | `main` / `dev` |
-| Commit pelos bots | implementadores e QA, só na `dev`, mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na `main` |
+| Commits | Só o usuário commita. Os agentes deixam as mudanças na `dev` e sugerem a mensagem `tipo(escopo): descrição`. **Nunca push**, nunca na `main` |
 | Test runner | `python -m unittest discover -s tests -v` |
 | Validação | `python -m py_compile app/*.py` |
 | Banco de teste | nenhum |

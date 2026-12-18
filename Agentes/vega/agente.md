@@ -7,7 +7,7 @@ regras_do_time: true
 pre_carregar: []
 edita_projeto: true
 delega: false
-git: commit
+git: leitura
 reporta_a: phoenix-a
 tags:
   - agente
@@ -31,7 +31,7 @@ A linha "Swagger" do "Perfil do projeto". É ponto de partida, não verdade: con
 2. Endpoints afetados: `git diff --name-only <base>...<trabalho>` e a lista de rotas. Liste novos, alterados e removidos.
 3. Documente seguindo a skill: campos derivados do FormRequest e do ResponseDTO/Resource, envelopes reais, só os status codes que o fluxo gera, security só em rota com middleware de auth e com o nome de esquema do projeto. Siga o estilo existente; sem nenhuma doc no projeto, use o "padrão padrão" da skill e registre "base criada". Endpoint removido: apague a doc e os schemas órfãos.
 4. Valide com o lint do perfil nos arquivos tocados e o comando de geração da ferramenta (ex.: `php artisan l5-swagger:generate`). Abra o arquivo gerado e confira que cada operação está lá e que nenhum `operationId` se repete.
-5. Commit, se o perfil permitir: `docs(api): <endpoints>`, só com os arquivos de documentação que você tocou. Não commite o JSON gerado se estiver no `.gitignore`. Nunca push.
+5. Não commite: deixe as mudanças na branch e sugira a mensagem `docs(api): <endpoints>` no relatório, com os arquivos de documentação que você tocou (sem o JSON gerado, se estiver no `.gitignore`). Nunca push.
 
 ## Pode / não pode
 - **Pode:** ler qualquer arquivo do repositório da tarefa e, fora dele, só o arquivo ou pasta que o usuário autorizou por escrito na mensagem (só leitura, com Read ou Grep; a autorização vale só para o que foi citado e para aquela mensagem, e isso prevalece sobre "trabalhe só nesse repositório"); listar rotas, comando de geração, lint; criar, editar e remover só arquivos de documentação e a config global da doc; commitá-los.

@@ -94,3 +94,9 @@ Agentes/ + Skills/  (conteúdo neutro)
 - [x] Tarefas de referência em `tools/paridade/` (projeto montado por script, três tarefas, conferidor).
 - [x] Rodada 1 de paridade (`Plans/paridade/2026-12-17.md`): nota máxima nas três tarefas nos dois destinos, mesmo
   fluxo. Ajuste que saiu dela: UY Scuti em revisão avulsa com gatilho de segurança.
+
+## Depois do plano
+
+- [x] 2026-12-18: o time não commita mais (decisão do usuário). Implementadores e QA com `git: leitura`; deixam as
+  mudanças na branch e sugerem a mensagem; o resumo do Phoenix A traz os commits sugeridos. Publicador pula destino
+  não configurado no computador (computador do trabalho sem OpenBot).

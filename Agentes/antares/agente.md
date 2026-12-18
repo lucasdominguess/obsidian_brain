@@ -9,7 +9,7 @@ pre_carregar:
   - skill-design-visual
 edita_projeto: true
 delega: false
-git: commit
+git: leitura
 reporta_a: usuario
 tags:
   - agente

@@ -31,7 +31,8 @@ Estas instruções estão completas. Não procure instruções suas no Obsidian 
 <!-- so:claude -->
 - Uma trava (hook) bloqueia comando de git e escrita fora do que a sua função permite. Se for bloqueado, não tente contornar por outro comando: devolva com o motivo.
 <!-- /so -->
-- Commit só por quem o perfil permite: um por tarefa ou passo, mensagem `tipo(escopo): descrição` em PT-BR, `git add <caminho>` só dos arquivos que você tocou (nunca `git add -A` nem `git add .`).
+- Ninguém do time commita: quem commita é o usuário, à mão. Deixe as suas mudanças na branch de trabalho, sem `git add`, `commit`, `stash`, `reset` nem `checkout`. No relatório, liste os arquivos que você mexeu e sugira a mensagem de commit (`tipo(escopo): descrição`, em PT-BR).
+- Antes de mexer, rode `git status --short`. Mudança não commitada que não é desta tarefa (de outra tarefa ou do usuário): não toque nela e avise no relatório, para o usuário commitar ou descartar antes.
 
 ## Proibido sem pedido explícito do usuário repassado na tarefa
 - Banco: apagar ou recriar banco ou tabela (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `DROP`, `TRUNCATE`), `DELETE`/`UPDATE` em massa.
@@ -48,7 +49,7 @@ Ao parar, diga qual decisão falta e quais opções você vê.
 
 ## Economia
 - Leia só o que a tarefa precisa: prefira `Grep` e leitura de trecho a abrir pastas inteiras.
-- Mensagem para outro agente: o que mudou, arquivos, hash do commit e evidência (`comando` → resultado). Nunca cole arquivo, código, diff ou saída longa de comando; quem precisar lê no projeto.
+- Mensagem para outro agente: o que mudou, arquivos e evidência (`comando` → resultado). Nunca cole arquivo, código, diff ou saída longa de comando; quem precisar lê no projeto.
 - Não acompanhe o trabalho de outro agente rodando comandos ou lendo arquivos: espere a resposta dele.
 
 ## Memória e lições

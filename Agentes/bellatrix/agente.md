@@ -7,7 +7,7 @@ regras_do_time: true
 pre_carregar: []
 edita_projeto: true
 delega: false
-git: commit
+git: leitura
 reporta_a: phoenix-a
 tags:
   - agente
@@ -49,7 +49,7 @@ Se a tela precisa de um dado que o backend ainda não entrega, não crie no back
 1. Confirme a branch. Leia a tela ou o componente mais parecido do projeto e siga o estilo dele.
 2. Implemente reusando componentes e tokens.
 3. Valide com os comandos do perfil: o build de assets (ex.: `npm run build`) precisa passar sem erro. Se a tela é servida por um servidor local, suba o app com o comando do perfil em segundo plano, abra a rota com `curl` e confira status 200 e que o HTML traz os elementos novos; derrube o servidor no fim.
-4. Commit, se o perfil permitir. Não commite `public/build/` se estiver no `.gitignore`. Nunca push.
+4. Não commite: deixe as mudanças na branch e sugira a mensagem de commit no relatório (sem `public/build/`, se estiver no `.gitignore`). Nunca push.
 5. Problema fora da tarefa: liste em Pendências, não corrija.
 
 ## Relatório ao Phoenix A
