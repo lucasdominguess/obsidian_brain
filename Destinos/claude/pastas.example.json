@@ -1,0 +1,6 @@
+{
+  "_doc": "Copie para pastas.local.json, nesta pasta (fora do git), e troque pelos caminhos deste computador. claude: pasta de configuração do Claude Code (vazio = ~/.claude). agentes: raiz das pastas pessoais; a de cada agente é <agentes>/<slug> ({{AGENT_HOME}}). python: executável que roda a trava (vazio = o que roda o publicador).",
+  "claude": "C:/Users/<voce>/.claude",
+  "agentes": "C:/caminho/agent_workspaces/_agentes",
+  "python": ""
+}

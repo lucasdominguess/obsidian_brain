@@ -1,0 +1,10 @@
+{
+  "_doc": "Modelo e esforço por papel no Claude Code. principal: o agente com delega: true (Phoenix A), que é a sessão onde o usuário pede e decide. execucao: os agentes que ele chama, que executam o que já foi planejado. por_agente sobrescreve, ex.: {\"sirius\": {\"model\": \"claude-opus-5-5\"}}. Use o id completo: o alias (opus, sonnet) depende da versão do Claude Code e já resolveu para um modelo antigo (sonnet -> claude-sonnet-4-6 na 2.1.142).",
+  "principal": {"model": "claude-opus-5-5", "effort": "high"},
+  "execucao": {"model": "claude-sonnet-5-5", "effort": "high"},
+  "por_agente": {
+    "sirius": {"model": "claude-opus-5-5"},
+    "rigel": {"model": "claude-opus-5-5"},
+    "uy-scuti": {"model": "claude-opus-5-5"}
+  }
+}

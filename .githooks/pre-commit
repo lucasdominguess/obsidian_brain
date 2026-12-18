@@ -1,0 +1,10 @@
+#!/bin/sh
+# Valida o vault antes de commitar mudança no time. Pular uma vez: git commit --no-verify.
+# Valida os arquivos do disco (não só o que está no stage).
+. "$(dirname "$0")/_comum.sh"
+git diff --cached --name-only | grep -Eq "$RELEVANTE" || exit 0
+PY=$(achar_python) || { echo "pre-commit: Python não encontrado; não validei o vault." >&2; exit 0; }
+if ! $PY tools/publicar.py --validar; then
+  echo "pre-commit: o vault tem erro; commit barrado. Corrija e commite de novo." >&2
+  exit 1
+fi

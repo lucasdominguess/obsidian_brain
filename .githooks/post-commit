@@ -1,0 +1,5 @@
+#!/bin/sh
+# Depois do commit: se ele mexeu no time, publica nos destinos (OpenBot só sem turno rodando).
+. "$(dirname "$0")/_comum.sh"
+git diff-tree --root --no-commit-id --name-only -r HEAD | publicar_se_relevante post-commit
+exit 0
